@@ -2,10 +2,18 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>英漢字典 English–Chinese Dictionary</title>
-<meta name="claude:search" content="免費線上英漢字典，收錄六萬多個單字與片語，每條有 KK 美式音標、美式發音、分條中文釋義、中英例句、搭配詞、片語動詞與慣用語，另有財金商業用法與同義詞辨析。輸入英文或中文就能查，手機也好用。">
+<meta name="claude:search" content="免費線上英漢字典，收錄十萬多個單字、片語與醫學財經術語，每條有 KK 美式音標、美式發音、分條中文釋義、中英例句、搭配詞、片語動詞與慣用語，另有財金商業用法與同義詞辨析。輸入英文或中文就能查，手機也好用。">
 <meta name="description" content="免費英漢字典：KK 音標、美式發音、中文釋義、例句、搭配詞、片語動詞、慣用語、財金用法與同義詞辨析。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#183b24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英漢字典">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Graduate&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +25,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Graduate,Georgia,"PingFang TC","Microsoft JhengHei",serif;font-weight:400;line-height:1.1;margin:0}
 a{color:var(--ivy)}
-header{background:var(--ivybg);color:#f4efe2;padding:18px 16px 22px;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--gold)}
+header{background:var(--ivybg);color:#f4efe2;padding:calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 22px calc(16px + env(safe-area-inset-left));position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--gold)}
 .wrap{max-width:860px;margin:0 auto}
 .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .top h1{font-size:clamp(24px,5vw,34px)}
