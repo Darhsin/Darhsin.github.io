@@ -77,6 +77,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ivy);font-weight:600;m
 /* home */
 .homebtn{display:inline-block;margin:0 0 10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ivy);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .home h3:first-child{margin-top:0}
+.sugbtn{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:999px;background:var(--ivybg);color:#f4efe2;text-decoration:none;font-weight:600}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:14px}
 footer p{margin:4px 0}
 footer .lic{font-size:12px;color:var(--mute);margin-left:8px}
@@ -106,6 +107,9 @@ footer .lic{font-size:12px;color:var(--mute);margin-left:8px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 「建議新增這個字」：填入 Google 表單的預先填入連結，查詢的字以 __WORD__ 代替。留空時不顯示按鈕。
+const SUGGEST_URL='';
+function suggestBtn(v){if(!SUGGEST_URL)return'';const u=SUGGEST_URL.replace('__WORD__',encodeURIComponent(v));return `<p><a class="sugbtn" href="${esc(u)}" target="_blank" rel="noopener">建議新增這個字</a></p>`}
 const HOMEBTN='<button class="homebtn" data-home>← 回首頁</button>';
 const q=$('#q'),sug=$('#sug'),view=$('#view'),st=$('#status'),bar=$('#bar'),clr=$('#clr');
 let IDX=null,W=[],LW=[],SH=300,ALIAS=null,SYN=null,ZH=null,ZHP=null;const SHARDS={};
@@ -187,7 +191,7 @@ async function search(v){
   let i=findIdx(v);
   if(i<0){await loadAlias();const a=ALIAS[v.toLowerCase()];if(a)i=findIdx(a)}
   if(i<0){const r=suggest(v);if(r.length){go(r[0][0]);return}
-    sug.style.display='none';view.innerHTML=HOMEBTN+`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p></div>`;return}
+    sug.style.display='none';view.innerHTML=HOMEBTN+`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p>${suggestBtn(v)}</div>`;return}
   go(W[i][0]);
 }
 function go(w){sug.style.display='none';q.blur();const h='#'+encodeURIComponent(w);if(location.hash!==h)location.hash=h;else route()}
@@ -197,7 +201,7 @@ async function loadSyn(){if(!SYN){try{SYN=await getJSON('data/syn.json')}catch(e
 async function shard(n){if(!SHARDS[n])SHARDS[n]=getJSON('data/s'+n+'.json');return SHARDS[n]}
 
 function renderList(v,r){
-  view.innerHTML=HOMEBTN+`<div class="card"><h3 style="margin-top:0">中文「${esc(v)}」的英文</h3>`+(r.length?`<ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>找不到。中文查英文只比對常用的簡短釋義，換個說法試試看。</p>')+'</div>';
+  view.innerHTML=HOMEBTN+`<div class="card"><h3 style="margin-top:0">中文「${esc(v)}」的英文</h3>`+(r.length?`<ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>找不到。中文查英文只比對常用的簡短釋義，換個說法試試看。</p>'+suggestBtn(v))+'</div>';
 }
 
 function zhBlock(z){
