@@ -194,9 +194,25 @@ async function search(v){
   if(/[㐀-鿿]/.test(v)){await loadZh();const r=suggest(v);sug.style.display='none';renderList(v,r);return}
   let i=findIdx(v);
   if(i<0){await loadAlias();const a=ALIAS[v.toLowerCase()];if(a)i=findIdx(a)}
-  if(i<0){const r=suggest(v);if(r.length){go(r[0][0]);return}
-    sug.style.display='none';view.innerHTML=HOMEBTN+`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p></div>`;return}
+  if(i<0){notFound(v);return}
   go(W[i][0]);
+}
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=[];for(let j=0;j<=b.length;j++)p[j]=j;
+  for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<m)m=c[j]}if(m>max)return max+1;p=c}return p[b.length]}
+function nearWords(v){
+  const l=v.toLowerCase(),seen=new Set(),out=[];
+  const add=i=>{if(i>=0&&!seen.has(W[i][0])){seen.add(W[i][0]);out.push(W[i])}};
+  if(/\s/.test(l))l.split(/\s+/).forEach(t=>add(findIdx(t)));
+  const max=l.length<=4?1:2,near=[];
+  for(let i=0;i<LW.length;i++){const w=LW[i];if(w[0]!==l[0]||Math.abs(w.length-l.length)>max)continue;const d=lev(l,w,max);if(d<=max)near.push([d,W[i][2]||1e6,i])}
+  near.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);near.slice(0,8).forEach(n=>add(n[2]));
+  suggest(l).slice(0,6).forEach(e=>add(findIdx(e[0])));
+  return out.slice(0,12);
+}
+function notFound(v){
+  sug.style.display='none';q.value=v;clr.style.display='block';
+  const r=nearWords(v);
+  view.innerHTML=HOMEBTN+`<div class="card"><h3 style="margin-top:0">字典裡還沒有「${esc(v)}」</h3>`+(r.length?`<p>您要找的是不是這些？</p><ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>請檢查拼字，或輸入較短的開頭字母看看建議。</p>')+'</div>';
 }
 function go(w){sug.style.display='none';q.blur();const h='#'+encodeURIComponent(w);if(location.hash!==h)location.hash=h;else route()}
 function loadZh(){if(!ZHP)ZHP=getJSON('data/zh.json').then(z=>{ZH=z;if(/[\u3400-\u9fff]/.test(q.value))showSug()}).catch(()=>{ZHP=null});return ZHP}
