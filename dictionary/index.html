@@ -74,6 +74,9 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ivy);font-weight:600;m
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
 .stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font:400 30px Graduate,serif;color:var(--brick)}
 .res li{margin:4px 0}
+/* home */
+.homebtn{display:inline-block;margin:0 0 10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ivy);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.home h3:first-child{margin-top:0}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:14px}
 footer p{margin:4px 0}
 footer .lic{font-size:12px;color:var(--mute);margin-left:8px}
@@ -104,6 +107,7 @@ footer .lic{font-size:12px;color:var(--mute);margin-left:8px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOMEBTN='<button class="homebtn" data-home>← 回首頁</button>';
 const q=$('#q'),sug=$('#sug'),view=$('#view'),st=$('#status'),bar=$('#bar'),clr=$('#clr');
 let IDX=null,W=[],LW=[],SH=300,ALIAS=null,SYN=null,ZH=null,ZHP=null;const SHARDS={};
 const TYPE={pv:'片語動詞',vp:'動詞片語',id:'慣用語／片語',cn:'複合詞',us:'美式口語',cl:'搭配詞'};
@@ -184,7 +188,7 @@ async function search(v){
   let i=findIdx(v);
   if(i<0){await loadAlias();const a=ALIAS[v.toLowerCase()];if(a)i=findIdx(a)}
   if(i<0){const r=suggest(v);if(r.length){go(r[0][0]);return}
-    sug.style.display='none';view.innerHTML=`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p></div>`;return}
+    sug.style.display='none';view.innerHTML=HOMEBTN+`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p></div>`;return}
   go(W[i][0]);
 }
 function go(w){sug.style.display='none';q.blur();const h='#'+encodeURIComponent(w);if(location.hash!==h)location.hash=h;else route()}
@@ -194,7 +198,7 @@ async function loadSyn(){if(!SYN){try{SYN=await getJSON('data/syn.json')}catch(e
 async function shard(n){if(!SHARDS[n])SHARDS[n]=getJSON('data/s'+n+'.json');return SHARDS[n]}
 
 function renderList(v,r){
-  view.innerHTML=`<div class="card"><h3 style="margin-top:0">中文「${esc(v)}」的英文</h3>`+(r.length?`<ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>找不到。中文查英文只比對常用的簡短釋義，換個說法試試看。</p>')+'</div>';
+  view.innerHTML=HOMEBTN+`<div class="card"><h3 style="margin-top:0">中文「${esc(v)}」的英文</h3>`+(r.length?`<ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>找不到。中文查英文只比對常用的簡短釋義，換個說法試試看。</p>')+'</div>';
 }
 
 function zhBlock(z){
@@ -206,7 +210,7 @@ function zhBlock(z){
 
 async function renderEntry(e){
   const isP=!!e.t;
-  let h=`<article class="card"><div class="hw"><h2>${esc(e.w)}</h2>`;
+  let h=HOMEBTN+`<article class="card"><div class="hw"><h2>${esc(e.w)}</h2>`;
   if(e.k)h+=`<span class="kk">[${esc(e.k)}]${e.ka?'<small>≈ 近似</small>':''}</span>`;
   h+=`<button class="spk" data-say="${esc(e.w)}">${SPK}美式發音</button><button class="spk sm" data-say="${esc(e.w)}" data-rate="0.6">慢速</button></div>`;
   const tg=[];
@@ -233,6 +237,7 @@ async function renderEntry(e){
 }
 
 view.addEventListener('click',e=>{
+  if(e.target.closest('[data-home]')){goHome();return}
   const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,+s.dataset.rate||0.95);return}
   const l=e.target.closest('[data-w]');if(l){const w=l.dataset.w;q.value=w;search(w)}
 });
@@ -240,16 +245,16 @@ view.addEventListener('click',e=>{
 function remember(w){try{let h=JSON.parse(localStorage.getItem('dict_hist')||'[]');h=[w,...h.filter(x=>x!==w)].slice(0,30);localStorage.setItem('dict_hist',JSON.stringify(h))}catch(e){}}
 function hist(){try{return JSON.parse(localStorage.getItem('dict_hist')||'[]')}catch(e){return[]}}
 
+function goHome(){q.value='';clr.style.display='none';sug.style.display='none';
+  if(location.hash)history.pushState(null,'',location.pathname+location.search);
+  home();window.scrollTo(0,0)}
 function home(){
   document.title='英漢字典 English–Chinese Dictionary';
   const pick=(arr,n)=>{const r=[];const a=arr.slice();while(r.length<n&&a.length)r.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return r};
   const samples=['hedge','yield','leverage','consensus','figure out','on the same page','a red flag','pose a risk','touch base','break even','look forward to','in a nutshell','liquidity','come up with','under the weather','skin in the game'];
   const hs=hist();
   const card=w=>{const i=findIdx(w);return i<0?'':`<button data-w="${esc(W[i][0])}"><b>${esc(W[i][0])}</b><i>${esc(W[i][1])}</i></button>`};
-  view.innerHTML=`<section class="card home"><h2>查單字、片語、慣用語</h2>
-<p>輸入英文會即時列出建議；輸入中文可以反查英文。每個詞條有 KK 音標、美式發音、分條中文釋義、例句和搭配詞，常用字另有財金用法與同義詞辨析。</p>
-<div class="stats"><div><b>${IDX.n.toLocaleString()}</b>個詞條</div><div><b>${IDX.cnt.w.toLocaleString()}</b>個單字</div><div><b>${(IDX.n-IDX.cnt.w).toLocaleString()}</b>個片語、慣用語</div></div>
-${hs.length?`<h3>最近查過</h3><div class="grid">${hs.slice(0,8).map(card).join('')}</div>`:''}
+  view.innerHTML=`<section class="card home">${hs.length?`<h3>最近查過</h3><div class="grid">${hs.slice(0,8).map(card).join('')}</div>`:''}
 <h3>試試看</h3><div class="grid">${pick(samples,8).map(card).join('')}</div></section>`;
   view.querySelectorAll('.grid button').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.w;go(b.dataset.w)}));
 }
@@ -257,7 +262,7 @@ ${hs.length?`<h3>最近查過</h3><div class="grid">${hs.slice(0,8).map(card).jo
 async function route(){
   if(!IDX)return;
   const w=decodeURIComponent(location.hash.slice(1));
-  if(!w){home();return}
+  if(!w){q.value='';clr.style.display='none';home();return}
   const i=findIdx(w);
   if(i<0){q.value=w;search(w);return}
   st.textContent='';
