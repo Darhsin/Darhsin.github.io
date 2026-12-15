@@ -123,8 +123,9 @@ const POS={'n.':'名詞','v.':'動詞','vt.':'及物動詞','vi.':'不及物動�
 const WNP={noun:'名詞',verb:'動詞',adj:'形容詞',adv:'副詞'};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
+const DATAV='104629a';
 async function getJSON(u,prog){
-  const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);
+  const r=await fetch(u+(u.includes('?')?'&':'?')+'v='+DATAV);if(!r.ok)throw new Error(u+' '+r.status);
   if(!prog||!r.body)return r.json();
   const rd=r.body.getReader();const parts=[];let n=0;
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(n)}
