@@ -109,7 +109,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HOMEBTN='<button class="homebtn" data-home>← 回首頁</button>';
 const q=$('#q'),sug=$('#sug'),view=$('#view'),st=$('#status'),bar=$('#bar'),clr=$('#clr');
 let IDX=null,W=[],LW=[],SH=300,ALIAS=null,SYN=null,ZH=null,ZHP=null;const SHARDS={};
-const TYPE={pv:'片語動詞',vp:'動詞片語',id:'慣用語／片語',cn:'複合詞',us:'美式口語',cl:'搭配詞'};
+const TYPE={pv:'片語動詞',vp:'動詞片語',id:'慣用語／片語',cn:'複合詞',us:'美式口語',cl:'搭配詞',tm:'專業術語'};
 const XF={p:'過去式',d:'過去分詞',i:'現在分詞',3:'第三人稱單數',s:'複數',r:'比較級',t:'最高級'};
 const POS={'n.':'名詞','v.':'動詞','vt.':'及物動詞','vi.':'不及物動詞','a.':'形容詞','adj.':'形容詞','ad.':'副詞','adv.':'副詞','prep.':'介系詞','conj.':'連接詞','pron.':'代名詞','int.':'感嘆詞','interj.':'感嘆詞','art.':'冠詞','num.':'數詞','aux.':'助動詞','abbr.':'縮寫','pl.':'複數','na.':'片語','un.':'片語','det.':'限定詞'};
 const WNP={noun:'名詞',verb:'動詞',adj:'形容詞',adv:'副詞'};
