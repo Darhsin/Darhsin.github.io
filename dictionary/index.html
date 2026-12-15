@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英漢字典 English–Chinese Dictionary</title>
+<meta name="claude:search" content="免費線上英漢字典，收錄六萬多個單字與片語，每條有 KK 美式音標、美式發音、分條中文釋義、中英例句、搭配詞、片語動詞與慣用語，另有財金商業用法與同義詞辨析。輸入英文或中文就能查，手機也好用。">
+<meta name="description" content="免費英漢字典：KK 音標、美式發音、中文釋義、例句、搭配詞、片語動詞、慣用語、財金用法與同義詞辨析。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f0,#0f1a13);--card:light-dark(#ffffff,#16261b);--ink:light-dark(#1b1b1b,#ece8dc);--mute:light-dark(#5d5a52,#a9a596);
+--ivy:light-dark(#183b24,#7fbf8f);--ivybg:#183b24;--brick:light-dark(#9c2a22,#ff8a7a);--gold:#c9a24a;--line:light-dark(#e3ddcc,#2b3d30);--chip:light-dark(#f1ecdf,#1e3325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Graduate,Georgia,"PingFang TC","Microsoft JhengHei",serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--ivy)}
+header{background:var(--ivybg);color:#f4efe2;padding:18px 16px 22px;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--gold)}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:clamp(24px,5vw,34px)}
+.top span{color:#d9c58f;font-size:14px}
+.sbox{position:relative}
+#q{width:100%;font-size:19px;padding:13px 48px 13px 16px;border:2px solid var(--gold);border-radius:10px;background:#fffdf7;color:#1b1b1b;outline:none}
+#q:focus{box-shadow:0 0 0 3px #c9a24a66}
+#clr{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;font-size:22px;color:#777;cursor:pointer;display:none}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0003;max-height:60vh;overflow:auto;display:none;color:var(--ink)}
+#sug button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid var(--line);align-items:baseline}
+#sug button:last-child{border-bottom:0}
+#sug button.on,#sug button:hover{background:var(--chip)}
+#sug b{font-weight:600;white-space:nowrap}
+#sug i{font-style:normal;color:var(--mute);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{padding:18px 16px 40px}
+#status{color:var(--mute);font-size:15px;margin:0 0 10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--gold);width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin-bottom:16px}
+.hw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hw h2{font-family:"Source Sans 3",Georgia,serif;font-weight:700;font-size:clamp(30px,7vw,44px);letter-spacing:.2px}
+.kk{font-family:"Noto Sans","Lucida Sans Unicode","Arial Unicode MS",sans-serif;font-size:19px;color:var(--brick)}
+.kk small{font-size:12px;color:var(--mute);margin-left:4px}
+.spk{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ivy);color:var(--ivy);background:none;border-radius:999px;padding:6px 14px;min-height:44px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.spk svg{width:20px;height:20px}
+.spk.sm{min-height:34px;padding:2px 10px;font-size:13px;border-width:1px}
+.spk:focus-visible,#sug button:focus-visible,.lnk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--ivy);border:1px solid var(--line)}
+.tag.us{background:#9c2a22;color:#fff;border-color:#9c2a22}
+.tag.ex{background:var(--gold);color:#1b1b1b;border-color:var(--gold)}
+h3{font-size:18px;color:var(--ivy);margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.pos{margin:8px 0}
+.pos>b{display:inline-block;min-width:3.2em;color:var(--brick);font-weight:600}
+ol.sn{margin:4px 0 6px;padding-left:1.7em}ol.sn li{margin:2px 0}
+.fin{border-left:4px solid var(--gold);background:var(--chip);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0}
+.fin p{margin:2px 0}.fin .en{font-style:italic}
+.ex{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+.ex:last-child{border-bottom:0}
+.ex div{flex:1}.ex .en{font-weight:600}.ex .zh{color:var(--mute)}
+ul.col{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px}
+ul.col li{padding:4px 0;border-bottom:1px solid var(--line)}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--ivy);font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;text-align:left}
+.syn{background:var(--chip);border-radius:10px;padding:10px 14px;margin:8px 0}
+.syn h4{margin:0 0 6px;font-size:16px;color:var(--brick)}
+.syn p{margin:4px 0}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ivy);font-weight:600;min-height:44px;display:flex;align-items:center}
+.wn{margin:6px 0 10px}.wn .p{color:var(--brick);font-size:14px;margin-right:6px}.wn .e{color:var(--mute);font-style:italic}.wn .s{font-size:14px;color:var(--mute)}
+.forms{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}.forms span b{color:var(--mute);font-weight:400;margin-right:4px}
+.home h2{font-size:24px;color:var(--ivy);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.grid button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.grid button b{display:block;font-weight:600;color:var(--ivy)}.grid button i{font-style:normal;color:var(--mute);font-size:14px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.stats div{font-size:14px;color:var(--mute)}.stats b{display:block;font:400 30px Graduate,serif;color:var(--brick)}
+.res li{margin:4px 0}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:14px}
+footer p{margin:4px 0}
+.note{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>英漢字典</h1><span>English–Chinese Dictionary · KK 音標 · 美式發音</span></div>
+<div class="sbox">
+<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文單字、片語，或中文" aria-label="查詢">
+<button id="clr" aria-label="清除">×</button>
+<div id="sug" role="listbox"></div>
+</div>
+</div></header>
+<main class="wrap">
+<p id="status">字典資料載入中…</p>
+<div class="bar" id="bar"><div></div></div>
+<div id="view"></div>
+</main>
+<footer>
+<p>達西教授製作</p>
+<p>資料來源：<a href="https://github.com/skywind3000/ECDICT">ECDICT</a>（MIT 授權，中文釋義與片語）、<a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>（美式發音，轉成 KK 音標）、<a href="https://wordnet.princeton.edu/">WordNet 3.0</a>（英英釋義、英文例句、同義字）、<a href="https://tatoeba.org/">Tatoeba</a>（中英例句，CC BY 2.0 FR）。財金商業用法、常見搭配、同義詞辨析與精選片語為本站編寫。中文已轉成台灣用字。</p>
+<p>完整授權說明見 <a href="LICENSES.md">LICENSES.md</a>。標「≈」的音標是由英式音標推算的近似值；發音使用您裝置內建的美式英語語音。</p>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=$('#q'),sug=$('#sug'),view=$('#view'),st=$('#status'),bar=$('#bar'),clr=$('#clr');
+let IDX=null,W=[],LW=[],SH=300,ALIAS=null,SYN=null,ZH=null,ZHP=null;const SHARDS={};
+const TYPE={pv:'片語動詞',vp:'動詞片語',id:'慣用語／片語',cn:'複合詞',us:'美式口語',cl:'搭配詞'};
+const XF={p:'過去式',d:'過去分詞',i:'現在分詞',3:'第三人稱單數',s:'複數',r:'比較級',t:'最高級'};
+const POS={'n.':'名詞','v.':'動詞','vt.':'及物動詞','vi.':'不及物動詞','a.':'形容詞','adj.':'形容詞','ad.':'副詞','adv.':'副詞','prep.':'介系詞','conj.':'連接詞','pron.':'代名詞','int.':'感嘆詞','interj.':'感嘆詞','art.':'冠詞','num.':'數詞','aux.':'助動詞','abbr.':'縮寫','pl.':'複數','na.':'片語','un.':'片語','det.':'限定詞'};
+const WNP={noun:'名詞',verb:'動詞',adj:'形容詞',adv:'副詞'};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+async function getJSON(u,prog){
+  const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);
+  if(!prog||!r.body)return r.json();
+  const rd=r.body.getReader();const parts=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(n)}
+  const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(b));
+}
+
+// speech
+let voice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));
+  const pref=['Samantha','Ava','Allison','Google US English','Aria','Jenny','Natural'];
+  voice=null;for(const p of pref){const v=vs.find(v=>v.name.includes(p));if(v){voice=v;break}}
+  if(!voice)voice=vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener?.('voiceschanged',pickVoice)}
+function say(t,rate){
+  if(!('speechSynthesis' in window)){st.textContent='這個瀏覽器不支援發音。';return}
+  try{speechSynthesis.cancel();speechSynthesis.resume();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||0.95;speechSynthesis.speak(u)}catch(e){}
+}
+
+function lowerBound(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m}return lo}
+function findIdx(w){const l=w.toLowerCase();let i=lowerBound(LW,l);for(;i<LW.length&&LW[i]===l;i++){if(W[i][0]===w)return i}i=lowerBound(LW,l);return i<LW.length&&LW[i]===l?i:-1}
+
+function suggest(v){
+  v=v.trim();if(!v||!IDX){sug.style.display='none';return[]}
+  let out=[];
+  if(/[㐀-鿿]/.test(v)){
+    if(!ZH){loadZh();return [['…','中文索引載入中，請稍候',0]]}
+    const hit=[];for(let i=0;i<ZH.length;i++){const z=ZH[i];const k=z.indexOf(v);if(k>=0){const exact=('、'+z+'、').includes('、'+v+'、');hit.push([i,exact?0:1,k])}}
+    hit.sort((a,b)=>a[1]-b[1]||((W[a[0]][2]||1e6)-(W[b[0]][2]||1e6))||a[2]-b[2]);
+    out=hit.slice(0,40).map(h=>[W[h[0]][0],ZH[h[0]]||W[h[0]][1],W[h[0]][2]]);
+  }else{
+    const l=v.toLowerCase();let i=lowerBound(LW,l);const pre=[];
+    for(;i<LW.length&&LW[i].startsWith(l)&&pre.length<3000;i++)pre.push(W[i]);
+    const ex=pre.filter(e=>e[0].toLowerCase()===l);
+    const rest=pre.filter(e=>e[0].toLowerCase()!==l).sort((a,b)=>(a[2]||1e6)-(b[2]||1e6)||a[0].length-b[0].length);
+    out=ex.concat(rest).slice(0,12);
+    if(ALIAS&&ALIAS[l]&&!ex.length){const t=findIdx(ALIAS[l]);if(t>=0)out.unshift([W[t][0],'（'+v+' 的原形）'+W[t][1],0])}
+  }
+  return out;
+}
+let cur=[],sel=-1;
+function showSug(){
+  cur=suggest(q.value);sel=-1;
+  if(!cur.length){sug.style.display=q.value.trim()&&IDX?'block':'none';sug.innerHTML=q.value.trim()&&IDX?'<button disabled><i>找不到符合的詞條，按 Enter 試試看</i></button>':'';return}
+  sug.innerHTML=cur.map((e,k)=>e[0]==='…'?`<button disabled><i>${esc(e[1])}</i></button>`:`<button role="option" data-k="${k}"><b>${esc(e[0])}</b><i>${esc(e[1])}</i></button>`).join('');
+  sug.style.display='block';
+}
+q.addEventListener('input',()=>{clr.style.display=q.value?'block':'none';showSug()});
+q.addEventListener('keydown',e=>{
+  const bs=[...sug.querySelectorAll('button[data-k]')];
+  if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,bs.length-1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,-1)}
+  else if(e.key==='Enter'){e.preventDefault();if(sel>=0&&cur[sel])go(cur[sel][0]);else search(q.value);return}
+  else if(e.key==='Escape'){sug.style.display='none';return}
+  else return;
+  bs.forEach((b,k)=>b.classList.toggle('on',k===sel));
+});
+sug.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(cur[+b.dataset.k][0])});
+clr.addEventListener('click',()=>{q.value='';clr.style.display='none';sug.style.display='none';q.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))sug.style.display='none'});
+
+async function search(v){
+  v=v.trim();if(!v)return;
+  if(/[㐀-鿿]/.test(v)){await loadZh();const r=suggest(v);sug.style.display='none';renderList(v,r);return}
+  let i=findIdx(v);
+  if(i<0){await loadAlias();const a=ALIAS[v.toLowerCase()];if(a)i=findIdx(a)}
+  if(i<0){const r=suggest(v);if(r.length){go(r[0][0]);return}
+    sug.style.display='none';view.innerHTML=`<div class="card"><p>找不到「${esc(v)}」。請檢查拼字，或輸入較短的開頭字母看看建議。</p></div>`;return}
+  go(W[i][0]);
+}
+function go(w){sug.style.display='none';q.blur();const h='#'+encodeURIComponent(w);if(location.hash!==h)location.hash=h;else route()}
+function loadZh(){if(!ZHP)ZHP=getJSON('data/zh.json').then(z=>{ZH=z;if(/[\u3400-\u9fff]/.test(q.value))showSug()}).catch(()=>{ZHP=null});return ZHP}
+async function loadAlias(){if(!ALIAS){try{ALIAS=await getJSON('data/alias.json')}catch(e){ALIAS={}}}}
+async function loadSyn(){if(!SYN){try{SYN=await getJSON('data/syn.json')}catch(e){SYN=[]}}return SYN}
+async function shard(n){if(!SHARDS[n])SHARDS[n]=getJSON('data/s'+n+'.json');return SHARDS[n]}
+
+function renderList(v,r){
+  view.innerHTML=`<div class="card"><h3 style="margin-top:0">中文「${esc(v)}」的英文</h3>`+(r.length?`<ul class="res">${r.map(e=>`<li><button class="lnk" data-w="${esc(e[0])}">${esc(e[0])}</button>　${esc(e[1])}</li>`).join('')}</ul>`:'<p>找不到。中文查英文只比對常用的簡短釋義，換個說法試試看。</p>')+'</div>';
+}
+
+function zhBlock(z){
+  return z.map(([lab,ss])=>{
+    const l=POS[lab]||lab.replace(/[【】]/g,'');
+    const ln=lab==='【網路】'?'其他譯法':l;
+    return `<div class="pos">${ln?`<b>${esc(ln)}</b>`:''}${ss.length>1?`<ol class="sn">${ss.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:`<span>${esc(ss[0])}</span>`}</div>`}).join('');
+}
+
+async function renderEntry(e){
+  const isP=!!e.t;
+  let h=`<article class="card"><div class="hw"><h2>${esc(e.w)}</h2>`;
+  if(e.k)h+=`<span class="kk">[${esc(e.k)}]${e.ka?'<small>≈ 近似</small>':''}</span>`;
+  h+=`<button class="spk" data-say="${esc(e.w)}">${SPK}美式發音</button><button class="spk sm" data-say="${esc(e.w)}" data-rate="0.6">慢速</button></div>`;
+  const tg=[];
+  if(isP)tg.push(`<span class="tag">${esc(TYPE[e.t]||'片語')}</span>`);
+  (e.g||[]).forEach(g=>tg.push(`<span class="tag ex">${esc(g)}</span>`));
+  (e.fl||[]).forEach(f=>tg.push(`<span class="tag${/美/.test(f)?' us':''}">${esc(f)}</span>`));
+  if(e.f)tg.push('<span class="tag">財金用法</span>');
+  if(tg.length)h+=`<div class="tags">${tg.join('')}</div>`;
+  if(e.z)h+=`<h3>中文釋義</h3>${zhBlock(e.z)}`;
+  if(e.f)h+=`<h3>財金・商業用法</h3>`+e.f.map((f,k)=>`<div class="fin"><p><b>${k+1}. ${esc(f[0])}</b></p><p class="en">${esc(f[1])} <button class="spk sm" data-say="${esc(f[1])}">${SPK}</button></p><p>${esc(f[2])}</p></div>`).join('');
+  if(e.e)h+=`<h3>例句</h3>`+e.e.map(x=>`<div class="ex"><button class="spk sm" data-say="${esc(x[0])}" aria-label="播放例句">${SPK}</button><div><div class="en">${esc(x[0])}</div><div class="zh">${esc(x[1])}</div></div></div>`).join('');
+  if(e.cc)h+=`<h3>常見搭配</h3><ul class="col">${e.cc.map(c=>`<li><b>${esc(c[0])}</b>　${esc(c[1])}</li>`).join('')}</ul>`;
+  if(e.c)h+=`<h3>${e.cc?'相關片語':'常見搭配與片語'}</h3><ul class="col">${e.c.map(c=>`<li><button class="lnk" data-w="${esc(c[0])}">${esc(c[0])}</button>　${esc(c[1])}</li>`).join('')}</ul>`;
+  if(e.y){const S=await loadSyn();h+=`<h3>同義詞辨析</h3>`+e.y.map(i=>S[i]).filter(Boolean).map(g=>`<div class="syn"><h4>${esc(g.t)}</h4>${g.words.map(w=>`<p><b>${w.w===e.w?esc(w.w):`<button class="lnk" data-w="${esc(w.w)}">${esc(w.w)}</button>`}</b>：${esc(w.d)}</p>`).join('')}</div>`).join('')}
+  if(e.x){h+=`<h3>詞形變化</h3><div class="forms">${Object.entries(e.x).map(([k,v])=>`<span><b>${esc(XF[k]||k)}</b>${esc(v)}</span>`).join('')}</div>`}
+  if(e.s){
+    const syns=[...new Set(e.s.flatMap(s=>s[4]))].slice(0,10);
+    h+=`<details${e.z?'':' open'}><summary>英英釋義（${e.s.length} 條）與同義字</summary>`+e.s.map((s,k)=>`<div class="wn"><span class="p">${k+1}. ${esc(WNP[s[0]]||s[0])}</span>${esc(s[1])}${(s[3]||[]).map(f=>` <span class="tag${/美/.test(f)?' us':''}">${esc(f)}</span>`).join('')}${s[2]?`<div class="e">${esc(s[2])}</div>`:''}${s[4]&&s[4].length?`<div class="s">同義：${esc(s[4].join(', '))}</div>`:''}</div>`).join('')+(syns.length?`<p class="note">同義字：${syns.map(s=>`<button class="lnk" data-w="${esc(s)}">${esc(s)}</button>`).join('、')}</p>`:'')+`</details>`;
+  }
+  h+='</article>';
+  view.innerHTML=h;
+  document.title=e.w+' — 英漢字典';
+  window.scrollTo(0,0);
+}
+
+view.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){say(s.dataset.say,+s.dataset.rate||0.95);return}
+  const l=e.target.closest('[data-w]');if(l){const w=l.dataset.w;q.value=w;search(w)}
+});
+
+function remember(w){try{let h=JSON.parse(localStorage.getItem('dict_hist')||'[]');h=[w,...h.filter(x=>x!==w)].slice(0,30);localStorage.setItem('dict_hist',JSON.stringify(h))}catch(e){}}
+function hist(){try{return JSON.parse(localStorage.getItem('dict_hist')||'[]')}catch(e){return[]}}
+
+function home(){
+  document.title='英漢字典 English–Chinese Dictionary';
+  const pick=(arr,n)=>{const r=[];const a=arr.slice();while(r.length<n&&a.length)r.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return r};
+  const samples=['hedge','yield','leverage','consensus','figure out','on the same page','a red flag','pose a risk','touch base','break even','look forward to','in a nutshell','liquidity','come up with','under the weather','skin in the game'];
+  const hs=hist();
+  const card=w=>{const i=findIdx(w);return i<0?'':`<button data-w="${esc(W[i][0])}"><b>${esc(W[i][0])}</b><i>${esc(W[i][1])}</i></button>`};
+  view.innerHTML=`<section class="card home"><h2>查單字、片語、慣用語</h2>
+<p>輸入英文會即時列出建議；輸入中文可以反查英文。每個詞條有 KK 音標、美式發音、分條中文釋義、例句和搭配詞，常用字另有財金用法與同義詞辨析。</p>
+<div class="stats"><div><b>${IDX.n.toLocaleString()}</b>個詞條</div><div><b>${IDX.cnt.w.toLocaleString()}</b>個單字</div><div><b>${(IDX.n-IDX.cnt.w).toLocaleString()}</b>個片語、慣用語</div></div>
+${hs.length?`<h3>最近查過</h3><div class="grid">${hs.slice(0,8).map(card).join('')}</div>`:''}
+<h3>試試看</h3><div class="grid">${pick(samples,8).map(card).join('')}</div></section>`;
+  view.querySelectorAll('.grid button').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.w;go(b.dataset.w)}));
+}
+
+async function route(){
+  if(!IDX)return;
+  const w=decodeURIComponent(location.hash.slice(1));
+  if(!w){home();return}
+  const i=findIdx(w);
+  if(i<0){q.value=w;search(w);return}
+  st.textContent='';
+  try{const arr=await shard(Math.floor(i/SH));const e=arr.find(x=>x.w===W[i][0]);if(e){q.value=e.w;clr.style.display='block';remember(e.w);await renderEntry(e)}}
+  catch(err){view.innerHTML='<div class="card"><p>資料載入失敗，請檢查網路後重新整理。</p></div>'}
+}
+window.addEventListener('hashchange',route);
+
+(async()=>{
+  try{
+    IDX=await getJSON('data/index.json',n=>{st.textContent=`字典資料載入中… ${(n/1048576).toFixed(1)} MB`;bar.firstElementChild.style.width=Math.min(95,n/26000)+'%'});
+    W=IDX.w;SH=IDX.sh;LW=W.map(e=>e[0].toLowerCase());
+    st.textContent='';bar.style.display='none';
+    loadAlias();route();
+  }catch(e){st.textContent='字典資料載入失敗，請檢查網路後重新整理。'}
+})();
+}
+</script>
+</body>
+</html>
