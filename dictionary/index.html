@@ -123,7 +123,7 @@ const POS={'n.':'名詞','v.':'動詞','vt.':'及物動詞','vi.':'不及物動�
 const WNP={noun:'名詞',verb:'動詞',adj:'形容詞',adv:'副詞'};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
-const DATAV='104629a';
+const DATAV='105853b';
 async function getJSON(u,prog){
   const r=await fetch(u+(u.includes('?')?'&':'?')+'v='+DATAV);if(!r.ok)throw new Error(u+' '+r.status);
   if(!prog||!r.body)return r.json();
@@ -245,6 +245,7 @@ async function renderEntry(e){
   if(tg.length)h+=`<div class="tags">${tg.join('')}</div>`;
   if(e.z)h+=`<h3>中文釋義</h3>${zhBlock(e.z)}`;
   if(e.f)h+=`<h3>財金・商業用法</h3>`+e.f.map((f,k)=>`<div class="fin"><p><b>${k+1}. ${esc(f[0])}</b></p><p class="en">${esc(f[1])} <button class="spk sm" data-say="${esc(f[1])}">${SPK}</button></p><p>${esc(f[2])}</p></div>`).join('');
+  if(!e.e&&e.s){const wx=[...new Set(e.s.map(s=>s[2]).filter(Boolean).flatMap(x=>x.split(/;\s*/)))].slice(0,3).map(x=>x.replace(/^"|"$/g,'')).map(x=>x.charAt(0).toUpperCase()+x.slice(1));if(wx.length)h+=`<h3>例句</h3><p class="note">英文例句</p>`+wx.map(x=>`<div class="ex"><button class="spk sm" data-say="${esc(x)}" aria-label="播放例句">${SPK}</button><div><div class="en">${esc(x)}</div></div></div>`).join('')}
   if(e.e)h+=`<h3>例句</h3>`+e.e.map(x=>`<div class="ex"><button class="spk sm" data-say="${esc(x[0])}" aria-label="播放例句">${SPK}</button><div><div class="en">${esc(x[0])}</div><div class="zh">${esc(x[1])}</div></div></div>`).join('');
   if(e.cc)h+=`<h3>常見搭配</h3><ul class="col">${e.cc.map(c=>`<li><b>${esc(c[0])}</b>　${esc(c[1])}</li>`).join('')}</ul>`;
   if(e.c)h+=`<h3>${e.cc?'相關片語':'常見搭配與片語'}</h3><ul class="col">${e.c.map(c=>`<li><button class="lnk" data-w="${esc(c[0])}">${esc(c[0])}</button>　${esc(c[1])}</li>`).join('')}</ul>`;
