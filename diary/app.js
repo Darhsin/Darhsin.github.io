@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226o';
+const VER = '20261226p';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -463,7 +463,7 @@ function homeWxHTML() {
     const d = w.data;
     return `<div class="row"><span class="wxbig">${ART.weatherIcon(d.code)}</span><div style="flex:1;min-width:0"><div class="small muted">${I('pin')} ${esc(d.place || '你所在的地方')}・今天</div><div><b class="wxt">${d.t}°C</b> <span>${WX(d.code)}</span></div><div class="small">最高 ${d.hi}°C・最低 ${d.lo}°C${d.rain != null ? `・降雨機率 ${d.rain}%` : ''}</div></div><button class="iconbtn" data-act="wxRefresh" aria-label="重新整理天氣" style="width:38px;height:38px">↻</button></div>`;
   }
-  if (w && w.err === 'denied') return '<div class="small">看不到你所在地的天氣，因為沒有允許取得位置。可以到手機的「設定 → 隱私權 → 定位服務」允許 Safari 網站取得位置，再按一下這裡。<br><button class="btn sm" data-act="wxRefresh" style="margin-top:6px">再試一次</button></div>';
+  if (w && w.err === 'denied') return '<div class="small">看不到你所在地的天氣，因為沒有允許取得位置。可以到手機的「設定 → 隱私權 → 定位服務」允許 Safari 網站（用 Chrome 的話是「設定 → Chrome → 位置」）取得位置，再按一下這裡。<br><button class="btn sm" data-act="wxRefresh" style="margin-top:6px">再試一次</button></div>';
   if (w && w.err) return '<div class="small">暫時查不到天氣，請確定有網路。<button class="btn sm" data-act="wxRefresh" style="margin-left:6px">再試一次</button></div>';
   return `<div class="row"><span class="wxbig">${ART.weatherIcon(1)}</span><div style="flex:1"><b>今天天氣如何？</b><div class="small muted">開啟定位，就能看到你所在地今天的天氣。</div></div><button class="btn sm yellow" data-act="wxRefresh">開啟定位看天氣</button></div>`;
 }
@@ -1165,7 +1165,9 @@ const GUIDE_HTML = () => `
 <h2>特色一覽</h2>
 ${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['跟著天氣換封面', `${ART.SCENES.length} 張小貓封面，每次打開隨機換，配合當地天氣和時間，有梵谷、畢卡索、草間彌生和現代日系插畫等畫風。`], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
 <h2>1. 加到手機桌面</h2>
-<p><b>iPhone：</b>用 Safari 打開這個網址 → 按下方的「分享」按鈕 → 選「加入主畫面」→ 按「加入」。之後從桌面的小貓圖示打開，就像一般 App。</p>
+<p><b>iPhone（Safari）：</b>用 Safari 打開這個網址 → 按下方的「分享」按鈕 → 選「加入主畫面」→ 按「加入」。之後從桌面的小貓圖示打開，就像一般 App。</p>
+<p><b>iPhone（Chrome）：</b>iOS 16.4 以上可以用。用 Chrome 打開這個網址 → 按網址列右邊的「分享」圖示（方框加向上的箭頭）→ 往下滑，選「加入主畫面」→ 按「加入」。之後一樣從桌面的小貓圖示打開。</p>
+<ul class="small"><li>在 Chrome 分頁裡寫的日記，和從桌面圖示打開的日記<b>分開存放</b>。請加到主畫面後，固定從小貓圖示打開；如果已經在分頁裡寫了，先到「備份」存一份，再到圖示打開的 App 裡還原。</li><li>要看所在地天氣和記錄地點，請到手機的「設定 → Chrome → 位置」選「使用 App 期間」。</li><li>如果按麥克風沒有反應，可以用鍵盤上的麥克風（聽寫）說話，一樣會變成文字。</li><li>Face ID 如果不能開啟，用密碼解鎖就好，日記一樣是加密的。</li></ul>
 <p><b>Android：</b>用 Chrome 打開 → 按右上角「⋮」→ 選「加到主畫面」或「安裝應用程式」。</p>
 <p><b>封面：</b>首頁有 ${ART.SCENES.length} 張小貓封面，畫風有奈良美智式、梵谷式、畢卡索式、草間彌生式，還有極簡線條、復古平面、昭和懷舊、清透電影感、未來科技、繽紛可愛等現代日系插畫風。每次打開 App 會隨機換一張；開啟定位後，會從適合你所在地天氣和時間的封面裡挑：晴天、陰天、下雨、打雷、起霧、下雪、清晨、黃昏和晚上，各有適合的畫面。點一下封面可以換下一張，也可以在「設定」改成全部隨機換，或固定用某一張。</p>
 <h2>2. 第一次使用</h2>
