@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226s';
+const VER = '20261226t';
 const GOOGLE_CLIENT_ID = '138035305211-ggle40agqbbtlakdgopco49962eamjug.apps.googleusercontent.com';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -18,6 +18,7 @@ const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Dat
 const fmtD = s => { const d = parseD(s); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`; };
 const fmtShort = s => { const d = parseD(s); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; };
 const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, '0')).join('');
+const inAppBrowser = () => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent);
 const isMobile = () => /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const sizeTxt = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -1165,6 +1166,7 @@ const GUIDE_HTML = () => `
 <h2>特色一覽</h2>
 ${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['跟著天氣換封面', `${ART.SCENES.length} 張小貓封面，每次打開隨機換，配合當地天氣和時間，有梵谷、畢卡索、草間彌生和現代日系插畫等畫風。`], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
 <h2>1. 加到手機桌面</h2>
+<div class="warn"><b>先複製網址再打開：</b>請先複製網址 <b>darhsin.github.io/diary</b>，再貼到 Safari 或 Chrome 打開。<b>不要在 LINE、Facebook 裡直接點連結</b>，那裡面的瀏覽器不能加到主畫面，寫的日記也會存在別的地方。</div>
 <p><b>iPhone（Safari）：</b>用 Safari 打開這個網址 → 按下方的「分享」按鈕 → 選「加入主畫面」→ 按「加入」。之後從桌面的小貓圖示打開，就像一般 App。</p>
 <p><b>iPhone（Chrome）：</b>iOS 16.4 以上可以用。用 Chrome 打開這個網址 → 按網址列旁邊的「分享」圖示（方框加向上的箭頭，有的在左邊、有的在右邊）→ 往下滑，按「檢視更多內容」→ 選「加入主畫面」→ 按「加入」。之後一樣從桌面的小貓圖示打開。</p>
 <ul class="small"><li>在 Chrome 分頁裡寫的日記，和從桌面圖示打開的日記<b>分開存放</b>。請加到主畫面後，固定從小貓圖示打開；如果已經在分頁裡寫了，先到「備份」存一份，再到圖示打開的 App 裡還原。</li><li>要看所在地天氣和記錄地點，請到手機的「設定 → Chrome → 位置」選「使用 App 期間」。</li><li>如果按麥克風沒有反應，可以用鍵盤上的麥克風（聽寫）說話，一樣會變成文字。</li><li>Face ID 如果不能開啟，用密碼解鎖就好，日記一樣是加密的。</li></ul>
@@ -1204,11 +1206,11 @@ const WXC = () => `<div class="card wxcard"><div class="clockrow" id="clock">${c
 async function gate(kind, p) {
   S.gate = kind; document.body.style.background = '';
   const G = {
-    disclaimer: () => `<div class="gate"><div class="hero" style="margin-bottom:10px">${coverSVG()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
+    disclaimer: () => `<div class="gate">${inAppBrowser() ? `<div class="warn" style="margin-bottom:12px"><b>你現在是在 LINE 或 Facebook 裡打開的。</b>請先複製網址 darhsin.github.io/diary，再貼到 Safari 或 Chrome 打開，才能加到主畫面，日記也才會好好保存。</div>` : ''}<div class="hero" style="margin-bottom:10px">${coverSVG()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
       <h2>免責聲明</h2><div class="disc">${DISC_HTML}</div>
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
-    welcome: () => `<div class="gate"><div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
+    welcome: () => `<div class="gate">${inAppBrowser() ? `<div class="warn" style="margin-bottom:12px"><b>你現在是在 LINE 或 Facebook 裡打開的。</b>請先複製網址 darhsin.github.io/diary，再貼到 Safari 或 Chrome 打開，才能加到主畫面，日記也才會好好保存。</div>` : ''}<div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
       ${GOOGLE_CLIENT_ID ? `<button class="btn block" data-g="restoreDrive" style="margin-top:10px">${I('cloud')}從 Google 雲端硬碟還原</button>` : ''}
