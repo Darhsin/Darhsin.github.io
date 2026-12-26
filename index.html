@@ -111,6 +111,8 @@
   footer .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
   footer .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; border: 1.4px solid var(--pen); }
   footer p { font-size: 13px; color: var(--muted); }
+  footer .visits { display: inline-block; font-size: 14px; color: var(--ink); background: var(--paper); border: 2px solid var(--pen); border-radius: 999px; padding: 2px 16px; margin-bottom: 10px; box-shadow: 2px 3px 0 rgba(91,85,82,.12); }
+  footer .visits b { color: var(--red); font-variant-numeric: tabular-nums; }
 
   .cloud { animation: drift 14s ease-in-out infinite alternate; }
   .cloud.c2 { animation-duration: 18s; }
@@ -379,6 +381,7 @@
 <footer>
   <div class="wrap">
     <div class="dots"><i style="background:#e0453a"></i><i style="background:#f4c430"></i><i style="background:#cfe3ee"></i><i style="background:#f6d6d6"></i></div>
+    <p class="visits" id="visits" hidden>訪客人次：<b id="visit-n"></b></p>
     <p>&copy; 2026 陳達新　以 GitHub Pages 架設</p>
   </div>
 </footer>
@@ -392,6 +395,22 @@ document.querySelectorAll('.copy').forEach(function (b) {
     function fallback() { var t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
   });
 });
+
+(function () {
+  // 訪客計數：每個瀏覽器分頁階段只算一次，不用 cookie。
+  var base = 'https://abacus.jasoncameron.dev/', key = 'darhsin.github.io/home-visits';
+  var counted = false;
+  try { counted = sessionStorage.getItem('vd_home_counted') === '1'; } catch (e) {}
+  fetch(base + (counted ? 'get/' : 'hit/') + key, { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || typeof d.value !== 'number') return;
+      try { sessionStorage.setItem('vd_home_counted', '1'); } catch (e) {}
+      document.getElementById('visit-n').textContent = d.value.toLocaleString('zh-TW');
+      document.getElementById('visits').hidden = false;
+    })
+    .catch(function () {});
+})();
 </script>
 </body>
 </html>
