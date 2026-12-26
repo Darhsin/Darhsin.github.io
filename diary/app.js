@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226k';
+const VER = '20261226l';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -396,12 +396,12 @@ V.home = () => {
   <div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<div class="greet">${greet}</div><span class="scene-name">${esc(coverName())}</span></div>
   ${WXC()}
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
-  ${privacyCard('data-act="go" data-v="privacy"')}
   ${calHTML()}
   <div class="row" style="margin-top:8px"><span class="small muted">有小腳印的日子都寫了日記。</span><span class="spacer"></span><button class="btn sm ghost" data-act="selStart">選幾天給 AI</button></div>
   ${ago.length ? `<h2>以前的今天</h2>${ago.map(e => `<div class="small muted">${parseD(t).getFullYear() - parseD(e.date).getFullYear()} 年前的今天</div>${entryLi(e)}`).join('')}` : ''}
   <h2>最近的日記</h2>
-  ${recent.length ? recent.map(entryLi).join('') : `<div class="empty">還沒有日記。<br>按上面的「寫今天的日記」開始吧。</div>`}`;
+  ${recent.length ? recent.map(entryLi).join('') : `<div class="empty">還沒有日記。<br>按上面的「寫今天的日記」開始吧。</div>`}
+  <div style="margin-top:22px">${privacyCard('data-act="go" data-v="privacy"')}</div>`;
 };
 /* 隱私保證（首頁與歡迎頁） */
 const privacyCard = act => `<div class="card privacy"><b class="pv-h">${I('lock')} 隱私保證：開發者絕對看不到你的日記</b>
@@ -1199,11 +1199,11 @@ async function gate(kind, p) {
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
     welcome: () => `<div class="gate"><div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
-      ${privacyCard('data-g="privacy"')}
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
       ${GOOGLE_CLIENT_ID ? `<button class="btn block" data-g="restoreDrive" style="margin-top:10px">${I('cloud')}從 Google 雲端硬碟還原</button>` : ''}
-      <div class="row" style="justify-content:center;margin-top:14px"><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div></div>`,
+      <div class="row" style="justify-content:center;margin-top:14px"><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div>
+      <div style="margin-top:18px">${privacyCard('data-g="privacy"')}</div></div>`,
     create: () => `<div class="gate"><h1>設定密碼</h1><p>這個密碼用來加密你的日記。開發者不知道它，也<b>沒有辦法幫你重設</b>。</p>
       <input type="password" id="p1" placeholder="密碼（至少 6 個字）" autocomplete="new-password"><input type="password" id="p2" placeholder="再輸入一次" style="margin-top:10px" autocomplete="new-password">
       <label class="check"><input type="checkbox" id="pshow"><span>顯示密碼</span></label>
