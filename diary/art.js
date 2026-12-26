@@ -29,6 +29,10 @@ function cup(x, y, k){
 function kitten(x, y, k, opts){
   opts = opts || {};
   k = k || 1;
+  const cid = 'kc' + Math.random().toString(36).slice(2, 7);
+  const bodyDots = opts.dots ? `<defs><clipPath id="${cid}b"><ellipse cx="0" cy="52" rx="35.5" ry="31.5"/></clipPath><clipPath id="${cid}h"><ellipse cx="0" cy="0" rx="51.5" ry="44.5"/></clipPath></defs>
+    <g clip-path="url(#${cid}b)" fill="#e0453a">${[[-22,34,5],[-6,30,4],[12,32,5.5],[26,42,4],[-28,52,4.5],[-12,48,6],[6,50,4],[22,58,6],[-20,66,5],[0,66,5.5],[14,74,4],[-6,80,3.5]].map(([x,y,r],i)=>`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i*0.23).toFixed(2)}s"/>`).join('')}</g>` : '';
+  const headDots = opts.dots ? `<g clip-path="url(#${cid}h)" fill="#e0453a">${[[-30,-30,6],[-12,-38,5],[6,-40,4],[-42,-12,5],[40,-14,4.5],[-46,8,3.5],[46,6,4],[-22,-24,3.5],[28,-30,3],[0,-28,3.2],[-38,30,4],[38,30,4]].map(([x,y,r],i)=>`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i*0.19+0.4).toFixed(2)}s"/>`).join('')}</g>` : '';
   const eyes = opts.sleep
     ? `<path d="M-25 3 q7 6 14 0 M11 3 q7 6 14 0" stroke="${PEN}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
     : `<g class="k-eyes"><ellipse cx="-18" cy="2" rx="5.8" ry="8" fill="#3b3433"/><ellipse cx="18" cy="2" rx="5.8" ry="8" fill="#3b3433"/>
@@ -41,6 +45,7 @@ function kitten(x, y, k, opts){
       <ellipse cx="-14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
       <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
     </g>
+    ${bodyDots}
     <g class="k-head">
     <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
       <path d="M-46 -14 L-42 -62 L-12 -40 Z" fill="#fffaf2"/>
@@ -49,6 +54,7 @@ function kitten(x, y, k, opts){
       <ellipse cx="0" cy="0" rx="53" ry="46" fill="#fffaf2"/>
       <path d="M20 -44 C40 -40 52 -24 52 -4 C40 -10 28 -22 20 -44 Z" fill="#d8d2cc" stroke="none"/>
     </g>
+    ${headDots}
     <ellipse cx="-31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     <ellipse cx="31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     ${eyes}
@@ -87,6 +93,29 @@ function hero(){
   <g opacity=".45" transform="translate(40 206) rotate(-20)">${[0,1,2].map(i=>`<g transform="translate(${i*26} ${i%2?6:-4}) scale(.35)"><g fill="#c9a77a"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></g>`).join('')}</g>
   <path d="M352 182 l8 -10 l8 10 z" fill="#f4c7c3" stroke="${PEN}" stroke-width="1"/>
   ${kitten(168, 148, .82)}
+  ${cup(268, 174, .9)}
+  </svg>`;
+}
+
+function heroDots(){
+  const sky = [];
+  let i = 0;
+  for (let y = 10; y <= 104; y += 15) for (let x = (y / 15) % 2 ? 4 : 12; x <= 400; x += 17) { const r = [2.4, 3.6, 4.6][(i * 7 + x) % 3]; sky.push(`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${((x + y) / 140).toFixed(2)}s"/>`); i++; }
+  const seaRow = (y, r, gap, cls) => { let c = ''; for (let x = -gap * 2; x <= 400 + gap * 2; x += gap) c += `<circle cx="${x}" cy="${y}" r="${r}"/>`; return `<g class="${cls}" fill="#fff">${c}</g>`; };
+  const sand = []; i = 0;
+  for (let y = 172; y <= 236; y += 13) for (let x = (y % 2 ? 6 : 16); x <= 400; x += 21) { const r = [3, 5, 7, 4][(i * 5 + y) % 4]; sand.push(`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${((x * 0.7 + y) / 120).toFixed(2)}s"/>`); i++; }
+  return `<svg viewBox="0 0 400 240" class="hero-art kusama" role="img" aria-label="滿是圓點的海邊，小貓和一杯熱咖啡">
+  <defs>${pencil('pcA',3)}<clipPath id="kSea"><path d="M0 108 Q100 100 200 108 T400 106 V166 H0Z"/></clipPath></defs>
+  <rect width="400" height="240" fill="#f6c628"/>
+  <g fill="#1c1c1c">${sky.join('')}</g>
+  <g class="kring-wrap">${[0, 1, 2].map(n => `<circle class="kring" cx="330" cy="46" r="30" fill="none" stroke="#e0453a" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11" style="animation-delay:${n * 1.6}s"/>`).join('')}</g>
+  <g class="ksun"><circle cx="330" cy="46" r="27" fill="#e0453a" stroke="#1c1c1c" stroke-width="2"/>${[[330, 46, 5], [318, 36, 3.5], [343, 37, 4], [318, 56, 4], [342, 57, 3.5], [330, 29, 3], [330, 63, 3], [313, 46, 3], [347, 46, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}</g>
+  <path d="M0 108 Q100 100 200 108 T400 106 V166 H0Z" fill="#e0453a"/>
+  <g clip-path="url(#kSea)">${seaRow(116, 3.2, 18, 'krow r1')}${seaRow(130, 4.6, 22, 'krow r2')}${seaRow(146, 3.6, 18, 'krow r1')}${seaRow(160, 5.2, 24, 'krow r2')}</g>
+  <path class="foam" d="M0 160 Q120 148 230 160 T400 154 V240 H0Z" fill="#fff7e6"/>
+  <path d="M0 160 Q120 148 230 160 T400 154" fill="none" stroke="#1c1c1c" stroke-width="2.5"/>
+  <g fill="#e0453a">${sand.join('')}</g>
+  ${kitten(168, 146, .82, {dots: true})}
   ${cup(268, 174, .9)}
   </svg>`;
 }
@@ -194,5 +223,5 @@ function icon(name){
   return `<svg viewBox="0 0 40 40" class="ic" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 }
 
-window.ART = { hero, sleepy, paw, cubistCat, cubistBanner, weatherIcon, icon, MOODS, kitten, cup };
+window.ART = { hero, heroDots, sleepy, paw, cubistCat, cubistBanner, weatherIcon, icon, MOODS, kitten, cup };
 })();

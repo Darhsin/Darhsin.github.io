@@ -234,3 +234,18 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
   .hero-art *,.sleep-art *,.steam path{animation:none!important}
   .hero-art .floaty circle{opacity:.7}
 }
+
+/* 草間彌生風格首頁 */
+.hero-art.kusama .kd{transform-box:fill-box;transform-origin:center;animation:kpulse 3.2s ease-in-out infinite}
+@keyframes kpulse{0%,100%{transform:scale(.62)}50%{transform:scale(1.15)}}
+.hero-art.kusama .ksun{transform-box:fill-box;transform-origin:center;animation:kspin 24s linear infinite}
+@keyframes kspin{to{transform:rotate(360deg)}}
+.hero-art.kusama .kring{transform-box:fill-box;transform-origin:center;animation:kring 4.8s ease-out infinite;opacity:0}
+@keyframes kring{0%{transform:scale(.9);opacity:.95}100%{transform:scale(3.2);opacity:0}}
+.hero-art.kusama .r1{animation:kslide1 6s linear infinite}
+.hero-art.kusama .r2{animation:kslide2 8s linear infinite}
+@keyframes kslide1{from{transform:translateX(0)}to{transform:translateX(36px)}}
+@keyframes kslide2{from{transform:translateX(0)}to{transform:translateX(-48px)}}
+.hero-art.kusama .foam{animation:none}
+.hero:has(.kusama) .greet{background:#fffdf8;border:2px solid #1c1c1c;border-radius:14px;padding:2px 10px}
+@media (prefers-reduced-motion: reduce){.hero-art.kusama .kring{opacity:0}}
