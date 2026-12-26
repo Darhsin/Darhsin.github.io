@@ -329,3 +329,14 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 .hero-art .ck-head{animation:cktilt 5s ease-in-out infinite}
 @keyframes cktilt{0%,100%{transform:translate(-50px,-78px)}50%{transform:translate(-50px,-81px)}}
 @media (prefers-reduced-motion: reduce){.hero-art .flash,.hero-art .bolt{opacity:0}}
+.hero-art .rays{transform-origin:250px 150px;animation:kspin 60s linear infinite}
+.hero-art .slide{animation:slide 6s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(160px)}}
+.hero-art .strap{animation:strap 2.4s ease-in-out infinite}
+@keyframes strap{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.hero-art .tvflick{animation:flick 1.6s steps(2) infinite}
+@keyframes flick{0%{opacity:.1}50%{opacity:.35}}
+.hero-art .pop{transform-box:fill-box;transform-origin:center;animation:kpulse 2.6s ease-in-out infinite}
+.hero-art .holo{transform-origin:200px 64px;animation:kspin 14s linear infinite}
+.hero-art .gsway{transform-box:fill-box;transform-origin:50% 100%;animation:wag 3s ease-in-out infinite}
+.hero-art .lc-tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 2.8s ease-in-out infinite}

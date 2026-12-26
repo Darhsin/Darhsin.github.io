@@ -303,6 +303,116 @@ S.push({name: '畢卡索風・月亮的夜', style: '畢卡索風', draw: () => 
   <g stroke="#1c1c1c" stroke-width="3" fill="none"><polyline points="0,140 180,150 400,130"/><polyline points="220,0 180,150"/><polyline points="0,190 220,170 400,200"/></g>
   ${cubistKitten(170, 140, .84, ['#d77a7a', '#2f5d9e', '#efe4cf', '#d9a441'])}`)});
 
+
+/* ---------- 現代日系插畫風（只取整體感覺的原創畫面） ---------- */
+/* 線條小貓：極簡黑線、留白 */
+function lineCat(x, y, k, c, fill) {
+  c = c || '#1c1c1c';
+  return `<g transform="translate(${x} ${y}) scale(${k})" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="${fill || '#fff'}">
+    <path class="lc-tail" d="M30 70 q34 -6 30 -40" fill="none"/>
+    <path d="M-30 40 q-6 40 4 44 h52 q10 -4 4 -44"/>
+    <path d="M-40 6 q-4 -30 2 -44 l20 16 q18 -6 36 0 l20 -16 q6 14 2 44 q-4 30 -40 32 q-36 -2 -40 -32 z"/>
+    <g class="k-eyes" fill="${c}" stroke="none"><circle cx="-14" cy="8" r="2.8"/><circle cx="14" cy="8" r="2.8"/></g>
+    <path d="M-4 18 q4 4 8 0" fill="none"/>
+  </g>`;
+}
+S.push({name: '光影風・逆光的黃昏', style: '光影動漫風', w: ['clear', 'cloudy'], t: ['dusk', 'day'], draw: () => svg('逆光黃昏裡的小貓', `<linearGradient id="ly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f7a"/><stop offset=".55" stop-color="#e98a6b"/><stop offset="1" stop-color="#ffd69a"/></linearGradient><radialGradient id="lsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e0"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient><linearGradient id="lray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2c8" stop-opacity="0"/><stop offset=".5" stop-color="#fff2c8" stop-opacity=".45"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></linearGradient>`,
+  `<rect width="400" height="240" fill="url(#ly)"/>
+  <circle class="glow" cx="250" cy="150" r="120" fill="url(#lsun)"/>
+  <g class="rays" opacity=".8">${[-40, -20, 0, 20, 40].map((a, i) => `<rect x="130" y="146" width="240" height="${6 + i % 2 * 4}" fill="url(#lray)" transform="rotate(${a} 250 150)"/>`).join('')}</g>
+  <path d="M0 196 Q120 186 220 194 T400 190 V240 H0Z" fill="#3b2c4a"/>
+  <g fill="#3b2c4a"><rect x="300" y="90" width="5" height="106"/><path d="M286 92 H320 M290 104 H316" stroke="#3b2c4a" stroke-width="3"/></g>
+  <path d="M286 92 Q200 70 0 84" fill="none" stroke="#3b2c4a" stroke-width="1.5"/>
+  ${K(200, 146, .8, {scarf: '#3b5ca8'})}
+  <path d="M160 116 q-6 30 4 76 M240 116 q6 30 -4 76" fill="none" stroke="#fff6d8" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+  ${fallers(18, 71, i => `<circle r="${1 + (i % 3) * .8}" fill="#fff6d8" opacity=".9"/>`, 9, 'snow')}`)});
+
+S.push({name: '極簡線條風・一杯咖啡', style: '極簡線條風', w: ['clear', 'cloudy', 'rain', 'fog', 'thunder', 'snow'], t: ['day', 'night', 'dawn', 'dusk'], draw: () => svg('極簡線條的小貓與咖啡', '',
+  `<rect width="400" height="240" fill="#fbfaf7"/>
+  <path d="M40 196 H360" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round"/>
+  ${lineCat(170, 126, .9)}
+  <g stroke="#1c1c1c" stroke-width="2.4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M236 166 h34 l-4 30 h-26 z"/><path d="M270 172 q12 2 8 14 q-3 6 -10 4" fill="none"/>
+  <g class="steam" fill="none"><path class="s1" d="M246 156 q-6 -8 0 -16 q6 -8 0 -16"/><path class="s2" d="M258 156 q-6 -8 0 -16 q6 -8 0 -16"/></g></g>
+  <circle cx="330" cy="60" r="18" fill="#e0453a"/>`)});
+
+S.push({name: '復古平面風・電車的窗邊', style: '復古平面風', w: ['clear', 'cloudy', 'rain'], t: ['day', 'dusk'], draw: () => svg('復古平面風電車窗邊的小貓', `<clipPath id="tw1"><rect x="40" y="30" width="150" height="104" rx="14"/></clipPath><clipPath id="tw2"><rect x="210" y="30" width="150" height="104" rx="14"/></clipPath>`,
+  `<rect width="400" height="240" fill="#e8d3a8"/>
+  ${[['tw1', 40], ['tw2', 210]].map(([id, x0]) => `<g clip-path="url(#${id})"><rect x="${x0}" y="30" width="150" height="104" fill="#7fc4c0"/><g class="slide"><circle cx="${x0 + 40}" cy="60" r="16" fill="#f4c430"/><path d="M${x0 - 160} 134 L${x0 - 100} 92 L${x0 - 50} 120 L${x0} 84 L${x0 + 60} 118 L${x0 + 110} 90 L${x0 + 170} 124 L${x0 + 230} 96 L${x0 + 300} 134 Z" fill="#3e8a6e"/><path d="M${x0 - 160} 134 L${x0 + 320} 134 L${x0 + 320} 116 Q${x0 + 80} 108 ${x0 - 160} 120 Z" fill="#e8786a"/></g></g>`).join('')}
+  <g fill="none" stroke="#1c1c1c" stroke-width="4"><rect x="40" y="30" width="150" height="104" rx="14"/><rect x="210" y="30" width="150" height="104" rx="14"/></g>
+  <rect x="0" y="140" width="400" height="16" fill="#b8423a"/><g fill="#e8d3a8">${Array.from({length: 20}, (_, i) => `<rect x="${i * 20 + 4}" y="145" width="10" height="6"/>`).join('')}</g>
+  <rect x="0" y="156" width="400" height="84" fill="#2f5d7c"/><g stroke="#e8d3a8" stroke-width="2" opacity=".5">${Array.from({length: 14}, (_, i) => `<path d="M${i * 30} 160 l20 20 M${i * 30 + 20} 160 l-20 20"/>`).join('')}</g>
+  <g fill="#1c1c1c">${[60, 130, 270, 340].map(x => `<g class="strap" style="transform-origin:${x}px 0px"><path d="M${x} 0 V14" stroke="#1c1c1c" stroke-width="3"/><circle cx="${x}" cy="22" r="8" fill="none" stroke="#1c1c1c" stroke-width="3"/></g>`).join('')}</g>
+  ${K(200, 148, .78, {scarf: '#b8423a', book: '#f4c430'})}`)});
+
+S.push({name: '昭和懷舊風・暖桌與橘子', style: '昭和懷舊風', w: ['clear', 'cloudy', 'rain', 'fog', 'thunder', 'snow'], t: ['night', 'dusk'], draw: () => svg('昭和懷舊暖桌旁的小貓', '',
+  `<rect width="400" height="240" fill="#e6d6b8"/>
+  <g stroke="#8a6a48" stroke-width="2" opacity=".5">${Array.from({length: 9}, (_, i) => `<path d="M${i * 46 + 10} 0 V150"/>`).join('')}</g>
+  <rect x="24" y="24" width="96" height="78" fill="#2e3b4e"/><g fill="#f2d38a"><circle cx="50" cy="44" r="1.4"/><circle cx="92" cy="58" r="1.2"/><circle cx="70" cy="36" r="1"/></g><circle cx="96" cy="40" r="9" fill="#f6e7b0"/>
+  <g fill="none" stroke="#5b4636" stroke-width="5"><rect x="24" y="24" width="96" height="78"/><path d="M72 24 V102 M24 63 H120"/></g>
+  <g transform="translate(300 64)"><rect x="-40" y="-30" width="80" height="62" rx="10" fill="#9b6b43" stroke="#3a2a1c" stroke-width="3"/><rect x="-32" y="-22" width="52" height="44" rx="8" fill="#a7c4b0" stroke="#3a2a1c" stroke-width="2"/><rect class="tvflick" x="-32" y="-22" width="52" height="44" rx="8" fill="#f2fff4" opacity=".25"/><circle cx="30" cy="-10" r="4" fill="#3a2a1c"/><circle cx="30" cy="6" r="4" fill="#3a2a1c"/><path d="M-10 -30 l-14 -22 M10 -30 l14 -22" stroke="#3a2a1c" stroke-width="2"/><path d="M-30 32 l-6 12 M30 32 l6 12" stroke="#3a2a1c" stroke-width="3"/></g>
+  <rect y="150" width="400" height="90" fill="#c9b27a"/><g stroke="#a8915a" stroke-width="2">${Array.from({length: 6}, (_, i) => `<path d="M${i * 80} 150 V240"/>`).join('')}</g>
+  ${K(150, 132, .74, {scarf: '#5f8a6a'})}
+  <path d="M60 176 Q200 160 340 176 L360 236 H40 Z" fill="#d1544b" stroke="#5b2a24" stroke-width="2.4"/><g fill="#f2d0a0" opacity=".7">${Array.from({length: 10}, (_, i) => `<circle cx="${80 + i * 26}" cy="${200 + (i % 2) * 14}" r="5"/>`).join('')}</g>
+  <rect x="70" y="166" width="260" height="12" rx="3" fill="#8a5a36" stroke="#3a2a1c" stroke-width="2"/>
+  <g stroke="#3a2a1c" stroke-width="1.6">${[[236, 156], [252, 158], [244, 148]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#f2922c"/><path d="M${x} ${y - 8} l2 -3" />`).join('')}</g>
+  ${ART.cup(284, 160, .5)}`)});
+
+S.push({name: '極簡風景風・遠山與小路', style: '極簡風景風', w: ['clear', 'cloudy', 'fog'], t: ['day', 'dawn'], draw: () => svg('極簡風景裡的小貓', '',
+  `<rect width="400" height="240" fill="#f1ede4"/>
+  <circle cx="300" cy="64" r="22" fill="#f2b36a"/>
+  <g class="cloud"><rect x="60" y="50" width="70" height="10" rx="5" fill="#fff"/></g>
+  <path d="M0 140 L90 96 L150 128 L230 84 L320 130 L400 108 V240 H0Z" fill="#9fb4b0"/>
+  <path d="M0 168 Q140 150 260 166 T400 160 V240 H0Z" fill="#c7d2a8"/>
+  <path d="M190 240 Q210 200 250 182 Q270 172 300 166" fill="none" stroke="#efe6d2" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#5f7a5a">${[[60, 170], [80, 176], [330, 166]].map(([x, y]) => `<path d="M${x} ${y} l-7 16 h14 z"/><rect x="${x - 1}" y="${y + 16}" width="2" height="5"/>`).join('')}</g>
+  ${K(250, 160, .34, {scarf: '#e0453a'})}
+  <g class="birds" stroke="#5b5552" stroke-width="1.2" fill="none"><path d="M120 80 q4 -4 8 0 q4 -4 8 0"/></g>`)});
+
+S.push({name: '鮮豔時尚風・粉紅與青藍', style: '鮮豔時尚風', w: ['clear', 'cloudy'], t: ['day', 'night'], draw: () => svg('鮮豔時尚風的小貓', '',
+  `<rect width="400" height="240" fill="#ff5fa2"/>
+  <path d="M0 0 H180 L120 240 H0Z" fill="#22c3d6"/><path d="M300 0 H400 V240 H250Z" fill="#ffd23f"/>
+  <g class="pop" fill="none" stroke="#fff" stroke-width="4">${[[60, 60, 20], [340, 180, 26], [330, 50, 12]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+  <g fill="#1c1c1c">${Array.from({length: 24}, (_, i) => `<circle cx="${270 + (i % 6) * 18}" cy="${90 + Math.floor(i / 6) * 18}" r="3"/>`).join('')}</g>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M30 200 l40 -10 M40 214 l40 -10"/></g>
+  ${K(200, 128, .9, {scarf: '#1c1c1c'})}
+  <g transform="translate(200 104)"><rect x="-50" y="-6" width="40" height="16" rx="8" fill="#1c1c1c"/><rect x="10" y="-6" width="40" height="16" rx="8" fill="#1c1c1c"/><path d="M-10 0 H10" stroke="#1c1c1c" stroke-width="4"/><path d="M-44 -2 l10 0" stroke="#22c3d6" stroke-width="3"/><path d="M16 -2 l10 0" stroke="#22c3d6" stroke-width="3"/></g>`)});
+
+S.push({name: '清透電影風・夏天的大雲', style: '清透電影風', w: ['clear'], t: ['day'], draw: () => svg('夏天大雲下的小貓', `<linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fe0"/><stop offset=".7" stop-color="#a9dcf7"/><stop offset="1" stop-color="#e8f7ff"/></linearGradient><radialGradient id="flare" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`,
+  `<rect width="400" height="240" fill="url(#cs)"/>
+  <g class="cloud c2" fill="#fff">${[[120, 130, 60], [170, 100, 50], [220, 90, 56], [270, 110, 48], [310, 130, 44], [200, 128, 70]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+  <g fill="#d6ebf7">${[[150, 150, 50], [230, 152, 60], [300, 150, 40]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+  <circle class="glow" cx="60" cy="40" r="60" fill="url(#flare)"/><g fill="#fff" opacity=".35"><circle cx="120" cy="80" r="10"/><circle cx="160" cy="104" r="5"/><circle cx="210" cy="134" r="14"/></g>
+  <path d="M0 176 Q200 168 400 180 V240 H0Z" fill="#3aa37a"/><path d="M0 200 Q200 192 400 204 V240 H0Z" fill="#2c8a63"/>
+  <g stroke="#7fd3a6" stroke-width="1.4">${Array.from({length: 40}, (_, i) => `<path class="gsway" d="M${i * 10 + 4} 240 l${i % 2 ? 3 : -3} -${10 + i % 4 * 3}"/>`).join('')}</g>
+  <path d="M330 180 V120" stroke="#5b5552" stroke-width="3"/><path d="M318 122 H342" stroke="#5b5552" stroke-width="3"/>
+  ${K(170, 150, .66, {scarf: '#ffffff'})}
+  ${ART.cup(240, 200, .5)}`)});
+
+S.push({name: '未來科技風・霓虹城市', style: '未來科技風', w: ['clear', 'cloudy', 'rain'], t: ['night'], draw: () => svg('霓虹未來城市裡的小貓', `<linearGradient id="nc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2a"/><stop offset="1" stop-color="#2a1050"/></linearGradient>`,
+  `<rect width="400" height="240" fill="url(#nc)"/>
+  <g fill="#141a3e" stroke="#2ee6ff" stroke-width="1.2">${[[10, 60, 40], [56, 30, 34], [96, 80, 30], [290, 40, 36], [330, 70, 30], [364, 24, 34]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${180 - y}"/>`).join('')}</g>
+  <g fill="#2ee6ff" opacity=".8">${Array.from({length: 30}, (_, i) => `<rect class="tw" x="${[16, 62, 102, 296, 336, 370][i % 6] + (i % 3) * 8}" y="${[70, 40, 90, 50, 80, 34][i % 6] + Math.floor(i / 6) * 18}" width="4" height="6" style="animation-delay:-${(i * .37).toFixed(2)}s"/>`).join('')}</g>
+  <g class="holo"><circle cx="200" cy="64" r="34" fill="none" stroke="#ff4fd8" stroke-width="2" stroke-dasharray="6 4"/><circle cx="200" cy="64" r="22" fill="none" stroke="#2ee6ff" stroke-width="1.5"/><path d="M178 64 H222 M200 42 V86" stroke="#2ee6ff" stroke-width="1"/></g>
+  <path d="M0 180 H400 V240 H0Z" fill="#120a2a"/>
+  <g stroke="#ff4fd8" stroke-width="1" opacity=".6">${Array.from({length: 11}, (_, i) => `<path d="M200 180 L${i * 40} 240"/>`).join('')}<path d="M0 196 H400 M0 214 H400"/></g>
+  <path d="M120 180 H280" stroke="#2ee6ff" stroke-width="3"/>
+  ${K(200, 140, .74, {scarf: '#2ee6ff'})}
+  <ellipse cx="200" cy="208" rx="56" ry="6" fill="#2ee6ff" opacity=".35"/>`)});
+
+S.push({name: '繽紛可愛風・森林的朋友', style: '繽紛可愛風', w: ['clear', 'cloudy'], t: ['day'], draw: () => {
+  const bunny = (x, y) => `<g transform="translate(${x} ${y})" stroke="#5b5552" stroke-width="2"><ellipse cx="-7" cy="-34" rx="6" ry="16" fill="#fff"/><ellipse cx="7" cy="-34" rx="6" ry="16" fill="#fff"/><ellipse cx="0" cy="0" rx="20" ry="18" fill="#fff"/><circle cx="-6" cy="-2" r="2" fill="#5b5552"/><circle cx="6" cy="-2" r="2" fill="#5b5552"/><circle cx="-12" cy="4" r="3" fill="#ffb3c7" stroke="none"/><circle cx="12" cy="4" r="3" fill="#ffb3c7" stroke="none"/></g>`;
+  const bear = (x, y) => `<g transform="translate(${x} ${y})" stroke="#5b5552" stroke-width="2"><circle cx="-16" cy="-16" r="8" fill="#c98a5a"/><circle cx="16" cy="-16" r="8" fill="#c98a5a"/><circle cx="0" cy="0" r="22" fill="#c98a5a"/><ellipse cx="0" cy="8" rx="9" ry="7" fill="#f3d7b8"/><circle cx="-8" cy="-4" r="2" fill="#5b5552"/><circle cx="8" cy="-4" r="2" fill="#5b5552"/><circle cx="0" cy="5" r="2.5" fill="#5b5552"/></g>`;
+  return svg('和森林朋友在一起的小貓', '',
+  `<rect width="400" height="240" fill="#fff4f8"/>
+  <g>${Array.from({length: 26}, (_, i) => `<circle cx="${Math.round(sr(300 + i) * 400)}" cy="${Math.round(sr(340 + i) * 150)}" r="${3 + (i % 3) * 2}" fill="${['#ffb3c7', '#a7d8f0', '#ffe08a', '#b8e6b0', '#d6c2ff'][i % 5]}" opacity=".8" class="tw" style="animation-delay:-${(i * .3).toFixed(1)}s"/>`).join('')}</g>
+  <path d="M0 170 Q200 150 400 170 V240 H0Z" fill="#b8e6b0"/>
+  <g>${Array.from({length: 12}, (_, i) => { const x = 20 + i * 34, y = 196 + (i % 3) * 12; return `<g class="bfly" transform="translate(${x} ${y})"><circle r="5" fill="${['#ff7aa2', '#ffd23f', '#7ab8ff', '#c08aff'][i % 4]}"/><circle r="2" fill="#fff"/></g>`; }).join('')}</g>
+  ${bunny(90, 176)}${bear(316, 178)}
+  ${K(200, 140, .8, {scarf: '#ff7aa2'})}
+  <g transform="translate(250 60)" class="fly"><path d="M0 0 q-10 -12 -20 0 q10 6 20 0 q10 -12 20 0 q-10 6 -20 0" fill="#7ab8ff" stroke="#5b5552" stroke-width="1.6"/></g>
+  <g stroke="#5b5552" stroke-width="1.6"><circle cx="146" cy="196" r="9" fill="#ffd23f"/><circle cx="146" cy="196" r="3.5" fill="#ff7aa2"/><circle cx="262" cy="200" r="8" fill="#ff7aa2"/><circle cx="262" cy="200" r="3" fill="#fff"/></g>`);
+}});
+
 /* 每張封面適合的天氣、時段與月份 */
 const TAGS = [
   [['clear', 'cloudy'], ['day']], [['rain', 'thunder'], ['day', 'night']], [['clear', 'cloudy'], ['night']], [['clear', 'cloudy'], ['day'], [2, 3, 4]],
@@ -312,7 +422,7 @@ const TAGS = [
   [['clear', 'cloudy'], ['night']], [['clear', 'cloudy'], ['day']], [['rain'], ['day', 'night']], [['clear'], ['day']],
   [['rain', 'thunder'], ['day']], [['clear', 'cloudy', 'fog'], ['night']]
 ];
-S.forEach((sc, i) => { const t = TAGS[i] || [['clear', 'cloudy'], ['day']]; sc.w = t[0]; sc.t = t[1]; sc.m = t[2] || null; });
+S.forEach((sc, i) => { if (sc.w) return; const t = TAGS[i] || [['clear', 'cloudy'], ['day']]; sc.w = t[0]; sc.t = t[1]; sc.m = t[2] || null; });
 function wxCat(code) { if (code == null) return null; if (code >= 95) return 'thunder'; if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'; if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear'; }
 /* 依天氣、時段和月份挑一張；同樣的條件在同一天會挑到同一張 */
 function pickScene(ctx) {
@@ -326,6 +436,7 @@ function pickScene(ctx) {
   else pool = pool.filter(i => S[i].w.includes('clear'));
   if (!pool.length) return dayIndex();
   const exact = pool.filter(i => S[i].t.includes(phase)); const weighted = pool.concat(exact);
+  if (ctx && ctx.roll != null) return weighted[Math.floor(ctx.roll * weighted.length) % weighted.length];
   const n = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
   return weighted[n % weighted.length];
 }

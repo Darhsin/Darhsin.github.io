@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226n';
+const VER = '20261226o';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -431,13 +431,15 @@ async function backupRemind() {
 }
 
 /* 首頁封面：每天輪播，可固定或點一下換 */
+let coverRoll = Math.random(), hiddenAt = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 10 * 6e4) { coverRoll = Math.random(); try { refreshCover(); } catch (e) {} } });
 function lastWx() { const d = S.homeWx && S.homeWx.data; if (d) return {cat: ART.wxCat(d.code), isDay: d.isDay}; try { const j = JSON.parse(localStorage.getItem('vd_lastwx') || 'null'); if (j && Date.now() - j.at < 3 * 36e5) return j; } catch (e) {} return null; }
 function coverIdx() {
   const c = S.settings.cover; const t = ymd(new Date());
   if (S.settings.coverDay && S.settings.coverDay.d === t) return S.settings.coverDay.i;
   if (c != null && c !== 'auto' && c !== 'weather' && ART.SCENES[c]) return +c;
-  if (c === 'auto') return ART.dayScene();
-  return ART.pickScene(lastWx());
+  if (c === 'auto') return Math.floor(coverRoll * ART.SCENES.length) % ART.SCENES.length;
+  return ART.pickScene(Object.assign({}, lastWx() || {}, {roll: coverRoll}));
 }
 function refreshCover() {
   const i = coverIdx();
@@ -1118,7 +1120,7 @@ A.after_sync = async () => { S.gdState = await DB.get('kv', 'gd') || {}; const m
 /* 設定 */
 V.settings = () => `${topBar('密碼、Face ID 與設定')}
   <div class="card"><h3 style="margin-top:0">Face ID／指紋解鎖</h3><p class="small" id="fidState">檢查中…</p><div id="fidBtns"></div></div>
-  <div class="card"><h3 style="margin-top:0">首頁封面</h3><p class="small">共有 ${ART.SCENES.length} 張封面，有奈良美智式、梵谷式、畢卡索式和草間彌生式的畫風。預設會跟著你所在地的天氣和時間挑一張（下雨就是雨天的畫面，晚上就是夜晚的畫面）；在首頁點一下封面也可以換。</p><select id="coverSel"><option value="weather" ${S.settings.cover == null || S.settings.cover === 'weather' ? 'selected' : ''}>跟著當地天氣和時間換（推薦）</option><option value="auto" ${S.settings.cover === 'auto' ? 'selected' : ''}>每天輪流換</option>${ART.SCENES.map((s, i) => `<option value="${i}" ${String(S.settings.cover) === String(i) ? 'selected' : ''}>固定用：${esc(s.name)}</option>`).join('')}</select></div>
+  <div class="card"><h3 style="margin-top:0">首頁封面</h3><p class="small">共有 ${ART.SCENES.length} 張封面，有奈良美智式、梵谷式、畢卡索式、草間彌生式，以及極簡線條、昭和懷舊、清透電影感、未來科技等現代日系插畫風。預設每次打開都會從適合當地天氣和時間的封面裡隨機挑一張（下雨就是雨天的畫面，晚上就是夜晚的畫面）；在首頁點一下封面也可以換。</p><select id="coverSel"><option value="weather" ${S.settings.cover == null || S.settings.cover === 'weather' ? 'selected' : ''}>跟著天氣和時間隨機換（推薦）</option><option value="auto" ${S.settings.cover === 'auto' ? 'selected' : ''}>全部隨機換</option>${ART.SCENES.map((s, i) => `<option value="${i}" ${String(S.settings.cover) === String(i) ? 'selected' : ''}>固定用：${esc(s.name)}</option>`).join('')}</select></div>
   <div class="card"><h3 style="margin-top:0">離開多久自動上鎖</h3><select id="alock">${[[0, '馬上（離開超過 10 秒）'], [1, '1 分鐘'], [5, '5 分鐘'], [15, '15 分鐘'], [60, '1 小時']].map(([v, l]) => `<option value="${v}" ${S.settings.autolock === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="card"><label class="check" style="margin:0"><input type="checkbox" id="aplace" ${S.settings.autoplace ? 'checked' : ''}><span>寫今天的日記時，自動記下地點和天氣</span></label></div>
   <div class="card"><h3 style="margin-top:0">更改密碼</h3><input type="password" id="np1" placeholder="新密碼（至少 6 個字）" autocomplete="new-password"><input type="password" id="np2" placeholder="再輸入一次" style="margin-top:8px" autocomplete="new-password"><button class="btn yellow block" data-act="chgPw" style="margin-top:10px">更改密碼</button></div>
@@ -1161,11 +1163,11 @@ const PRIVACY_HTML = `<div class="promise"><b class="big">開發者絕對看不�
 const GUIDE_HTML = () => `
 <div class="promise"><b class="big">開發者絕對看不到你的日記</b>日記只加密存在你自己的手機，和你自己選擇的 Google 雲端硬碟。這個 App 沒有伺服器，日記不會經過任何人。詳見下面「隱私」一節。</div>
 <h2>特色一覽</h2>
-${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['跟著天氣換封面', `${ART.SCENES.length} 張小貓封面跟著當地天氣和時間換，有梵谷、畢卡索、草間彌生等畫風。`], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
+${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['跟著天氣換封面', `${ART.SCENES.length} 張小貓封面，每次打開隨機換，配合當地天氣和時間，有梵谷、畢卡索、草間彌生和現代日系插畫等畫風。`], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
 <h2>1. 加到手機桌面</h2>
 <p><b>iPhone：</b>用 Safari 打開這個網址 → 按下方的「分享」按鈕 → 選「加入主畫面」→ 按「加入」。之後從桌面的小貓圖示打開，就像一般 App。</p>
 <p><b>Android：</b>用 Chrome 打開 → 按右上角「⋮」→ 選「加到主畫面」或「安裝應用程式」。</p>
-<p><b>封面：</b>首頁有 ${ART.SCENES.length} 張小貓封面，畫風有奈良美智式、梵谷式、畢卡索式和草間彌生式。開啟定位後，封面會跟著你所在地的天氣和時間換：晴天、陰天、下雨、打雷、起霧、下雪、清晨、黃昏和晚上，各有適合的畫面。點一下封面可以換下一張，也可以在「設定」改成每天輪流換，或固定用某一張。</p>
+<p><b>封面：</b>首頁有 ${ART.SCENES.length} 張小貓封面，畫風有奈良美智式、梵谷式、畢卡索式、草間彌生式，還有極簡線條、復古平面、昭和懷舊、清透電影感、未來科技、繽紛可愛等現代日系插畫風。每次打開 App 會隨機換一張；開啟定位後，會從適合你所在地天氣和時間的封面裡挑：晴天、陰天、下雨、打雷、起霧、下雪、清晨、黃昏和晚上，各有適合的畫面。點一下封面可以換下一張，也可以在「設定」改成全部隨機換，或固定用某一張。</p>
 <h2>2. 第一次使用</h2>
 <ol><li>讀完免責聲明，按「我同意，開始使用」。</li><li>設定密碼（至少 6 個字）。這個密碼用來加密日記，<b>沒有人能幫你重設</b>。</li><li>App 會給你一組<b>復原碼</b>。請抄在紙上或拍照存好，忘記密碼時要用它。</li><li>iPhone 可以開啟 Face ID 解鎖，之後看一下手機就能打開日記。</li></ol>
 <h2>3. 寫日記</h2>
