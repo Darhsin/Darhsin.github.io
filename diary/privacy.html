@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口說日記・隱私權政策</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+body{margin:0;background:#fbf7f0;color:#4a4440;font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}
+.small{color:#8b827c;font-size:14px}
+.box{background:#fff;border:2px solid #5b5552;border-radius:16px;padding:14px 18px;margin:16px 0}
+ul{padding-left:1.3em}li{margin:4px 0}
+a{color:#2f5d9e}hr{border:0;border-top:2px dashed #d9cfc2;margin:36px 0}
+</style>
+</head>
+<body><main>
+<h1>口說日記・隱私權政策</h1>
+<p class="small">最後更新：2026 年 12 月 26 日</p>
+
+<div class="box"><b>開發者看不到你的日記。</b>口說日記沒有伺服器，日記在你的手機上加密後才儲存，只有知道密碼的你打得開。</div>
+
+<h2>1. 我們收集哪些資料</h2>
+<p>口說日記不收集任何個人資料。App 沒有帳號系統、沒有伺服器，也沒有分析、廣告或追蹤程式。你寫的日記、照片、影片、錄音、地點和心情，都只存在你自己的裝置上；開啟雲端同步時，則存在你自己的 Google 雲端硬碟裡。</p>
+
+<h2>2. 資料怎麼保護</h2>
+<ul>
+<li>每一篇日記和每個檔案，存進裝置前都先用你的密碼加密（AES-256-GCM）。</li>
+<li>密碼本身不會被儲存或傳送。忘記密碼時，只能用你自己保管的復原碼解鎖。</li>
+<li>開發者沒有任何方法解開或讀取你的日記。</li>
+</ul>
+
+<h2>3. Google 雲端硬碟同步（自行選擇開啟）</h2>
+<ul>
+<li>開啟同步時，你的裝置直接連到你自己的 Google 帳號，不經過開發者的任何主機。</li>
+<li>App 只要求 <b>drive.file</b> 權限，也就是只能讀寫 App 自己建立的檔案（「口說日記（加密）」資料夾裡的檔案），看不到你雲端硬碟裡的其他東西。</li>
+<li>上傳的都是已經加密的檔案。登入用的存取權杖只留在你的裝置上，開發者拿不到。</li>
+<li>App 從 Google API 取得的資料，只用來替你儲存和還原你自己的日記，不會傳給任何人，也不會用於廣告或訓練 AI 模型。App 使用 Google API 取得的資料時，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服務使用者資料政策</a>，包括其中的「有限使用」規定。</li>
+<li>你隨時可以在 App 裡中斷同步，或到 Google 帳戶的「第三方應用程式和服務」移除口說日記的存取權。</li>
+</ul>
+
+<h2>4. 會用到的其他服務</h2>
+<p>下面這些服務只會收到座標、日期或聲音，<b>不會收到你的日記內容</b>：</p>
+<ul>
+<li><b>地點名稱：</b>把位置座標送到 OpenStreetMap（Nominatim）或 BigDataCloud 查地名。</li>
+<li><b>天氣：</b>把位置座標和日期送到 Open-Meteo 查天氣。</li>
+<li><b>地圖：</b>從 CARTO／OpenStreetMap 下載地圖圖片。</li>
+<li><b>語音轉文字：</b>由你手機的系統（Apple 或 Google）處理。</li>
+</ul>
+<p>不想用的話，可以在設定裡關掉自動記地點，改用打字或鍵盤聽寫。</p>
+
+<h2>5. 資料什麼時候會離開 App</h2>
+<p>只有你自己按「複製給 AI」「匯出」（備份檔、PDF、Notion）或「分享」時，內容才會離開 App，而且是交到你自己選擇的地方。</p>
+
+<h2>6. 刪除資料</h2>
+<p>在 App 裡刪除日記，或清除瀏覽器的網站資料，就會刪除裝置上的日記。雲端硬碟上的檔案在你自己的 Google 雲端硬碟裡，你可以自行刪除「口說日記（加密）」資料夾。</p>
+
+<h2>7. 兒童</h2>
+<p>口說日記不收集任何人的個人資料，也不會刻意收集兒童的資料。</p>
+
+<h2>8. 政策更新</h2>
+<p>如果本政策有變更，會更新這一頁和上方的日期，並在 App 的公告欄告訴大家。</p>
+
+<h2>9. 聯絡方式</h2>
+<p>有任何問題或建議，歡迎寫信到 <a href="mailto:dhchen@ntu.edu.tw">dhchen@ntu.edu.tw</a>。</p>
+
+<hr>
+<h1 style="font-size:22px">Voice Diary (口說日記) — Privacy Policy</h1>
+<p class="small">Last updated: December 26, 2026</p>
+<ul>
+<li><b>No data collection.</b> The app has no server, no accounts, no analytics, no ads and no tracking. Diary entries and media are stored only on your device, encrypted with your password (AES-256-GCM). The developer cannot read them.</li>
+<li><b>Google Drive (optional).</b> If you turn on sync, your device connects directly to your own Google account. The app requests only the <code>drive.file</code> scope, so it can access only files it created, and it uploads only encrypted files. The access token stays on your device. Data obtained through Google APIs is used only to store and restore your own diary, is never transferred to anyone, and is not used for advertising or AI training. The app's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+<li><b>Third-party services.</b> Coordinates and dates are sent to OpenStreetMap/Nominatim or BigDataCloud (place names), Open-Meteo (weather) and CARTO/OpenStreetMap (map tiles). Speech is converted to text by your phone's operating system. No diary content is sent to these services.</li>
+<li><b>Deletion.</b> Delete entries in the app or clear the site's browser data; delete the "口說日記（加密）" folder in your Google Drive to remove synced files. You can revoke access at any time in your Google Account settings.</li>
+<li><b>Contact:</b> <a href="mailto:dhchen@ntu.edu.tw">dhchen@ntu.edu.tw</a></li>
+</ul>
+</main></body></html>
