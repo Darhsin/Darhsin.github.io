@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226i';
+const VER = '20261226j';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -391,7 +391,7 @@ V.home = () => {
   const selBar = S.sel ? `<div class="card" style="position:sticky;top:6px;z-index:5;background:#fff4f0"><b>選日子給 AI 改寫成心情記錄</b><div class="small">點有小腳印的日子來選，已選 <b>${S.sel.size}</b> 天。</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="selCancel">取消</button><span class="spacer"></span><button class="btn sm primary" data-act="selGo" ${S.sel.size ? '' : 'disabled'}>下一步</button></div></div>` : '';
   return `<div class="top"><h1>口說日記</h1><button class="iconbtn" data-act="lock" aria-label="上鎖">${I('lock')}</button></div>
   ${selBar}
-  <div class="hero">${ART.hero()}<div class="greet">${greet}</div></div>
+  <div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<div class="greet">${greet}</div><span class="scene-name">${esc(coverName())}</span></div>
   ${WXC()}
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
   ${calHTML()}
@@ -400,6 +400,23 @@ V.home = () => {
   <h2>最近的日記</h2>
   ${recent.length ? recent.map(entryLi).join('') : `<div class="empty">還沒有日記。<br>按上面的「寫今天的日記」開始吧。</div>`}`;
 };
+/* 首頁封面：每天輪播，可固定或點一下換 */
+function coverIdx() {
+  const c = S.settings.cover; const t = ymd(new Date());
+  if (S.settings.coverDay && S.settings.coverDay.d === t) return S.settings.coverDay.i;
+  if (c != null && c !== 'auto' && ART.SCENES[c]) return +c;
+  return ART.dayScene();
+}
+const coverSVG = () => ART.scene(coverIdx());
+const coverName = () => ART.SCENES[coverIdx()].name;
+async function nextCover(el) {
+  const i = (coverIdx() + 1) % ART.SCENES.length;
+  S.settings.coverDay = {d: ymd(new Date()), i}; await DB.put('kv', S.settings, 'settings');
+  const h = el.closest('.hero'); if (!h) return;
+  const old = h.querySelector('svg.hero-art'); if (old) old.outerHTML = ART.scene(i);
+  const n = h.querySelector('.scene-name'); if (n) n.textContent = ART.SCENES[i].name;
+}
+
 /* 首頁：所在地今天的天氣 */
 function homeWxHTML() {
   const w = S.homeWx;
@@ -1063,6 +1080,7 @@ A.after_sync = async () => { S.gdState = await DB.get('kv', 'gd') || {}; const m
 /* 設定 */
 V.settings = () => `${topBar('密碼、Face ID 與設定')}
   <div class="card"><h3 style="margin-top:0">Face ID／指紋解鎖</h3><p class="small" id="fidState">檢查中…</p><div id="fidBtns"></div></div>
+  <div class="card"><h3 style="margin-top:0">首頁封面</h3><p class="small">共有 ${ART.SCENES.length} 張封面，每天自動換一張；在首頁點一下封面也可以換。</p><select id="coverSel"><option value="auto" ${S.settings.cover == null || S.settings.cover === 'auto' ? 'selected' : ''}>每天自動換</option>${ART.SCENES.map((s, i) => `<option value="${i}" ${String(S.settings.cover) === String(i) ? 'selected' : ''}>固定用：${esc(s.name)}</option>`).join('')}</select></div>
   <div class="card"><h3 style="margin-top:0">離開多久自動上鎖</h3><select id="alock">${[[0, '馬上（離開超過 10 秒）'], [1, '1 分鐘'], [5, '5 分鐘'], [15, '15 分鐘'], [60, '1 小時']].map(([v, l]) => `<option value="${v}" ${S.settings.autolock === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="card"><label class="check" style="margin:0"><input type="checkbox" id="aplace" ${S.settings.autoplace ? 'checked' : ''}><span>寫今天的日記時，自動記下地點和天氣</span></label></div>
   <div class="card"><h3 style="margin-top:0">更改密碼</h3><input type="password" id="np1" placeholder="新密碼（至少 6 個字）" autocomplete="new-password"><input type="password" id="np2" placeholder="再輸入一次" style="margin-top:8px" autocomplete="new-password"><button class="btn yellow block" data-act="chgPw" style="margin-top:10px">更改密碼</button></div>
@@ -1071,6 +1089,7 @@ V.settings = () => `${topBar('密碼、Face ID 與設定')}
   <div class="card" style="border-color:#9f2d25"><h3 style="margin-top:0">清除這台裝置上的日記</h3><p class="small">會刪掉這台裝置上所有日記、照片和設定，無法復原。雲端硬碟和備份檔裡的不會被刪。</p><button class="btn ghost block" data-act="wipe" style="color:#9f2d25">清除這台裝置的資料</button></div>`;
 A.after_settings = async () => {
   $('#alock').addEventListener('change', async e => { S.settings.autolock = +e.target.value; await DB.put('kv', S.settings, 'settings'); toast('已更新'); });
+  $('#coverSel').addEventListener('change', async e => { S.settings.cover = e.target.value === 'auto' ? 'auto' : +e.target.value; S.settings.coverDay = null; await DB.put('kv', S.settings, 'settings'); toast('已更新首頁封面'); });
   $('#aplace').addEventListener('change', async e => { S.settings.autoplace = e.target.checked; await DB.put('kv', S.settings, 'settings'); });
   const f = await DB.get('kv', 'faceid'); const av = await faceAvailable();
   const fs = $('#fidState'); if (!fs) return;
@@ -1102,10 +1121,11 @@ const PRIVACY_HTML = `<div class="promise"><b class="big">開發者絕對看不�
 const GUIDE_HTML = () => `
 <div class="promise"><b class="big">開發者絕對看不到你的日記</b>日記只加密存在你自己的手機，和你自己選擇的 Google 雲端硬碟。這個 App 沒有伺服器，日記不會經過任何人。詳見下面「隱私」一節。</div>
 <h2>特色一覽</h2>
-${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
+${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。'], ['自動記日期時間', '每篇日記都記下日期和時間，也可以補寫以前的日子。'], ['照片、影片、錄音', '日記裡可以放照片、影片和一段錄音。'], ['地點與天氣', '自動記下你在哪裡、當天天氣如何。'], ['足跡地圖', '所有去過的地方都在地圖上，一鍵用 Google 地圖打開。'], ['月曆回顧', '寫過的日子會出現小貓腳印，點一下就能回顧那天。'], ['以前的今天', '首頁會出現一年前、兩年前的今天寫了什麼。'], ['每天換封面', '首頁有十多張小貓封面，每天自動輪播，點一下就能換。'], ['標籤與搜尋', '用旅行、工作、家庭等標籤分類；用關鍵字、心情、地點、日期區間都能找。'], ['關鍵字統計', '看一個詞出現幾次、出現在哪幾個月，以及你最常寫的詞。'], ['心情紀錄', '用立體派的小貓臉記心情，看心情的長期變化。'], ['密碼、Face ID、加密', '日記全部加密；可以用 Face ID 或指紋解鎖。'], ['雲端同步', '可以選擇同步到你自己的 Google 雲端硬碟，換手機也不怕。'], ['AI 回顧與心情記錄', '一鍵整理成給 AI 的文字，請你自己的 AI 寫月度、年度回顧，或把幾天的日記改寫成心情記錄。'], ['匯出', '可以匯出加密備份、整年 PDF，或匯出到 Notion。']].map(([a, b]) => `<div class="feature"><i></i><div><b>${a}</b>：${b}</div></div>`).join('')}
 <h2>1. 加到手機桌面</h2>
 <p><b>iPhone：</b>用 Safari 打開這個網址 → 按下方的「分享」按鈕 → 選「加入主畫面」→ 按「加入」。之後從桌面的小貓圖示打開，就像一般 App。</p>
 <p><b>Android：</b>用 Chrome 打開 → 按右上角「⋮」→ 選「加到主畫面」或「安裝應用程式」。</p>
+<p><b>封面：</b>首頁有 ${ART.SCENES.length} 張小貓封面（海邊、雨天、星空、櫻花、雪地、日出、窗邊、夕陽、野餐、秋天…），每天自動換一張。點一下封面可以換下一張，也可以在「設定」固定用某一張。</p>
 <h2>2. 第一次使用</h2>
 <ol><li>讀完免責聲明，按「我同意，開始使用」。</li><li>設定密碼（至少 6 個字）。這個密碼用來加密日記，<b>沒有人能幫你重設</b>。</li><li>App 會給你一組<b>復原碼</b>。請抄在紙上或拍照存好，忘記密碼時要用它。</li><li>iPhone 可以開啟 Face ID 解鎖，之後看一下手機就能打開日記。</li></ol>
 <h2>3. 寫日記</h2>
@@ -1139,11 +1159,11 @@ const WXC = () => `<div class="card wxcard"><div class="clockrow" id="clock">${c
 async function gate(kind, p) {
   S.gate = kind; document.body.style.background = '';
   const G = {
-    disclaimer: () => `<div class="gate"><div class="hero" style="margin-bottom:10px">${ART.hero()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
+    disclaimer: () => `<div class="gate"><div class="hero" style="margin-bottom:10px">${coverSVG()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
       <h2>免責聲明</h2><div class="disc">${DISC_HTML}</div>
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
-    welcome: () => `<div class="gate"><div class="hero">${ART.hero()}</div>${WXC()}<h1 class="center">口說日記</h1>
+    welcome: () => `<div class="gate"><div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
@@ -1243,6 +1263,7 @@ document.addEventListener('click', async ev => {
   const el = ev.target.closest('[data-act]');
   if (el && el.dataset.act === 'wxRefresh') { S.homeWx = {asked: true}; loadHomeWx(true); return; }
   if (el && el.dataset.act === 'doUpdate') { doUpdate(); return; }
+  if (el && el.dataset.act === 'nextCover') { nextCover(el); return; }
   if (!el || !S.unlocked) return;
   const a = el.dataset.act; const d = S.draft;
   switch (a) {

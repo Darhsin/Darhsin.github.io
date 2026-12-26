@@ -69,7 +69,7 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 /* 首頁 */
 .hero{border:2px solid var(--pen);border-radius:var(--r);overflow:hidden;background:var(--blue);margin:4px 0 12px;position:relative}
 .hero-art{display:block;width:100%;height:auto}
-.hero .greet{position:absolute;left:14px;top:10px;font-weight:700;font-size:18px;color:var(--ink);text-shadow:0 1px 0 #fff}
+.hero .greet{position:absolute;left:10px;top:8px;font-weight:700;font-size:17px;color:var(--ink);background:rgba(255,253,248,.85);border-radius:999px;padding:1px 12px}
 .hero .greet small{display:block;font-weight:500;font-size:14px;color:var(--pen)}
 .steam path{animation:steam 3.2s ease-in-out infinite}
 .steam .s2{animation-delay:.9s}.steam .s3{animation-delay:1.7s}
@@ -260,3 +260,41 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 #updBar{position:fixed;left:0;right:0;top:0;z-index:70;padding:calc(6px + var(--safe-t)) 10px 6px;background:var(--yellow);border-bottom:2px solid var(--pen);text-align:center}
 #updBar button{background:none;border:0;font-weight:700;font-size:15px;text-decoration:underline}
 .gate .wxcard{margin-top:0;margin-bottom:12px}
+
+/* 封面場景動畫 */
+.hero-art .rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translateY(0)}to{transform:translateY(60px)}}
+.hero-art .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.1s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.hero-art .tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.hero-art .shoot{animation:shoot 7s ease-in infinite;opacity:0}
+@keyframes shoot{0%,78%{transform:translate(40px,10px);opacity:0}80%{opacity:1}92%{transform:translate(220px,80px);opacity:0}100%{opacity:0}}
+.hero-art .fly circle{animation:tw 2.4s ease-in-out infinite}
+.hero-art .fly{animation:drift 9s ease-in-out infinite alternate}
+.hero-art .glow{animation:glowc 4s ease-in-out infinite}
+@keyframes glowc{0%,100%{opacity:.75}50%{opacity:1}}
+.hero-art .write{transform-box:fill-box;transform-origin:0% 100%;animation:write 1.6s ease-in-out infinite}
+@keyframes write{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-6px,1px) rotate(-6deg)}50%{transform:translate(-12px,0) rotate(0)}75%{transform:translate(-6px,1px) rotate(5deg)}}
+.hero-art .rise{animation:rise 9s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(16px)}to{transform:translateY(-14px)}}
+.hero-art .mist{animation:waves 9s ease-in-out infinite}
+.hero-art .curtain{transform-box:fill-box;transform-origin:50% 0%;animation:curtain 5s ease-in-out infinite}
+.hero-art .curtain.c2{animation-delay:-2.5s}
+@keyframes curtain{0%,100%{transform:skewX(0)}50%{transform:skewX(2.5deg)}}
+.hero-art .plantsway{transform-box:fill-box;transform-origin:50% 100%;animation:tilt 4s ease-in-out infinite}
+.hero-art .birds{animation:birds 14s linear infinite}
+@keyframes birds{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.hero-art .bfly{animation:bfly 11s ease-in-out infinite}
+.hero-art .bfly.b2{animation-duration:14s;animation-delay:-6s}
+@keyframes bfly{0%{transform:translate(40px,150px)}25%{transform:translate(140px,110px)}50%{transform:translate(260px,140px)}75%{transform:translate(340px,100px)}100%{transform:translate(40px,150px)}}
+.hero-art .wing{transform-box:fill-box;transform-origin:center;animation:wing .35s ease-in-out infinite alternate}
+@keyframes wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.hero-art [class^=petal],.hero-art [class^=snow],.hero-art [class^=leaf]{animation-name:fallA;animation-timing-function:linear;animation-iteration-count:infinite}
+.hero-art .petal2,.hero-art .snow2,.hero-art .leaf2{animation-name:fallB}
+.hero-art .petal3,.hero-art .snow3,.hero-art .leaf3{animation-name:fallC}
+@keyframes fallA{from{transform:translate(0,0) rotate(0)}50%{transform:translate(-18px,130px) rotate(140deg)}to{transform:translate(10px,280px) rotate(300deg)}}
+@keyframes fallB{from{transform:translate(0,0) rotate(0)}50%{transform:translate(20px,130px) rotate(-120deg)}to{transform:translate(-14px,280px) rotate(-260deg)}}
+@keyframes fallC{from{transform:translate(0,0) rotate(0)}50%{transform:translate(-8px,140px) rotate(90deg)}to{transform:translate(24px,280px) rotate(200deg)}}
+.hero{cursor:pointer}
+.hero .scene-name{position:absolute;right:10px;bottom:8px;font-size:12.5px;background:rgba(255,253,248,.85);border:1.5px solid var(--pen);border-radius:999px;padding:1px 10px;color:var(--pen)}

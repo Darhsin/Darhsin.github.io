@@ -46,6 +46,7 @@ function kitten(x, y, k, opts){
       <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
     </g>
     ${bodyDots}
+    ${opts.scarf ? `<g filter="url(#pcA)" stroke="${PEN}" stroke-width="2"><path d="M-34 36 Q0 52 34 36 L34 46 Q0 62 -34 46 Z" fill="${opts.scarf}"/><path d="M14 46 L22 74 L32 70 L26 44 Z" fill="${opts.scarf}"/></g><g fill="#fff" opacity=".8"><circle cx="-18" cy="45" r="2.2"/><circle cx="0" cy="49" r="2.2"/><circle cx="18" cy="45" r="2.2"/><circle cx="25" cy="62" r="1.8"/></g>` : ''}
     <g class="k-head">
     <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
       <path d="M-46 -14 L-42 -62 L-12 -40 Z" fill="#fffaf2"/>
@@ -65,6 +66,7 @@ function kitten(x, y, k, opts){
       <path d="M34 8 L60 3 M34 13 L60 14 M34 18 L58 25"/>
     </g>
     </g>
+    ${opts.book ? `<g class="k-book" filter="url(#pcA)" stroke="${PEN}" stroke-width="2" stroke-linejoin="round"><path d="M0 70 Q-20 62 -42 66 L-42 92 Q-20 88 0 96 Z" fill="#fffdf8"/><path d="M0 70 Q20 62 42 66 L42 92 Q20 88 0 96 Z" fill="#fffdf8"/><path d="M-34 72 q14 -3 28 2 M-34 79 q14 -3 28 2 M8 74 q14 -5 28 -2 M8 81 q14 -5 28 -2" fill="none" stroke-width="1.2" opacity=".6"/><path d="M-44 92 Q-20 88 0 98 Q20 88 44 92" fill="none" stroke="${opts.book}" stroke-width="4"/></g>` : ''}
   </g>`;
 }
 
@@ -223,5 +225,5 @@ function icon(name){
   return `<svg viewBox="0 0 40 40" class="ic" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 }
 
-window.ART = { hero, heroDots, sleepy, paw, cubistCat, cubistBanner, weatherIcon, icon, MOODS, kitten, cup };
+window.ART = { pencil, hero, heroDots, sleepy, paw, cubistCat, cubistBanner, weatherIcon, icon, MOODS, kitten, cup };
 })();

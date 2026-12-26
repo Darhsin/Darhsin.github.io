@@ -1,6 +1,6 @@
 /* 只快取 App 本身的檔案，讓沒網路時也能打開。日記不在這裡，日記在 IndexedDB 裡加密保存。 */
-const C = 'vd-20261226i';
-const FILES = ['./', 'index.html', 'style.css?v=20261226i', 'art.js?v=20261226i', 'app.js?v=20261226i', 'leaflet.js', 'leaflet.css', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const C = 'vd-20261226j';
+const FILES = ['./', 'index.html', 'style.css?v=20261226j', 'art.js?v=20261226j', 'scenes.js?v=20261226j', 'app.js?v=20261226j', 'leaflet.js', 'leaflet.css', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
