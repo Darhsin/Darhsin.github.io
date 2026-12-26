@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226d';
+const VER = '20261226e';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -391,7 +391,7 @@ V.home = () => {
   const selBar = S.sel ? `<div class="card" style="position:sticky;top:6px;z-index:5;background:#fff4f0"><b>選日子給 AI 改寫成心情記錄</b><div class="small">點有小腳印的日子來選，已選 <b>${S.sel.size}</b> 天。</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="selCancel">取消</button><span class="spacer"></span><button class="btn sm primary" data-act="selGo" ${S.sel.size ? '' : 'disabled'}>下一步</button></div></div>` : '';
   return `<div class="top"><h1>口說日記</h1><button class="iconbtn" data-act="lock" aria-label="上鎖">${I('lock')}</button></div>
   ${selBar}
-  <div class="hero">${ART.heroDots()}<div class="greet">${greet}<small>${now.getMonth() + 1}月${now.getDate()}日 星期${WD[now.getDay()]}</small></div></div>
+  <div class="hero">${ART.hero()}<div class="greet">${greet}<small>${now.getMonth() + 1}月${now.getDate()}日 星期${WD[now.getDay()]}</small></div></div>
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
   ${calHTML()}
   <div class="row" style="margin-top:8px"><span class="small muted">有小腳印的日子都寫了日記。</span><span class="spacer"></span><button class="btn sm ghost" data-act="selStart">選幾天給 AI</button></div>
@@ -1101,11 +1101,11 @@ V.disc = () => `${topBar('免責聲明')}<div class="disc" style="max-height:non
 async function gate(kind, p) {
   S.gate = kind; document.body.style.background = '';
   const G = {
-    disclaimer: () => `<div class="gate"><div class="hero" style="margin-bottom:10px">${ART.heroDots()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
+    disclaimer: () => `<div class="gate"><div class="hero" style="margin-bottom:10px">${ART.hero()}</div><h1 class="center">口說日記</h1><p class="center muted" style="margin-top:0">用說的寫日記，只有你看得到。</p>
       <h2>免責聲明</h2><div class="disc">${DISC_HTML}</div>
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
-    welcome: () => `<div class="gate"><div class="hero">${ART.heroDots()}</div><h1 class="center">口說日記</h1>
+    welcome: () => `<div class="gate"><div class="hero">${ART.hero()}</div><h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
