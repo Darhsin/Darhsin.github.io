@@ -110,6 +110,15 @@
   .copy { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.8px solid var(--pen); border-radius: 999px; padding: 2px 12px; cursor: pointer; }
   .copy.done { background: var(--green); }
 
+  .tip a { color: var(--red); font-weight: 700; }
+  .vid-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .vid { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); box-shadow: 3px 4px 0 rgba(91,85,82,.12); padding: 12px; transition: transform .15s; }
+  .vid:hover { transform: translateY(-2px) rotate(-.3deg); }
+  .thumb { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1.6px solid var(--pen); background: var(--sand); aspect-ratio: 16 / 9; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(61,55,53,.85); color: #fff; font-size: 12px; font-weight: 700; padding: 0 7px; border-radius: 6px; }
+  .vt { font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+  .vx { font-size: 14px; color: var(--pen); line-height: 1.6; }
   .contact-list { display: flex; flex-direction: column; gap: 12px; }
   .contact-item { display: grid; grid-template-columns: 52px 1fr; gap: 12px; font-size: 15px; align-items: start; }
   .contact-item .lb { font-size: 13px; font-weight: 700; text-align: center; border: 1.8px solid var(--pen); border-radius: 999px; background: var(--pink); margin-top: 2px; }
@@ -137,6 +146,7 @@
   @media (max-width: 680px) {
     .work { padding: 16px 16px; }
     .book-list { grid-template-columns: 1fr; }
+    .vid-list { grid-template-columns: 1fr; }
     .book img { width: 96px; }
     .work-text { text-align: left; }
     .hero { padding-top: 22px; }
@@ -160,6 +170,7 @@
     <nav>
       <a href="#about">簡介</a>
       <a href="#works">作品</a>
+      <a href="#videos">影片</a>
       <a href="#education">學歷</a>
       <a href="#research">研究領域</a>
       <a href="#publications">著作</a>
@@ -272,6 +283,120 @@
         <p class="work-text">每天幫你排好進度的托福練習 App。日期一換，就有新的一組 50 個托福單字、10 題短口說和 3 題長口說，打開就能練，不必自己安排進度。題庫收錄 12,006 個托福學術字彙、906 題短口說與 901 題長口說；單字、題目與範例答案是英文並附中文翻譯，按鈕和說明全部是中文。不熟的單字會再出現，口說題可以直接對著手機回答，再看評分、範例答案並聽朗讀。做完有掌聲，連續練習還有獎勵，幫你把每天開口說英文變成習慣。不用登入就能使用，進度存在自己的手機裡，單字還能連到英漢字典查詢。</p>
         <div class="work-link"><a class="btn" href="https://darhsin.github.io/toefl-daily/" target="_blank" rel="noopener">開啟 托福每日一練</a><code class="url">https://darhsin.github.io/toefl-daily/</code><button type="button" class="copy" data-url="https://darhsin.github.io/toefl-daily/">複製網址</button></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2 class="sec-title" style="--c:#e0453a"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>影片作品</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <p class="tip">共 21 支公開影片，由新到舊排列，點選即可到 YouTube 觀看。也可以<a href="https://www.youtube.com/channel/UCcRcF5EJXkTe4j06Wuyu7Ig" target="_blank" rel="noopener">前往 YouTube 頻道</a>訂閱。</p>
+    <div class="vid-list">
+      <a class="vid" href="https://www.youtube.com/watch?v=vWnfPLVQIQQ" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/vWnfPLVQIQQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">7:48</span></span>
+        <span class="vt">綠色投資還是棕色投資比較好: 永續投資的均衡定價</span>
+        <span class="vx">用手繪動畫導讀 2021 年刊登於 JFE 的永續投資論文：愛護環境的公司，股票報酬比較高還是比較低？從綠色與棕色之爭，談到喜愛折讓與氣候風險。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=HvWTPSeGl3k" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/HvWTPSeGl3k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">3:01</span></span>
+        <span class="vt">托福每日一練 TOEFL Daily 使用介紹</span>
+        <span class="vx">介紹「托福每日一練」網頁 App：每天 50 個托福單字、10 題短口說與 3 題長口說，以及怎麼加到手機主畫面每天練習。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=c3cKSYDgf3I" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/c3cKSYDgf3I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">15:36</span></span>
+        <span class="vt">如何做公司的資本結構決策</span>
+        <span class="vx">談公司如何決定負債與權益的比例，也就是資本結構決策。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=-0fK-oB7g48" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/-0fK-oB7g48/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">42:48</span></span>
+        <span class="vt">金融機構作業風險的資本計提與國內外眾多案例分析</span>
+        <span class="vx">說明銀行作業風險的定義與資本計提，並用國內外多個案例，看內部流程、人員、系統或外部事件出錯時，可能帶來的損失、裁罰與聲譽傷害。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=NN55Wo8PH9s" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/NN55Wo8PH9s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">15:51</span></span>
+        <span class="vt">IRB信用風險計量模型與台灣引進現況</span>
+        <span class="vx">介紹內部評等法（IRB）的信用風險計量模型，以及台灣引進的現況。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=VgvcQ-SYocE" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/VgvcQ-SYocE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">25:53</span></span>
+        <span class="vt">Option Pricing: From Bachelier to Black-Scholes</span>
+        <span class="vx">選擇權定價的發展脈絡：從 Bachelier 的早期模型一路談到 Black-Scholes 公式。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=oQlhurxXlnc" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/oQlhurxXlnc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">33:47</span></span>
+        <span class="vt">Building a Credit Scoring Model III: Default Prediction with Orange</span>
+        <span class="vx">信用評分模型系列第三集：用 Orange 做違約預測。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=qX5aCinkdMg" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/qX5aCinkdMg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">23:00</span></span>
+        <span class="vt">Building a Credit Scoring Model II: Default Prediction with Orange</span>
+        <span class="vx">信用評分模型系列第二集：用 Orange 做違約預測。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=JJZpcNUVO8M" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/JJZpcNUVO8M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">21:27</span></span>
+        <span class="vt">Building a Credit Scoring Model: From Altman’s Z-Score to Logistic Regression</span>
+        <span class="vx">信用評分模型系列第一集：從 Altman Z 分數談到羅吉斯迴歸。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=nQ3MZ-IXpXs" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/nQ3MZ-IXpXs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">4:08</span></span>
+        <span class="vt">Higher Rates, Higher Profits? The Story of Adverse Selection</span>
+        <span class="vx">利率訂得越高，銀行就賺得越多嗎？用逆選擇的故事來說明。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=5pedTZmN5wA" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/5pedTZmN5wA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">4:50</span></span>
+        <span class="vt">Machine Learning, the Easy Way: Meet Orange (all in English)</span>
+        <span class="vx">輕鬆認識機器學習工具 Orange，全英文版。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=7IuMIJSJmPs" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/7IuMIJSJmPs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">4:50</span></span>
+        <span class="vt">Machine Learning, the Easy Way: Meet Orange</span>
+        <span class="vx">輕鬆認識機器學習工具 Orange。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=CDnqRpXHhQQ" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/CDnqRpXHhQQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">11:08</span></span>
+        <span class="vt">Brown &amp; Huang (2020): 總統的朋友們</span>
+        <span class="vx">導讀 Brown 與 Huang（2020）的論文「總統的朋友們」。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=I2uGwfz-C4U" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/I2uGwfz-C4U/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">18:59</span></span>
+        <span class="vt">Fama &amp; French (1992): 對CAPM的最大挑戰</span>
+        <span class="vx">導讀 Fama 與 French（1992）的經典論文，看它如何成為對 CAPM 最大的挑戰。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=6REA37zZA6U" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/6REA37zZA6U/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">13:50</span></span>
+        <span class="vt">信用風險與模型系列: 從5C、5P、區別分析、違約機率到機器學習與AI</span>
+        <span class="vx">信用風險與模型系列：從 5C、5P、區別分析、違約機率，一路談到機器學習與 AI。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=h_uYp61zU0k" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/h_uYp61zU0k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">9:39</span></span>
+        <span class="vt">CAPM的早期實證: Fama &amp; MacBeth (1973)</span>
+        <span class="vx">導讀 Fama 與 MacBeth（1973）對 CAPM 的早期實證研究。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=m3nL0OKG6c8" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/m3nL0OKG6c8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">2:35</span></span>
+        <span class="vt">投資小學堂: 黃金投資</span>
+        <span class="vx">兩分多鐘的投資小學堂，從 1971 年美元與黃金脫鉤談黃金投資。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=-fE83xt9FOI" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/-fE83xt9FOI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">14:26</span></span>
+        <span class="vt">原物料、黃金、石油與ETF投資</span>
+        <span class="vx">談原物料、黃金、石油與相關 ETF 的投資，以及能不能靠原物料對抗通膨。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=bF3UofkfvDk" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/bF3UofkfvDk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">9:39</span></span>
+        <span class="vt">美國國會議員投資股票比較厲害嗎?</span>
+        <span class="vx">美國國會議員投資股票的表現，真的比較厲害嗎？</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=OX_REc63k4I" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/OX_REc63k4I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">3:44</span></span>
+        <span class="vt">從投資組合理論到CAPM</span>
+        <span class="vx">從投資組合理論出發，加入無風險資產，一路推導到 CAPM。</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=G72z8XqJtYc" target="_blank" rel="noopener">
+        <span class="thumb"><img src="https://i.ytimg.com/vi/G72z8XqJtYc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="dur">8:54</span></span>
+        <span class="vt">債券存續期間與利率風險管理</span>
+        <span class="vx">說明債券存續期間與利率風險管理，並應用到銀行的存續期間缺口。</span>
+      </a>
     </div>
   </div>
 </section>
@@ -420,11 +545,6 @@
       <div class="admin-item"><span>國立臺北大學 企業管理學系<small lang="en">National Taipei University</small></span><span class="yr">現任教授</span></div>
       <div class="admin-item"><span>國立交通大學 財務金融研究所<small lang="en">National Chiao Tung University</small></span><span class="yr">曾任教</span></div>
       <div class="admin-item"><span>淡江大學 財務金融學系<small lang="en">Tamkang University</small></span><span class="yr">曾任教</span></div>
-    </div>
-    <p class="sub-title" id="slides">上課投影片</p>
-    <div class="card slide-item">
-      <a href="esg-equilibrium/"><span lang="en">Sustainable Investing in Equilibrium</span> 永續投資的均衡定價</a>
-      <span class="muted">（中文講解；論文作者 <span lang="en">Pástor, Stambaugh &amp; Taylor</span>, 2021）</span>
     </div>
     <p class="sub-title" id="admin-experience">行政經歷</p>
     <div class="card admin-list">
