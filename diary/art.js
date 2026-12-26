@@ -31,15 +31,18 @@ function kitten(x, y, k, opts){
   k = k || 1;
   const eyes = opts.sleep
     ? `<path d="M-25 3 q7 6 14 0 M11 3 q7 6 14 0" stroke="${PEN}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-    : `<ellipse cx="-18" cy="2" rx="5.8" ry="8" fill="#3b3433"/><ellipse cx="18" cy="2" rx="5.8" ry="8" fill="#3b3433"/>
-       <circle cx="-16" cy="-1" r="2" fill="#fff"/><circle cx="20" cy="-1" r="2" fill="#fff"/>`;
+    : `<g class="k-eyes"><ellipse cx="-18" cy="2" rx="5.8" ry="8" fill="#3b3433"/><ellipse cx="18" cy="2" rx="5.8" ry="8" fill="#3b3433"/>
+       <circle cx="-16" cy="-1" r="2" fill="#fff"/><circle cx="20" cy="-1" r="2" fill="#fff"/></g>`;
   return `<g transform="translate(${x} ${y}) scale(${k})">
-    <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M26 66 C64 70 76 36 58 24 C52 20 46 26 52 30 C62 38 52 58 26 56 Z" fill="#fffaf2"/>
+    <g class="k-tail" filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round"><path d="M26 66 C64 70 76 36 58 24 C52 20 46 26 52 30 C62 38 52 58 26 56 Z" fill="#fffaf2"/></g>
+    <g class="k-body" filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
       <ellipse cx="0" cy="52" rx="37" ry="33" fill="#fffaf2"/>
       <path d="M-20 40 q-4 18 0 34 M20 40 q4 18 0 34" fill="none" stroke-width="1.4" opacity=".55"/>
       <ellipse cx="-14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
       <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
+    </g>
+    <g class="k-head">
+    <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
       <path d="M-46 -14 L-42 -62 L-12 -40 Z" fill="#fffaf2"/>
       <path d="M46 -14 L42 -62 L12 -40 Z" fill="#d8d2cc"/>
       <path d="M-40 -22 L-38 -50 L-22 -38 Z" fill="#f4c7c3" stroke="none"/>
@@ -55,6 +58,7 @@ function kitten(x, y, k, opts){
       <path d="M-34 8 L-60 3 M-34 13 L-60 14 M-34 18 L-58 25"/>
       <path d="M34 8 L60 3 M34 13 L60 14 M34 18 L58 25"/>
     </g>
+    </g>
   </g>`;
 }
 
@@ -69,15 +73,16 @@ function hero(){
     <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ee"/><stop offset="1" stop-color="#f8efe3"/></linearGradient>
   </defs>
   <rect width="400" height="240" fill="url(#skyG)"/>
-  <circle cx="334" cy="46" r="22" fill="#fbe2ad" opacity=".85"/>
-  <g fill="#fff" opacity=".75"><ellipse cx="70" cy="42" rx="30" ry="9"/><ellipse cx="92" cy="36" rx="18" ry="9"/><ellipse cx="228" cy="30" rx="24" ry="7"/></g>
+  <circle class="sun" cx="334" cy="46" r="22" fill="#fbe2ad" opacity=".85"/>
+  <g fill="#fff" opacity=".75"><g class="cloud c1"><ellipse cx="70" cy="42" rx="30" ry="9"/><ellipse cx="92" cy="36" rx="18" ry="9"/></g><g class="cloud c2"><ellipse cx="228" cy="30" rx="24" ry="7"/></g></g>
+  <g class="floaty">${[[40,96,6,'#e0453a',0],[118,84,5,'#f4c430',2.2],[205,98,5.5,'#e0453a',4.1],[300,88,5,'#f4c430',1.3],[368,100,6.5,'#e0453a',3.3],[150,70,4,'#e0453a',5.2],[260,104,4.5,'#f4c430',6.1],[90,108,4,'#e0453a',3.8]].map(([x,y,r,c,dl])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" style="animation-delay:${dl}s"/>`).join('')}</g>
   <path d="M0 112 Q100 104 200 112 T400 110 V172 H0Z" fill="#a8cbdf"/>
-  <path d="M0 132 Q100 124 200 132 T400 130 V172 H0Z" fill="#c3dbe8"/>
-  <g stroke="#fff" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round">
+  <path class="sea2" d="M-20 132 Q90 124 200 132 T420 130 V172 H-20Z" fill="#c3dbe8"/>
+  <g class="wavelines" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round">
     <path d="M30 124 q10 -5 20 0 q10 5 20 0"/><path d="M250 120 q10 -5 20 0 q10 5 20 0"/><path d="M330 140 q8 -4 16 0 q8 4 16 0"/>
   </g>
   <path d="M0 160 Q120 148 230 160 T400 154 V240 H0Z" fill="#f2dfc2"/>
-  <path d="M0 160 Q120 148 230 160 T400 154" fill="none" stroke="#fffaf2" stroke-width="3" opacity=".8"/>
+  <path class="foam" d="M0 160 Q120 148 230 160 T400 154" fill="none" stroke="#fffaf2" stroke-width="3" opacity=".8"/>
   <g fill="#dfc49c" opacity=".8">${[[30,200],[60,222],[96,190],[318,214],[352,196],[380,226],[200,230],[240,214],[130,232]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.6"/>`).join('')}</g>
   <g opacity=".45" transform="translate(40 206) rotate(-20)">${[0,1,2].map(i=>`<g transform="translate(${i*26} ${i%2?6:-4}) scale(.35)"><g fill="#c9a77a"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></g>`).join('')}</g>
   <path d="M352 182 l8 -10 l8 10 z" fill="#f4c7c3" stroke="${PEN}" stroke-width="1"/>
@@ -91,7 +96,7 @@ function sleepy(){
   <defs>${pencil('pcA',5)}</defs>
   <ellipse cx="160" cy="176" rx="120" ry="14" fill="#f2dfc2"/>
   ${kitten(130, 104, .78, {sleep:true})}
-  <g fill="${PEN}" font-family="Georgia,serif" font-style="italic" opacity=".6"><text x="168" y="70" font-size="20">z</text><text x="184" y="52" font-size="15">z</text><text x="196" y="38" font-size="11">z</text></g>
+  <g class="zzz" fill="${PEN}" font-family="Georgia,serif" font-style="italic" opacity=".6"><text x="168" y="70" font-size="20">z</text><text x="184" y="52" font-size="15">z</text><text x="196" y="38" font-size="11">z</text></g>
   ${cup(225, 150, .62)}
   </svg>`;
 }

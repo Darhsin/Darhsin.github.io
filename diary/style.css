@@ -203,3 +203,34 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
   #print img{max-width:60%;max-height:70mm;margin:2mm 2mm 0 0;border-radius:3mm}
   #print .cover{page-break-after:always;text-align:center}
 }
+
+/* 首頁動畫：輕柔、不搶眼 */
+.hero-art .cloud{animation:drift 26s ease-in-out infinite alternate}
+.hero-art .c2{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.hero-art .sun{transform-box:fill-box;transform-origin:center;animation:glow 6s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+.hero-art .sea2{animation:swell 5.5s ease-in-out infinite}
+@keyframes swell{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,2.5px)}}
+.hero-art .wavelines{animation:waves 7s ease-in-out infinite}
+@keyframes waves{0%,100%{transform:translateX(0);opacity:.85}50%{transform:translateX(14px);opacity:.35}}
+.hero-art .foam{animation:foam 5.5s ease-in-out infinite}
+@keyframes foam{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(3px);opacity:.45}}
+.hero-art .floaty circle{transform-box:fill-box;transform-origin:center;animation:floaty 7.5s ease-in-out infinite;opacity:0}
+@keyframes floaty{0%{transform:translateY(10px) scale(.6);opacity:0}20%{opacity:.85}80%{opacity:.6}100%{transform:translateY(-40px) scale(1);opacity:0}}
+.k-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}}
+.k-tail{transform-box:fill-box;transform-origin:0% 85%;animation:wag 2.6s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-11deg)}}
+.k-head{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
+.k-body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+.zzz text{animation:zz 3s ease-in-out infinite}
+.zzz text:nth-child(2){animation-delay:.5s}.zzz text:nth-child(3){animation-delay:1s}
+@keyframes zz{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.sleep-art .k-eyes,.sleep-art .k-head{animation:none}
+@media (prefers-reduced-motion: reduce){
+  .hero-art *,.sleep-art *,.steam path{animation:none!important}
+  .hero-art .floaty circle{opacity:.7}
+}
