@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226h';
+const VER = '20261226i';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -1143,7 +1143,7 @@ async function gate(kind, p) {
       <h2>免責聲明</h2><div class="disc">${DISC_HTML}</div>
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
-    welcome: () => `<div class="gate">${WXC()}<div class="hero">${ART.hero()}</div><h1 class="center">口說日記</h1>
+    welcome: () => `<div class="gate"><div class="hero">${ART.hero()}</div>${WXC()}<h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>

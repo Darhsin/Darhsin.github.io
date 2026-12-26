@@ -259,4 +259,4 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 .wxcard .clk small{font-size:15px;color:var(--muted)}
 #updBar{position:fixed;left:0;right:0;top:0;z-index:70;padding:calc(6px + var(--safe-t)) 10px 6px;background:var(--yellow);border-bottom:2px solid var(--pen);text-align:center}
 #updBar button{background:none;border:0;font-weight:700;font-size:15px;text-decoration:underline}
-.gate .wxcard{margin-top:0}
+.gate .wxcard{margin-top:0;margin-bottom:12px}
