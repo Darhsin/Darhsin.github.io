@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226l';
+const VER = '20261226m';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -1198,10 +1198,10 @@ async function gate(kind, p) {
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
     welcome: () => `<div class="gate"><div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
-      <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
       ${GOOGLE_CLIENT_ID ? `<button class="btn block" data-g="restoreDrive" style="margin-top:10px">${I('cloud')}從 Google 雲端硬碟還原</button>` : ''}
+      <p class="center" style="margin:14px 0 0">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <div class="row" style="justify-content:center;margin-top:14px"><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div>
       <div style="margin-top:18px">${privacyCard('data-g="privacy"')}</div></div>`,
     create: () => `<div class="gate"><h1>設定密碼</h1><p>這個密碼用來加密你的日記。開發者不知道它，也<b>沒有辦法幫你重設</b>。</p>
