@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226e';
+const VER = '20261226g';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -391,7 +391,8 @@ V.home = () => {
   const selBar = S.sel ? `<div class="card" style="position:sticky;top:6px;z-index:5;background:#fff4f0"><b>選日子給 AI 改寫成心情記錄</b><div class="small">點有小腳印的日子來選，已選 <b>${S.sel.size}</b> 天。</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="selCancel">取消</button><span class="spacer"></span><button class="btn sm primary" data-act="selGo" ${S.sel.size ? '' : 'disabled'}>下一步</button></div></div>` : '';
   return `<div class="top"><h1>口說日記</h1><button class="iconbtn" data-act="lock" aria-label="上鎖">${I('lock')}</button></div>
   ${selBar}
-  <div class="hero">${ART.hero()}<div class="greet">${greet}<small>${now.getMonth() + 1}月${now.getDate()}日 星期${WD[now.getDay()]}</small></div></div>
+  <div class="hero">${ART.hero()}<div class="greet">${greet}</div></div>
+  <div class="card wxcard"><div class="clockrow" id="clock">${clockHTML()}</div><div id="homeWx">${homeWxHTML()}</div></div>
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
   ${calHTML()}
   <div class="row" style="margin-top:8px"><span class="small muted">有小腳印的日子都寫了日記。</span><span class="spacer"></span><button class="btn sm ghost" data-act="selStart">選幾天給 AI</button></div>
@@ -399,6 +400,42 @@ V.home = () => {
   <h2>最近的日記</h2>
   ${recent.length ? recent.map(entryLi).join('') : `<div class="empty">還沒有日記。<br>按上面的「寫今天的日記」開始吧。</div>`}`;
 };
+/* 首頁：所在地今天的天氣 */
+function homeWxHTML() {
+  const w = S.homeWx;
+  if (w && w.loading) return '<div class="muted small">正在取得你所在地的天氣…</div>';
+  if (w && w.data) {
+    const d = w.data;
+    return `<div class="row"><span class="wxbig">${ART.weatherIcon(d.code)}</span><div style="flex:1;min-width:0"><div class="small muted">${I('pin')} ${esc(d.place || '你所在的地方')}・今天</div><div><b class="wxt">${d.t}°C</b> <span>${WX(d.code)}</span></div><div class="small">最高 ${d.hi}°C・最低 ${d.lo}°C${d.rain != null ? `・降雨機率 ${d.rain}%` : ''}</div></div><button class="iconbtn" data-act="wxRefresh" aria-label="重新整理天氣" style="width:38px;height:38px">↻</button></div>`;
+  }
+  if (w && w.err === 'denied') return '<div class="small">看不到你所在地的天氣，因為沒有允許取得位置。可以到手機的「設定 → 隱私權 → 定位服務」允許 Safari 網站取得位置，再按一下這裡。<br><button class="btn sm" data-act="wxRefresh" style="margin-top:6px">再試一次</button></div>';
+  if (w && w.err) return '<div class="small">暫時查不到天氣，請確定有網路。<button class="btn sm" data-act="wxRefresh" style="margin-left:6px">再試一次</button></div>';
+  return `<div class="row"><span class="wxbig">${ART.weatherIcon(1)}</span><div style="flex:1"><b>今天天氣如何？</b><div class="small muted">開啟定位，就能看到你所在地今天的天氣。</div></div><button class="btn sm yellow" data-act="wxRefresh">開啟定位看天氣</button></div>`;
+}
+async function loadHomeWx(force) {
+  const w = S.homeWx;
+  if (!force && w && (w.loading || (w.data && Date.now() - w.at < 30 * 60000))) return;
+  S.homeWx = {loading: true}; paintHomeWx();
+  try {
+    const p = await getPos();
+    const [j, place] = await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lng}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto`).then(r => r.json()),
+      placeName(p.lat, p.lng)
+    ]);
+    S.homeWx = {at: Date.now(), data: {code: j.current.weather_code, t: Math.round(j.current.temperature_2m), hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]), rain: j.daily.precipitation_probability_max ? j.daily.precipitation_probability_max[0] : null, place: (place || '').split('・')[0]}};
+  } catch (e) { S.homeWx = {err: e && e.code === 1 ? 'denied' : 'fail'}; }
+  paintHomeWx();
+}
+function clockHTML() { const d = new Date(); return `<span>${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 星期${WD[d.getDay()]}</span><b class="clk">${pad(d.getHours())}:${pad(d.getMinutes())}<small>:${pad(d.getSeconds())}</small></b>`; }
+setInterval(() => { const c = document.getElementById('clock'); if (c) c.innerHTML = clockHTML(); }, 1000);
+function paintHomeWx() { const b = $('#homeWx'); if (b) b.innerHTML = homeWxHTML(); }
+A.after_home = async () => {
+  if (S.homeWx && (S.homeWx.data || S.homeWx.loading)) { loadHomeWx(false); return; }
+  let st = 'prompt';
+  try { if (navigator.permissions) st = (await navigator.permissions.query({name: 'geolocation'})).state; } catch (e) {}
+  if (st === 'granted' || (S.homeWx && S.homeWx.asked)) loadHomeWx(false);
+};
+
 function calHTML() {
   const {y, m} = S.cal; const first = new Date(y, m, 1); const days = new Date(y, m + 1, 0).getDate();
   const t = ymd(new Date()); const dw = daysWith(); let cells = '';
@@ -1208,6 +1245,7 @@ document.addEventListener('click', async ev => {
     case 'back': back(); break;
     case 'go': go(el.dataset.v); break;
     case 'lock': lock(); break;
+    case 'wxRefresh': S.homeWx = {asked: true}; loadHomeWx(true); break;
     case 'calPrev': S.cal.m--; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } render(); break;
     case 'calNext': S.cal.m++; if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } render(); break;
     case 'calToday': S.cal = null; render(); break;
