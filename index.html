@@ -55,6 +55,10 @@
   .card { background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); box-shadow: 3px 4px 0 rgba(91,85,82,.12); padding: 20px 24px; }
   .bio p { font-size: 16px; color: var(--ink); margin-bottom: 12px; text-align: justify; }
   .bio p:last-child { margin-bottom: 0; }
+  .bio::after { content: ""; display: block; clear: both; }
+  .army { float: right; width: 190px; margin: 4px 0 10px 22px; transform: rotate(1.5deg); }
+  .army img { width: 100%; height: auto; display: block; border: 2px solid var(--pen); border-radius: 10px; box-shadow: 3px 4px 0 rgba(91,85,82,.15); }
+  .army figcaption { text-align: center; font-size: 13.5px; color: var(--pen); line-height: 1.5; margin-top: 8px; }
   .bio em, .en-text { font-style: normal; }
   .bio em { color: var(--pen); }
 
@@ -147,6 +151,7 @@
     .work { padding: 16px 16px; }
     .book-list { grid-template-columns: 1fr; }
     .vid-list { grid-template-columns: 1fr; }
+    .army { width: 140px; margin-left: 14px; }
     .book img { width: 96px; }
     .work-text { text-align: left; }
     .hero { padding-top: 22px; }
@@ -256,6 +261,7 @@
   <div class="wrap">
     <h2 class="sec-title" style="--c:#e0453a"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>簡介</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
     <div class="card bio">
+      <figure class="army"><img src="army.jpg" alt="陳達新教授服役時的水彩畫像，身穿軍服" width="400" height="732" loading="lazy"><figcaption>服役時留影<br>財務預官 39 期少尉</figcaption></figure>
       <p>陳達新教授現任國立臺北大學企業管理學系教授，曾任學術副校長（2023–2025）、行政副校長（2021–2023）等多項校務領導職務。他取得美國 <span lang="en">University of Mississippi</span> 財務博士、<span lang="en">University of Wisconsin</span> 企業管理碩士（M.B.A.），大學主修財務金融，畢業於 <span lang="en">National Taiwan University</span>。</p>
       <p>研究領域涵蓋風險管理、衍生性金融商品定價、金融市場、公司理財、資產定價與投資策略。曾在大學部與研究所講授固定收益證券市場、期貨與選擇權、財務風險管理、公司理財、投資分析與投資組合管理，以及國際財務管理等課程；先前曾任教於國立交通大學與淡江大學。</p>
       <p>已發表逾 80 篇學術論文，刊登於 <em lang="en">Singapore Economic Review</em>、<em lang="en">International Review of Economics and Finance</em>、<em lang="en">International Review of Financial Analysis</em>、<em lang="en">Physica A</em>、<em lang="en">Applied Economics</em>、<em lang="en">Asia-Pacific Journal of Financial Studies</em>、<em lang="en">Journal of Business Economics and Management</em>、<em lang="en">Applied Financial Economics</em>、<em lang="en">Emerging Market Finance and Trade</em>、<em lang="en">North American Journal of Economics and Finance</em> 與 <em lang="en">International Journal of Finance</em> 等期刊；並出版三本中文專書：《財務風險管理：工具、衡量與未來發展》、<em lang="en">VaR: Theory and Application</em> 與《財務數學：隨機過程與衍生性金融商品評價》。</p>
