@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226t';
+const VER = '20261226u';
 const GOOGLE_CLIENT_ID = '138035305211-ggle40agqbbtlakdgopco49962eamjug.apps.googleusercontent.com';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -343,8 +343,9 @@ async function back() {
   S.stack.pop(); render();
 }
 window.addEventListener('popstate', () => { if (S.unlocked && S.stack.length > 1) back(); });
-function render() {
+function render(keep) {
   if (!S.unlocked) return;
+  const keepY = window.scrollY;
   Dict.stop();
   if (S.map) { try { S.map.remove(); } catch (e) {} S.map = null; }
   const cur = S.stack[S.stack.length - 1] || {v: 'home'};
@@ -353,7 +354,7 @@ function render() {
   const pic = ['mood', 'review'].includes(cur.v);
   $('#app').innerHTML = `<div class="${pic ? 'picasso' : ''}"><div class="page">${html}</div></div>` + tabsHTML(tab);
   document.body.style.background = pic ? '#efe4cf' : '';
-  window.scrollTo(0, 0);
+  window.scrollTo(0, keep ? keepY : 0);
   const after = A['after_' + cur.v]; if (after) after(cur.p);
   fillThumbs();
 }
@@ -1322,17 +1323,17 @@ document.addEventListener('click', async ev => {
     case 'go': go(el.dataset.v); break;
     case 'lock': lock(); break;
     case 'wxRefresh': S.homeWx = {asked: true}; loadHomeWx(true); break;
-    case 'calPrev': S.cal.m--; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } render(); break;
-    case 'calNext': S.cal.m++; if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } render(); break;
-    case 'calToday': S.cal = null; render(); break;
+    case 'calPrev': S.cal.m--; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } render(true); break;
+    case 'calNext': S.cal.m++; if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } render(true); break;
+    case 'calToday': S.cal = null; render(true); break;
     case 'day': {
       const ds = el.dataset.d;
       if (S.sel) { if (!daysWith().has(ds)) { toast('這天沒有日記'); return; } S.sel.has(ds) ? S.sel.delete(ds) : S.sel.add(ds); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
       go('day', ds); break;
     }
-    case 'selStart': S.sel = new Set(); render(); toast('在月曆上點選日子'); break;
+    case 'selStart': S.sel = new Set(); render(true); toast('在月曆上點選日子'); break;
     case 'selStartHome': S.sel = new Set(); S.stack = []; go('home'); toast('在月曆上點選日子'); break;
-    case 'selCancel': S.sel = null; render(); break;
+    case 'selCancel': S.sel = null; render(true); break;
     case 'selGo': { const ds = Array.from(S.sel).sort(); const es = list().filter(e => e.kind !== 'note' && ds.includes(e.date)).reverse(); S.sel = null; aiStart('mood', es, '', ds); break; }
     case 'new': { const t = new Date(); startDraft({id: uid(), date: el.dataset.d || ymd(t), time: el.dataset.d === ymd(t) || !el.dataset.d ? hm(t) : '21:00', text: '', tags: [], media: [], mood: 0}, true); go('edit'); break; }
     case 'open': closeModal(); go('entry', el.dataset.id); break;
