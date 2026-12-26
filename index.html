@@ -172,8 +172,8 @@
   body {
     background-color: #fff6dc;
     background-image:
-      radial-gradient(circle, rgba(224,69,58,.30) 7px, transparent 7.6px),
-      radial-gradient(circle, rgba(31,26,23,.16) 4px, transparent 4.6px),
+      radial-gradient(circle, rgba(224,69,58,.55) 7px, transparent 7.6px),
+      radial-gradient(circle, rgba(31,26,23,.32) 4px, transparent 4.6px),
       radial-gradient(circle, rgba(246,201,21,.55) 3px, transparent 3.6px);
     background-size: 96px 96px, 64px 64px, 40px 40px;
     background-position: 0 0, 30px 26px, 12px 34px;
@@ -192,8 +192,8 @@
     content: ""; position: absolute; left: 32px; bottom: -2px; width: calc(100% - 26px); height: 10px;
     background: radial-gradient(circle, var(--c) 3.6px, transparent 4px) 0 50% / 12px 10px repeat-x;
   }
-  .card { position: relative; }
-  .card::after {
+  .card, .work { position: relative; }
+  .card::after, .work::after {
     content: ""; position: absolute; top: -11px; right: 22px; width: 52px; height: 22px; pointer-events: none;
     background:
       radial-gradient(circle at 10px 11px, #e0453a 8px, transparent 8.6px),
@@ -201,6 +201,8 @@
       radial-gradient(circle at 44px 13px, #f6c915 6px, transparent 6.6px);
   }
   .hero-card { border: 3px solid #1f1a17; }
+  .tip { background-color: #fbe9b5; background-image: radial-gradient(circle, rgba(224,69,58,.18) 3px, transparent 3.5px); background-size: 18px 18px; }
+  .sec-title::after { width: 72px; }
   footer {
     margin-top: 20px; background-color: #e0453a;
     background-image: radial-gradient(circle, rgba(255,255,255,.85) 5px, transparent 5.6px), radial-gradient(circle, rgba(255,255,255,.45) 2.5px, transparent 3px);
@@ -262,8 +264,8 @@
       <ellipse cx="-14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
       <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
     </g>
-    <defs><clipPath id="kcei8qkb"><ellipse cx="0" cy="52" rx="35.5" ry="31.5"/></clipPath><clipPath id="kcei8qkh"><ellipse cx="0" cy="0" rx="51.5" ry="44.5"/></clipPath></defs>
-    <g clip-path="url(#kcei8qkb)" fill="#e0453a"><circle class="kd" cx="-22" cy="34" r="5" style="animation-delay:0.00s"/><circle class="kd" cx="-6" cy="30" r="4" style="animation-delay:0.23s"/><circle class="kd" cx="12" cy="32" r="5.5" style="animation-delay:0.46s"/><circle class="kd" cx="26" cy="42" r="4" style="animation-delay:0.69s"/><circle class="kd" cx="-28" cy="52" r="4.5" style="animation-delay:0.92s"/><circle class="kd" cx="-12" cy="48" r="6" style="animation-delay:1.15s"/><circle class="kd" cx="6" cy="50" r="4" style="animation-delay:1.38s"/><circle class="kd" cx="22" cy="58" r="6" style="animation-delay:1.61s"/><circle class="kd" cx="-20" cy="66" r="5" style="animation-delay:1.84s"/><circle class="kd" cx="0" cy="66" r="5.5" style="animation-delay:2.07s"/><circle class="kd" cx="14" cy="74" r="4" style="animation-delay:2.30s"/><circle class="kd" cx="-6" cy="80" r="3.5" style="animation-delay:2.53s"/></g>
+    <defs><clipPath id="kc8eyhtb"><ellipse cx="0" cy="52" rx="35.5" ry="31.5"/></clipPath><clipPath id="kc8eyhth"><ellipse cx="0" cy="0" rx="51.5" ry="44.5"/></clipPath></defs>
+    <g clip-path="url(#kc8eyhtb)" fill="#e0453a"><circle class="kd" cx="-22" cy="34" r="5" style="animation-delay:0.00s"/><circle class="kd" cx="-6" cy="30" r="4" style="animation-delay:0.23s"/><circle class="kd" cx="12" cy="32" r="5.5" style="animation-delay:0.46s"/><circle class="kd" cx="26" cy="42" r="4" style="animation-delay:0.69s"/><circle class="kd" cx="-28" cy="52" r="4.5" style="animation-delay:0.92s"/><circle class="kd" cx="-12" cy="48" r="6" style="animation-delay:1.15s"/><circle class="kd" cx="6" cy="50" r="4" style="animation-delay:1.38s"/><circle class="kd" cx="22" cy="58" r="6" style="animation-delay:1.61s"/><circle class="kd" cx="-20" cy="66" r="5" style="animation-delay:1.84s"/><circle class="kd" cx="0" cy="66" r="5.5" style="animation-delay:2.07s"/><circle class="kd" cx="14" cy="74" r="4" style="animation-delay:2.30s"/><circle class="kd" cx="-6" cy="80" r="3.5" style="animation-delay:2.53s"/></g>
     <g filter="url(#pcA)" stroke="#5b5552" stroke-width="2"><path d="M-34 36 Q0 52 34 36 L34 46 Q0 62 -34 46 Z" fill="#1f1a17"/><path d="M14 46 L22 74 L32 70 L26 44 Z" fill="#1f1a17"/></g><g fill="#fff" opacity=".8"><circle cx="-18" cy="45" r="2.2"/><circle cx="0" cy="49" r="2.2"/><circle cx="18" cy="45" r="2.2"/><circle cx="25" cy="62" r="1.8"/></g>
     <g class="k-head">
     <g filter="url(#pcA)" stroke="#5b5552" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -273,7 +275,7 @@
       <ellipse cx="0" cy="0" rx="53" ry="46" fill="#fffaf2"/>
       <path d="M20 -44 C40 -40 52 -24 52 -4 C40 -10 28 -22 20 -44 Z" fill="#d8d2cc" stroke="none"/>
     </g>
-    <g clip-path="url(#kcei8qkh)" fill="#e0453a"><circle class="kd" cx="-30" cy="-30" r="6" style="animation-delay:0.40s"/><circle class="kd" cx="-12" cy="-38" r="5" style="animation-delay:0.59s"/><circle class="kd" cx="6" cy="-40" r="4" style="animation-delay:0.78s"/><circle class="kd" cx="-42" cy="-12" r="5" style="animation-delay:0.97s"/><circle class="kd" cx="40" cy="-14" r="4.5" style="animation-delay:1.16s"/><circle class="kd" cx="-46" cy="8" r="3.5" style="animation-delay:1.35s"/><circle class="kd" cx="46" cy="6" r="4" style="animation-delay:1.54s"/><circle class="kd" cx="-22" cy="-24" r="3.5" style="animation-delay:1.73s"/><circle class="kd" cx="28" cy="-30" r="3" style="animation-delay:1.92s"/><circle class="kd" cx="0" cy="-28" r="3.2" style="animation-delay:2.11s"/><circle class="kd" cx="-38" cy="30" r="4" style="animation-delay:2.30s"/><circle class="kd" cx="38" cy="30" r="4" style="animation-delay:2.49s"/></g>
+    <g clip-path="url(#kc8eyhth)" fill="#e0453a"><circle class="kd" cx="-30" cy="-30" r="6" style="animation-delay:0.40s"/><circle class="kd" cx="-12" cy="-38" r="5" style="animation-delay:0.59s"/><circle class="kd" cx="6" cy="-40" r="4" style="animation-delay:0.78s"/><circle class="kd" cx="-42" cy="-12" r="5" style="animation-delay:0.97s"/><circle class="kd" cx="40" cy="-14" r="4.5" style="animation-delay:1.16s"/><circle class="kd" cx="-46" cy="8" r="3.5" style="animation-delay:1.35s"/><circle class="kd" cx="46" cy="6" r="4" style="animation-delay:1.54s"/><circle class="kd" cx="-22" cy="-24" r="3.5" style="animation-delay:1.73s"/><circle class="kd" cx="28" cy="-30" r="3" style="animation-delay:1.92s"/><circle class="kd" cx="0" cy="-28" r="3.2" style="animation-delay:2.11s"/><circle class="kd" cx="-38" cy="30" r="4" style="animation-delay:2.30s"/><circle class="kd" cx="38" cy="30" r="4" style="animation-delay:2.49s"/></g>
     <ellipse cx="-31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     <ellipse cx="31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     <g class="k-eyes"><ellipse cx="-18" cy="2" rx="5.8" ry="8" fill="#3b3433"/><ellipse cx="18" cy="2" rx="5.8" ry="8" fill="#3b3433"/>
