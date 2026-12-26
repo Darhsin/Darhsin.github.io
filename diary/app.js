@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226j';
+const VER = '20261226k';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -391,15 +391,45 @@ V.home = () => {
   const selBar = S.sel ? `<div class="card" style="position:sticky;top:6px;z-index:5;background:#fff4f0"><b>選日子給 AI 改寫成心情記錄</b><div class="small">點有小腳印的日子來選，已選 <b>${S.sel.size}</b> 天。</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="selCancel">取消</button><span class="spacer"></span><button class="btn sm primary" data-act="selGo" ${S.sel.size ? '' : 'disabled'}>下一步</button></div></div>` : '';
   return `<div class="top"><h1>口說日記</h1><button class="iconbtn" data-act="lock" aria-label="上鎖">${I('lock')}</button></div>
   ${selBar}
+  <div id="noticeBox">${noticeHTML()}</div>
+  <div id="bkRemind"></div>
   <div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<div class="greet">${greet}</div><span class="scene-name">${esc(coverName())}</span></div>
   ${WXC()}
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
+  ${privacyCard('data-act="go" data-v="privacy"')}
   ${calHTML()}
   <div class="row" style="margin-top:8px"><span class="small muted">有小腳印的日子都寫了日記。</span><span class="spacer"></span><button class="btn sm ghost" data-act="selStart">選幾天給 AI</button></div>
   ${ago.length ? `<h2>以前的今天</h2>${ago.map(e => `<div class="small muted">${parseD(t).getFullYear() - parseD(e.date).getFullYear()} 年前的今天</div>${entryLi(e)}`).join('')}` : ''}
   <h2>最近的日記</h2>
   ${recent.length ? recent.map(entryLi).join('') : `<div class="empty">還沒有日記。<br>按上面的「寫今天的日記」開始吧。</div>`}`;
 };
+/* 隱私保證（首頁與歡迎頁） */
+const privacyCard = act => `<div class="card privacy"><b class="pv-h">${I('lock')} 隱私保證：開發者絕對看不到你的日記</b>
+<ul><li>開發者沒有伺服器，也<b>沒有任何權限或管道</b>讀取你的日記。</li><li>日記在你的手機上加密，只存在你的手機和你自己選擇的 Google 雲端硬碟（上傳的也是加密檔）。</li><li>只有你自己按「複製給 AI」「匯出」或「分享」時，日記內容才會離開 App。</li><li>想驗證？開飛航模式照樣能寫、能存。程式碼公開在 GitHub，誰都能檢查。</li></ul>
+<button class="link" ${act}>看完整隱私說明</button></div>`;
+
+/* 公告欄：只讀取網站上的 notice.json，不送出任何資料 */
+function noticeSeen() { try { return JSON.parse(localStorage.getItem('vd_notice_seen') || '[]'); } catch (e) { return []; } }
+function noticeHTML() {
+  const n = S.notice; if (!n || !n.id || !(n.text || n.title) || noticeSeen().includes(n.id)) return '';
+  return `<div class="card notice"><div class="row" style="align-items:flex-start"><div style="flex:1"><div class="small muted">公告${n.date ? '・' + esc(n.date) : ''}</div>${n.title ? `<b>${esc(n.title)}</b>` : ''}<div style="white-space:pre-wrap">${esc(n.text || '')}</div></div><button class="iconbtn" data-act="noticeClose" aria-label="關閉公告" style="width:36px;height:36px">×</button></div></div>`;
+}
+async function loadNotice() {
+  try {
+    const j = await (await fetch('notice.json?t=' + Date.now(), {cache: 'no-store'})).json();
+    S.notice = j && j.id ? j : null;
+    const b = $('#noticeBox'); if (b) b.innerHTML = noticeHTML();
+  } catch (e) {}
+}
+/* 每月備份提醒 */
+async function backupRemind() {
+  const box = $('#bkRemind'); if (!box || !S.entries.size) return;
+  const now = Date.now(); let first = await DB.get('kv', 'firstUse'); if (!first) { first = now; await DB.put('kv', first, 'firstUse'); }
+  const last = await DB.get('kv', 'lastBackup'); const snooze = await DB.get('kv', 'backupSnooze') || 0;
+  if (now < snooze || now - (last || first) < 30 * 864e5) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="card remind"><b>${last ? '距離上次備份已經超過 30 天' : '還沒有備份過日記'}</b><div class="small">日記只存在這支手機裡。做一個加密備份檔存到「檔案」或電腦，手機遺失或網站關閉時日記也不會不見。</div><div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="bkLater">下次再說</button><span class="spacer"></span><button class="btn sm yellow" data-act="bkNow">立即備份</button></div></div>`;
+}
+
 /* 首頁封面：每天輪播，可固定或點一下換 */
 function coverIdx() {
   const c = S.settings.cover; const t = ymd(new Date());
@@ -447,6 +477,7 @@ function clockHTML() { const d = new Date(); return `<span>${d.getFullYear()}年
 setInterval(() => { const c = document.getElementById('clock'); if (c) c.innerHTML = clockHTML(); }, 1000);
 function paintHomeWx() { const b = $('#homeWx'); if (b) b.innerHTML = homeWxHTML(); }
 A.after_home = async () => {
+  if (S.unlocked) backupRemind();
   if (S.homeWx && (S.homeWx.data || S.homeWx.loading)) { loadHomeWx(false); return; }
   let st = 'prompt';
   try { if (navigator.permissions) st = (await navigator.permissions.query({name: 'geolocation'})).state; } catch (e) {}
@@ -914,12 +945,12 @@ async function bundleOut(withMedia) {
   const media = []; if (withMedia) for (const m of await DB.all('media')) media.push({id: m.id, updated: m.updated, mime: m.mime, size: m.size, data: b64(m.data)});
   return {app: 'voice-diary', kind: 'backup', v: 1, created: Date.now(), vault: S.vault, entries, media};
 }
-async function backupGo() {
+async function backupGo(withMedia) {
   toast('製作備份中…', 3000);
-  const b = await bundleOut($('#bkMedia').checked);
+  const cb = $('#bkMedia'); const b = await bundleOut(withMedia != null ? withMedia : (cb ? cb.checked : true));
   const blob = new Blob([JSON.stringify(b)], {type: 'application/octet-stream'});
-  await saveFile(blob, `口說日記備份_${ymd(new Date()).replace(/-/g, '')}.vdiary`);
-  await DB.put('kv', Date.now(), 'lastBackup');
+  const ok = await saveFile(blob, `口說日記備份_${ymd(new Date()).replace(/-/g, '')}.vdiary`);
+  if (ok) { await DB.put('kv', Date.now(), 'lastBackup'); const r = $('#bkRemind'); if (r) r.innerHTML = ''; toast('備份檔已建立'); }
 }
 async function readBundleFile() {
   const [f] = await pickFiles('.vdiary,application/octet-stream,application/json', false); if (!f) return null;
@@ -1113,6 +1144,8 @@ const PRIVACY_HTML = `<div class="promise"><b class="big">開發者絕對看不�
 <div class="feature"><i></i><div><b>沒有伺服器。</b>這個 App 只是一個網頁程式，下載到你的手機後就在手機裡執行。日記不會傳到開發者那裡，因為開發者根本沒有可以接收的地方。</div></div>
 <div class="feature"><i></i><div><b>在手機上加密。</b>每一篇日記、每張照片，存進手機前都先用你的密碼加密（AES-256）。密碼本身不會被儲存，沒有密碼就只看得到一堆亂碼。</div></div>
 <div class="feature"><i></i><div><b>同步也只到你自己的雲端。</b>開啟 Google 雲端硬碟同步時，是你的手機直接連到你自己的 Google 帳號，上傳的是<b>已加密</b>的檔案。App 只拿到「只能碰它自己建立的檔案」的權限；登入的鑰匙只留在你的手機上，開發者拿不到。開發者在 Google 那邊最多只看得到「有多少人用」這類次數統計，看不到任何檔案或內容。</div></div>
+<div class="feature"><i></i><div><b>日記只在你按了才會離開。</b>只有你自己按「複製給 AI」「匯出」（備份檔、PDF、Notion）或「分享」時，日記內容才會離開 App，而且是交到你自己選的地方。</div></div>
+<div class="feature"><i></i><div><b>自己就能驗證。</b>打開飛航模式，照樣能寫日記、存日記，因為日記本來就不需要送到任何地方。</div></div>
 <div class="feature"><i></i><div><b>沒有廣告、沒有追蹤。</b>App 裡沒有任何分析或追蹤程式。</div></div>
 <div class="feature"><i></i><div><b>程式公開。</b>這個 App 的程式碼放在公開的 GitHub 上，懂程式的人都可以自己檢查。</div></div>
 <h3>哪些功能會用到別家的服務？</h3>
@@ -1141,11 +1174,12 @@ ${[['用說的寫日記', '按麥克風說國語，自動變成繁體中文。']
 <ul><li><b>把幾天改寫成心情記錄：</b>首頁月曆下面按「選幾天給 AI」→ 點選日子 → 下一步 → 複製 → 貼到 AI → 把回覆貼回來 → 存成心情記錄。</li><li><b>月度、年度回顧：</b>「更多 → 年度與月度回顧」→ 選年份月份 →「整理給 AI」。</li></ul>
 <p class="small muted">貼給 AI 的內容會離開這個 App，由你自己決定。</p>
 <h2>7. 備份、同步與匯出</h2>
-<ul><li><b>加密備份檔：</b>「更多 → 備份與還原」建立 .vdiary 檔，存到檔案或電腦。要用密碼或復原碼才能打開。</li><li><b>Google 雲端硬碟同步：</b>「更多 → Google 雲端硬碟同步」，用你自己的 Google 帳號登入。日記會加密後存在你雲端硬碟的「${GD_FOLDER}」資料夾，換手機時登入同一個帳號就能還原。</li><li><b>整年 PDF：</b>「回顧 → 匯出成 PDF」。iPhone 在列印畫面按分享，選「儲存到檔案」。</li><li><b>匯出到 Notion：</b>「更多 → 匯出到 Notion」做成 .zip 檔，在 Notion 選「匯入 → 文字和 Markdown」。匯入後是沒有加密的文字，由 Notion 保管。</li></ul>
+<ul><li><b>加密備份檔：</b>「更多 → 備份與還原」建立 .vdiary 檔，存到檔案或電腦。要用密碼或復原碼才能打開。</li><li><b>Google 雲端硬碟同步：</b>「更多 → Google 雲端硬碟同步」，用你自己的 Google 帳號登入。日記會加密後存在你雲端硬碟的「${GD_FOLDER}」資料夾，換手機時登入同一個帳號就能還原。</li><li><b>每月備份提醒：</b>超過 30 天沒有備份，首頁會出現提醒，按「立即備份」就能存一個加密備份檔。</li><li><b>整年 PDF：</b>「回顧 → 匯出成 PDF」。iPhone 在列印畫面按分享，選「儲存到檔案」。</li><li><b>匯出到 Notion：</b>「更多 → 匯出到 Notion」做成 .zip 檔，在 Notion 選「匯入 → 文字和 Markdown」。匯入後是沒有加密的文字，由 Notion 保管。</li></ul>
 <h2>8. 安全小提醒</h2>
 <ul><li>離開 App 一段時間會自動上鎖，時間可以在設定裡調整。</li><li>忘記密碼時，在上鎖畫面按「用復原碼解鎖」。<b>密碼和復原碼都忘記，日記就救不回來</b>。</li><li>清除 Safari 的網站資料會把手機上的日記一起清掉，請先備份或開啟雲端同步。</li></ul>
 <h2>9. 隱私</h2>${PRIVACY_HTML}
-<h2>10. 常見問題</h2>
+<h2>10. 公告</h2><p>App 有新消息時（例如新功能），首頁會出現一則公告，看完按 × 關掉，同一則不會再出現。App 只是去網站讀這則公告，<b>不會送出任何你的資料</b>。</p>
+<h2>11. 常見問題</h2>
 <p><b>Q：可以在電腦上用嗎？</b><br>可以，用 Chrome、Edge 或 Safari 打開同一個網址。開啟 Google 雲端硬碟同步後，手機和電腦會是同一本日記。</p>
 <p><b>Q：沒有網路可以寫嗎？</b><br>可以寫字和放照片；地點名稱、天氣、地圖和 App 內的語音需要網路。</p>
 <p><b>Q：要錢嗎？</b><br>完全免費，沒有廣告。</p>
@@ -1165,6 +1199,7 @@ async function gate(kind, p) {
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
     welcome: () => `<div class="gate"><div class="hero" data-act="nextCover" title="點一下換封面">${coverSVG()}<span class="scene-name">${esc(coverName())}</span></div>${WXC()}<h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
+      ${privacyCard('data-g="privacy"')}
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
       ${GOOGLE_CLIENT_ID ? `<button class="btn block" data-g="restoreDrive" style="margin-top:10px">${I('cloud')}從 Google 雲端硬碟還原</button>` : ''}
@@ -1180,7 +1215,7 @@ async function gate(kind, p) {
       <button class="btn primary block" id="rcBtn" disabled data-g="afterCode">繼續</button></div>`,
     faceoffer: () => `<div class="gate"><div class="center">${ART.sleepy()}</div><h1 class="center">要用 Face ID 解鎖嗎？</h1><p class="center">開啟後，打開日記時看一下手機就好。密碼還是可以用。</p>
       <button class="btn primary block" data-g="fidYes">${I('face')}開啟 Face ID／指紋解鎖</button><button class="btn ghost block" data-g="enter" style="margin-top:10px">以後再說</button></div>`,
-    lock: () => `<div class="gate">${WXC()}${ART.sleepy()}<h1 class="center">日記上鎖了</h1>
+    lock: () => `<div class="gate"><div id="noticeBox">${noticeHTML()}</div>${WXC()}${ART.sleepy()}<h1 class="center">日記上鎖了</h1>
       <div id="fidArea"></div>
       <input type="password" id="lpw" placeholder="輸入密碼" autocomplete="current-password" style="margin-top:8px"><button class="btn primary block" data-g="unlock" style="margin-top:10px">${I('lock')}解鎖</button>
       <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="link" data-g="recover">用復原碼解鎖</button><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div><p class="center small muted">版本 ${VER}</p></div>`,
@@ -1188,10 +1223,11 @@ async function gate(kind, p) {
       <input type="password" id="n1" placeholder="新密碼（至少 6 個字）" autocomplete="new-password"><input type="password" id="n2" placeholder="再輸入一次" style="margin-top:10px" autocomplete="new-password">
       <button class="btn primary block" data-g="doRecover" style="margin-top:14px">解鎖並設定新密碼</button><button class="btn ghost block" data-g="lock" style="margin-top:10px">返回</button></div>`,
     guide: () => `<div class="page full"><div class="top"><button class="iconbtn" data-g="${p || 'welcome'}">${I('back')}</button><h1>使用說明</h1></div><div class="guide">${GUIDE_HTML()}</div></div>`,
-    disc: () => `<div class="page full"><div class="top"><button class="iconbtn" data-g="${p || 'welcome'}">${I('back')}</button><h1>免責聲明</h1></div><div class="disc" style="max-height:none">${DISC_HTML}</div></div>`
+    disc: () => `<div class="page full"><div class="top"><button class="iconbtn" data-g="${p || 'welcome'}">${I('back')}</button><h1>免責聲明</h1></div><div class="disc" style="max-height:none">${DISC_HTML}</div></div>`,
+    privacy: () => `<div class="page full"><div class="top"><button class="iconbtn" data-g="${p || 'welcome'}">${I('back')}</button><h1>隱私說明</h1></div><div class="guide">${PRIVACY_HTML}</div></div>`
   };
   $('#app').innerHTML = (G[kind] || G.lock)(); window.scrollTo(0, 0);
-  if (kind === 'lock' || kind === 'welcome') A.after_home();
+  if (kind === 'lock' || kind === 'welcome') { A.after_home(); const nb = $('#noticeBox'); if (nb) nb.innerHTML = noticeHTML(); }
   if (kind === 'disclaimer') { const c = $('#agree'), b = $('#agreeBtn'); c.addEventListener('change', () => { b.disabled = !c.checked; }); b.addEventListener('click', async () => { await DB.put('kv', DISC_VER, 'agreed'); startGate(); }); }
   if (kind === 'create') $('#pshow').addEventListener('change', e => { $('#p1').type = $('#p2').type = e.target.checked ? 'text' : 'password'; });
   if (kind === 'showcode') $('#rcok').addEventListener('change', e => { $('#rcBtn').disabled = !e.target.checked; });
@@ -1204,7 +1240,7 @@ async function gate(kind, p) {
 }
 async function gateAct(g, el) {
   if (g === 'welcome' || g === 'create' || g === 'lock' || g === 'recover') return gate(g);
-  if (g === 'guide' || g === 'disc') return gate(g, S.gate === 'lock' ? 'lock' : 'welcome');
+  if (g === 'guide' || g === 'disc' || g === 'privacy') return gate(g, S.gate === 'lock' ? 'lock' : 'welcome');
   if (g === 'doCreate') {
     const a = $('#p1').value, b = $('#p2').value;
     if (a.length < 6) return toast('密碼至少要 6 個字'); if (a !== b) return toast('兩次輸入的密碼不一樣');
@@ -1264,6 +1300,7 @@ document.addEventListener('click', async ev => {
   if (el && el.dataset.act === 'wxRefresh') { S.homeWx = {asked: true}; loadHomeWx(true); return; }
   if (el && el.dataset.act === 'doUpdate') { doUpdate(); return; }
   if (el && el.dataset.act === 'nextCover') { nextCover(el); return; }
+  if (el && el.dataset.act === 'noticeClose') { const s2 = noticeSeen(); if (S.notice) s2.push(S.notice.id); localStorage.setItem('vd_notice_seen', JSON.stringify(s2.slice(-50))); const b = $('#noticeBox'); if (b) b.innerHTML = ''; return; }
   if (!el || !S.unlocked) return;
   const a = el.dataset.act; const d = S.draft;
   switch (a) {
@@ -1325,6 +1362,8 @@ document.addEventListener('click', async ev => {
     case 'printPdf': printPdf(); break;
     case 'notionGo': notionExport(); break;
     case 'backupGo': backupGo(); break;
+    case 'bkNow': backupGo(true); break;
+    case 'bkLater': await DB.put('kv', Date.now() + 7 * 864e5, 'backupSnooze'); $('#bkRemind').innerHTML = ''; toast('7 天後再提醒你'); break;
     case 'restoreGo': restoreGo(); break;
     case 'syncNow': driveSync(true); break;
     case 'syncOff': { if (!await ask('停止同步', '這台裝置不再同步。雲端硬碟裡的檔案會留著，可以之後再開啟。', '停止')) return; await DB.put('kv', {}, 'gd'); sessionStorage.removeItem('gd_tok'); render(); break; }
@@ -1366,7 +1405,7 @@ async function doUpdate() {
   try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
   location.reload();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkUpdate(); loadNotice(); } });
 
 /* ---------------- 啟動 ---------------- */
 async function boot() {
@@ -1374,7 +1413,7 @@ async function boot() {
   try { await DB.open(); } catch (e) { $('#app').innerHTML = '<div class="gate"><h1>無法開啟</h1><p>這個瀏覽器不允許儲存資料（可能是無痕模式）。請用一般模式的 Safari 或 Chrome 打開。</p></div>'; return; }
   S.settings = Object.assign({autolock: 1, autoplace: true}, await DB.get('kv', 'settings') || {});
   const agreed = await DB.get('kv', 'agreed');
-  setTimeout(checkUpdate, 1500);
+  setTimeout(checkUpdate, 1500); loadNotice();
   if (agreed !== DISC_VER) return gate('disclaimer');
   startGate();
 }

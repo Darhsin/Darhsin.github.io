@@ -298,3 +298,10 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 @keyframes fallC{from{transform:translate(0,0) rotate(0)}50%{transform:translate(-8px,140px) rotate(90deg)}to{transform:translate(24px,280px) rotate(200deg)}}
 .hero{cursor:pointer}
 .hero .scene-name{position:absolute;right:10px;bottom:8px;font-size:12.5px;background:rgba(255,253,248,.85);border:1.5px solid var(--pen);border-radius:999px;padding:1px 10px;color:var(--pen)}
+.notice{background:#fff4d6;border-color:#c99a2e}
+.remind{background:#eef6ea;border-color:#8a9a5b}
+.privacy{background:#f6d6d6;border-color:var(--pen)}
+.privacy .pv-h{display:flex;align-items:center;gap:6px;font-size:17px}
+.privacy .pv-h .ic{width:20px;height:20px}
+.privacy ul{margin:6px 0 2px;padding-left:20px;font-size:15px}
+.privacy li{margin:3px 0}
