@@ -32,6 +32,10 @@ function kitten(x, y, k, opts){
   const cid = 'kc' + Math.random().toString(36).slice(2, 7);
   const bodyDots = opts.dots ? `<defs><clipPath id="${cid}b"><ellipse cx="0" cy="52" rx="35.5" ry="31.5"/></clipPath><clipPath id="${cid}h"><ellipse cx="0" cy="0" rx="51.5" ry="44.5"/></clipPath></defs>
     <g clip-path="url(#${cid}b)" fill="#e0453a">${[[-22,34,5],[-6,30,4],[12,32,5.5],[26,42,4],[-28,52,4.5],[-12,48,6],[6,50,4],[22,58,6],[-20,66,5],[0,66,5.5],[14,74,4],[-6,80,3.5]].map(([x,y,r],i)=>`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i*0.23).toFixed(2)}s"/>`).join('')}</g>` : '';
+  const vgStroke = (pts, cid2, delay) => `<g clip-path="url(#${cid2})" stroke-width="2.2" stroke-linecap="round" fill="none">${pts.map(([x, y, c], i) => `<path d="M${x} ${y} q3 -2.5 7 0" stroke="${c}"/>`).join('')}</g>`;
+  const vgPts = (x0, x1, y0, y1, cols) => { const o = []; let i = 0; for (let y = y0; y <= y1; y += 6) for (let x = x0 + ((y / 6) % 2) * 4; x <= x1; x += 9) { o.push([x, y, cols[i % cols.length]]); i++; } return o; };
+  const vgBody = opts.vg ? `<defs><clipPath id="${cid}vb"><ellipse cx="0" cy="52" rx="35.5" ry="31.5"/></clipPath><clipPath id="${cid}vh"><ellipse cx="0" cy="0" rx="51.5" ry="44.5"/></clipPath></defs>${vgStroke(vgPts(-36, 36, 22, 84, ['#e9c46a', '#f1dca7', '#9cc0e0', '#f4b183']), cid + 'vb')}` : '';
+  const vgHead = opts.vg ? `<g opacity=".9">${vgStroke(vgPts(-52, 52, -44, 44, ['#f1dca7', '#e9c46a', '#cfe0ef', '#f4b183']).filter(([x, y]) => !(Math.abs(x) < 34 && y > -14 && y < 28)), cid + 'vh')}</g>` : '';
   const headDots = opts.dots ? `<g clip-path="url(#${cid}h)" fill="#e0453a">${[[-30,-30,6],[-12,-38,5],[6,-40,4],[-42,-12,5],[40,-14,4.5],[-46,8,3.5],[46,6,4],[-22,-24,3.5],[28,-30,3],[0,-28,3.2],[-38,30,4],[38,30,4]].map(([x,y,r],i)=>`<circle class="kd" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i*0.19+0.4).toFixed(2)}s"/>`).join('')}</g>` : '';
   const eyes = opts.sleep
     ? `<path d="M-25 3 q7 6 14 0 M11 3 q7 6 14 0" stroke="${PEN}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
@@ -45,7 +49,7 @@ function kitten(x, y, k, opts){
       <ellipse cx="-14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
       <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
     </g>
-    ${bodyDots}
+    ${bodyDots}${vgBody}
     ${opts.scarf ? `<g filter="url(#pcA)" stroke="${PEN}" stroke-width="2"><path d="M-34 36 Q0 52 34 36 L34 46 Q0 62 -34 46 Z" fill="${opts.scarf}"/><path d="M14 46 L22 74 L32 70 L26 44 Z" fill="${opts.scarf}"/></g><g fill="#fff" opacity=".8"><circle cx="-18" cy="45" r="2.2"/><circle cx="0" cy="49" r="2.2"/><circle cx="18" cy="45" r="2.2"/><circle cx="25" cy="62" r="1.8"/></g>` : ''}
     <g class="k-head">
     <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -55,7 +59,7 @@ function kitten(x, y, k, opts){
       <ellipse cx="0" cy="0" rx="53" ry="46" fill="#fffaf2"/>
       <path d="M20 -44 C40 -40 52 -24 52 -4 C40 -10 28 -22 20 -44 Z" fill="#d8d2cc" stroke="none"/>
     </g>
-    ${headDots}
+    ${headDots}${vgHead}
     <ellipse cx="-31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     <ellipse cx="31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
     ${eyes}

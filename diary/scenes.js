@@ -164,6 +164,173 @@ S.push({name: '秋天的落葉', draw: () => svg('秋天落葉裡的小貓', '',
   ${K(190, 150, .82, {scarf: '#d9a441'})}
   ${ART.cup(270, 186, .66)}`)});
 
+
+/* ---------- 更多天氣場景（奈良風） ---------- */
+/* 12 陰天放風箏 */
+S.push({name: '陰天放風箏', draw: () => svg('陰天放風箏的小貓', `<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dee3"/><stop offset="1" stop-color="#eef0f1"/></linearGradient>`,
+  `<rect width="400" height="240" fill="url(#cg)"/>
+  ${cloud(40, 50, 1.3)}${cloud(220, 34, 1.1, 'cloud c2')}${cloud(330, 70, 1)}
+  <path d="M0 170 Q120 140 240 166 T400 156 V240 H0Z" fill="#b9d3a6"/><path d="M0 200 Q160 184 400 204 V240 H0Z" fill="#a6c793"/>
+  ${grass([[30, 214], [120, 226], [300, 220], [360, 230]], '#7f9f6c')}
+  <g class="kite"><path d="M300 40 L322 64 L300 92 L278 64 Z" fill="#e0453a" stroke="${PEN}" stroke-width="2"/><g fill="#fff"><circle cx="300" cy="56" r="3"/><circle cx="292" cy="68" r="2.4"/><circle cx="308" cy="70" r="2.6"/><circle cx="300" cy="80" r="2.2"/></g>
+  <path d="M300 92 q-8 12 0 22 q8 10 -2 22" fill="none" stroke="${PEN}" stroke-width="1.5"/><g fill="#f4c430"><path d="M298 104 l-6 -3 l1 6z"/><path d="M302 118 l6 -3 l-1 6z"/></g></g>
+  <path class="kline" d="M300 92 Q260 140 214 186" fill="none" stroke="${PEN}" stroke-width="1.2"/>
+  ${K(180, 150, .8, {scarf: '#8ab0cf'})}`)});
+
+/* 13 打雷的晚上在屋裡 */
+S.push({name: '打雷的晚上待在家', draw: () => {
+  let rain = ''; for (let c = 0; c < 12; c++) { const x = 214 + c * 13; for (let k = -1; k < 4; k++) rain += `<path d="M${x} ${k * 60 + (c * 19) % 60} l-3 10"/>`; }
+  return svg('打雷的晚上待在家的小貓', `<clipPath id="tw"><rect x="206" y="26" width="160" height="120"/></clipPath><radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>`,
+  `<rect width="400" height="240" fill="#5d5a6e"/>
+  <g clip-path="url(#tw)"><rect x="206" y="26" width="160" height="120" fill="#28304a"/><rect class="flash" x="206" y="26" width="160" height="120" fill="#e8ecff"/>
+  <path class="bolt" d="M300 30 L284 74 H298 L282 120 L316 64 H300 L314 30 Z" fill="#f6e27a"/>
+  <g class="rain" stroke="#9fb3d1" stroke-width="1.4" opacity=".8">${rain}</g></g>
+  <g filter="url(#pcA)" stroke="${PEN}" stroke-width="3" fill="none"><rect x="206" y="26" width="160" height="120" rx="4" stroke="#e8dccb"/><path d="M286 26 V146 M206 86 H366" stroke="#e8dccb"/></g>
+  <circle class="glow" cx="70" cy="120" r="80" fill="url(#lamp)"/>
+  <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2"><path d="M60 200 V120" fill="none" stroke-width="3"/><path d="M40 120 Q60 88 80 120 Z" fill="#f6c93f"/></g>
+  <path d="M0 200 H400 V240 H0Z" fill="#7a6f80"/><ellipse cx="170" cy="214" rx="90" ry="14" fill="#c98d78" stroke="${PEN}" stroke-width="2"/>
+  ${K(170, 140, .8, {scarf: '#f6d6d6'})}
+  ${ART.cup(266, 198, .62)}`);
+}});
+
+/* 14 起霧的早晨 */
+S.push({name: '起霧的早晨', draw: () => svg('起霧早晨裡的小貓', `<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e1ea"/><stop offset="1" stop-color="#f4f2f5"/></linearGradient>`,
+  `<rect width="400" height="240" fill="url(#fg)"/>
+  <g fill="#c4c9cf" opacity=".7">${[[40, 150, 34], [90, 156, 26], [330, 148, 36], [372, 156, 24]].map(([x, y, h]) => `<path d="M${x} ${y - h * 2} L${x - h * .7} ${y} H${x + h * .7} Z"/>`).join('')}</g>
+  <path class="fogband" d="M-40 120 Q100 108 220 122 T440 116 V140 Q300 132 200 142 T-40 138 Z" fill="#fff" opacity=".7"/>
+  <path d="M0 176 Q200 166 400 176 V240 H0Z" fill="#d7dccf"/>
+  <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2"><path d="M300 200 V96" fill="none" stroke-width="3"/><path d="M288 96 H312 L306 82 H294 Z" fill="#f6e2a0"/></g>
+  <circle class="glow" cx="300" cy="90" r="22" fill="#fff3c4" opacity=".6"/>
+  <path class="fogband f2" d="M-40 170 Q120 158 240 172 T440 166 V196 Q300 186 200 196 T-40 192 Z" fill="#fff" opacity=".65"/>
+  ${K(160, 150, .8, {scarf: '#d77a7a'})}
+  ${ART.cup(234, 190, .6)}`)});
+
+/* ---------- 草間彌生風（圓點） ---------- */
+S.push({name: '草間風・圓點海邊', style: '草間彌生風', draw: () => ART.heroDots()});
+S.push({name: '草間風・圓點的雨', style: '草間彌生風', draw: () => svg('圓點雨中的小貓', '',
+  `<rect width="400" height="240" fill="#e0453a"/>
+  <g fill="#fff" opacity=".35">${Array.from({length: 60}, (_, i) => `<circle cx="${(i * 37) % 400}" cy="${(i * 53) % 180}" r="${2 + (i % 3)}"/>`).join('')}</g>
+  <path d="M0 184 H400 V240 H0Z" fill="#1c1c1c"/>
+  <g fill="#fff">${Array.from({length: 40}, (_, i) => `<circle class="kd" cx="${(i * 41) % 400 + 6}" cy="${192 + (i * 13) % 44}" r="${2.5 + (i % 3) * 1.5}" style="animation-delay:${(i * 0.2).toFixed(1)}s"/>`).join('')}</g>
+  ${fallers(30, 61, i => `<circle r="${2.5 + (i % 3)}" fill="#fff"/>`, 5, 'snow')}
+  ${K(178, 150, .8, {dots: true})}
+  <g filter="url(#pcA)" stroke="#1c1c1c" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M232 96 L232 196 q0 10 -9 10 q-7 0 -7 -7" fill="none" stroke-width="3"/>
+    <path d="M142 100 Q150 52 210 46 Q272 52 290 100 Q275 92 262 100 Q248 92 232 100 Q216 92 202 100 Q188 92 172 100 Q158 92 142 100 Z" fill="#f6c628"/>
+  </g>
+  <g fill="#1c1c1c">${[[172, 76, 5], [196, 64, 4], [222, 62, 5.5], [248, 72, 4], [266, 86, 3.5], [186, 90, 3.5], [212, 82, 4], [238, 88, 3.6], [158, 92, 3]].map(([x, y, r]) => `<circle class="kd" cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`)});
+S.push({name: '草間風・圓點的夜', style: '草間彌生風', draw: () => svg('圓點夜空下的小貓', '',
+  `<rect width="400" height="240" fill="#1c1c1c"/>
+  <g fill="#f6c628">${Array.from({length: 70}, (_, i) => `<circle class="kd" cx="${(i * 47) % 400 + 4}" cy="${(i * 29) % 150 + 6}" r="${1.6 + (i % 4)}" style="animation-delay:${((i * 0.17) % 3).toFixed(2)}s"/>`).join('')}</g>
+  <circle cx="320" cy="50" r="24" fill="#f6c628"/><g fill="#1c1c1c"><circle cx="312" cy="44" r="4"/><circle cx="328" cy="56" r="3"/><circle cx="322" cy="40" r="2.5"/></g>
+  <path d="M0 176 Q200 160 400 176 V240 H0Z" fill="#f6c628"/>
+  <g fill="#1c1c1c">${Array.from({length: 34}, (_, i) => `<circle class="kd" cx="${(i * 43) % 400 + 8}" cy="${186 + (i * 11) % 50}" r="${2.5 + (i % 3) * 1.6}" style="animation-delay:${(i * 0.23).toFixed(2)}s"/>`).join('')}</g>
+  ${K(180, 148, .82, {dots: true})}`)});
+
+/* ---------- 梵谷風（短筆觸） ---------- */
+function vgField(rows, y0, y1, cols, cls) {
+  let o = '';
+  for (let y = y0, r = 0; y <= y1; y += 9, r++) {
+    let p = ''; for (let x = -16 + (r % 2) * 7; x <= 416; x += 15) { const c = cols[(x * 7 + r * 3) % cols.length]; p += `<path d="M${x} ${y} q4 -${3 + (x + r) % 3} 9 0" stroke="${c}"/>`; }
+    o += `<g class="${cls ? cls + (r % 2 ? ' b' : '') : ''}" stroke-width="3.2" stroke-linecap="round" fill="none">${p}</g>`;
+  }
+  return o;
+}
+S.push({name: '梵谷風・陽光麥田', style: '梵谷風', draw: () => svg('梵谷筆觸的麥田與小貓', '',
+  `<rect width="400" height="240" fill="#4d79b8"/>
+  ${vgField(0, 6, 132, ['#3b6aa8', '#6f9bd1', '#a9c8e8', '#5a86c4', '#cfe0ef'], 'vgsky')}
+  <g class="vgsun"><circle cx="318" cy="52" r="34" fill="none" stroke="#f4a261" stroke-width="5" stroke-dasharray="7 5"/><circle cx="318" cy="52" r="25" fill="none" stroke="#f6c628" stroke-width="5" stroke-dasharray="6 4"/><circle cx="318" cy="52" r="16" fill="#f6d55c"/></g>
+  <rect y="138" width="400" height="102" fill="#d9a441"/>
+  ${vgField(0, 142, 238, ['#e9c46a', '#d9a441', '#f1dca7', '#b8862f', '#8a9a5b'], 'vgfield')}
+  <path d="M0 138 Q200 128 400 140" fill="none" stroke="#2f5d3a" stroke-width="6" stroke-dasharray="10 4"/>
+  ${K(170, 148, .82, {vg: true})}`)});
+S.push({name: '梵谷風・雨中的小路', style: '梵谷風', draw: () => {
+  let rain = ''; for (let c = 0; c < 26; c++) { const x = c * 16; for (let k = -1; k < 5; k++) rain += `<path d="M${x} ${k * 60 + (c * 23) % 60} l-5 14"/>`; }
+  return svg('梵谷筆觸雨中小路上的小貓', '',
+  `<rect width="400" height="240" fill="#2d4a6b"/>
+  ${vgField(0, 6, 120, ['#2d4a6b', '#476b94', '#7f9cc0', '#22384f'], 'vgsky')}
+  <rect y="124" width="400" height="116" fill="#3f5f45"/>
+  ${vgField(0, 128, 238, ['#3f5f45', '#5f8a5a', '#8aa86a', '#2f4a36'], 'vgfield')}
+  <path d="M170 240 L200 126 L216 126 L290 240 Z" fill="#c9a76a"/>
+  <g stroke-width="3" stroke-linecap="round" fill="none">${Array.from({length: 18}, (_, i) => `<path d="M${200 + (i % 5) * 16 - i * 1.5} ${130 + i * 6} q4 -3 9 0" stroke="${['#f1dca7', '#e9c46a', '#d9a441'][i % 3]}"/>`).join('')}</g>
+  <g class="rain" stroke="#cfe0ef" stroke-width="2.2" stroke-linecap="round" opacity=".7">${rain}</g>
+  ${K(150, 150, .8, {vg: true})}
+  <g filter="url(#pcA)" stroke="${PEN}" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M204 96 L204 196 q0 10 -9 10 q-7 0 -7 -7" fill="none" stroke-width="3"/>
+    <path d="M114 100 Q122 52 182 46 Q244 52 262 100 Q247 92 234 100 Q220 92 204 100 Q188 92 174 100 Q160 92 144 100 Q130 92 114 100 Z" fill="#f6c628"/>
+  </g>
+  <g stroke-width="2.6" stroke-linecap="round" fill="none">${Array.from({length: 14}, (_, i) => `<path d="M${130 + (i % 7) * 18} ${64 + Math.floor(i / 7) * 16 + (i % 2) * 4} q4 -3 9 0" stroke="${['#e9a23b', '#f1dca7'][i % 2]}"/>`).join('')}</g>`);
+}});
+
+/* ---------- 畢卡索風（立體派） ---------- */
+function cubistKitten(x, y, k, pal) {
+  const p = pal || ['#d9a441', '#2f5d9e', '#efe4cf', '#d77a7a'];
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <polygon class="ck-tail" points="26,40 62,14 70,24 34,56" fill="${p[1]}" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="-34,20 32,18 40,74 -40,78" fill="${p[0]}" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,18 32,18 40,74 6,76" fill="${p[3]}" stroke="#1c1c1c" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="-34,70 -14,70 -16,84 -38,84" fill="${p[2]}" stroke="#1c1c1c" stroke-width="2.6"/><polygon points="12,70 34,70 36,84 12,84" fill="${p[2]}" stroke="#1c1c1c" stroke-width="2.6"/>
+    <g class="ck-head" transform="translate(-50 -78)">${ART.cubistCat(4, 100)}</g>
+  </g>`;
+}
+S.push({name: '畢卡索風・幾何海邊', style: '畢卡索風', draw: () => svg('立體派風格海邊的小貓', '',
+  `<polygon points="0,0 160,0 120,110 0,96" fill="#8ab0cf"/><polygon points="160,0 400,0 400,70 230,104 120,110" fill="#efe4cf"/>
+  <g class="pc-sun"><circle cx="320" cy="44" r="28" fill="#f4c430" stroke="#1c1c1c" stroke-width="3"/><path d="M320 16 V72 M292 44 H348" stroke="#1c1c1c" stroke-width="2.4"/><path d="M320 16 A28 28 0 0 1 348 44 H320 Z" fill="#e0453a"/></g>
+  <polygon points="0,96 120,110 230,104 400,70 400,150 0,160" fill="#2f5d9e"/>
+  <polygon class="pc-wave" points="40,124 110,112 150,140 70,150" fill="#6f9bd1" stroke="#1c1c1c" stroke-width="2.4"/>
+  <polygon class="pc-wave w2" points="230,112 330,100 360,128 260,138" fill="#a9c8e8" stroke="#1c1c1c" stroke-width="2.4"/>
+  <polygon points="0,160 400,150 400,240 0,240" fill="#e6c48a"/><polygon points="0,200 160,182 260,240 0,240" fill="#d9a441"/>
+  <g stroke="#1c1c1c" stroke-width="3" fill="none"><polyline points="0,96 120,110 230,104 400,70"/><polyline points="0,160 400,150"/><polyline points="160,0 120,110"/></g>
+  ${cubistKitten(180, 132, .84)}
+  <g transform="translate(270 172)"><polygon points="-18,-6 18,-6 12,22 -12,22" fill="#fff" stroke="#1c1c1c" stroke-width="2.6"/><polygon points="-18,-6 18,-6 0,0" fill="#7a4a2a"/><g class="steam" stroke="#1c1c1c" stroke-width="2" fill="none"><polyline class="s1" points="-6,-10 -1,-18 -6,-26"/><polyline class="s2" points="6,-10 11,-18 6,-26"/></g></g>`)});
+S.push({name: '畢卡索風・雨中的城市', style: '畢卡索風', draw: () => {
+  let rain = ''; for (let c = 0; c < 22; c++) { const x = c * 19; for (let k = -1; k < 5; k++) rain += `<path d="M${x} ${k * 60 + (c * 17) % 60} l-6 14"/>`; }
+  return svg('立體派風格雨中城市的小貓', '',
+  `<rect width="400" height="240" fill="#9aa7ad"/>
+  <polygon points="0,30 60,10 70,180 0,180" fill="#5b7fa8" stroke="#1c1c1c" stroke-width="3"/><polygon points="60,10 120,40 110,180 70,180" fill="#c7cfc9" stroke="#1c1c1c" stroke-width="3"/>
+  <polygon points="290,40 350,20 360,180 300,180" fill="#d9a441" stroke="#1c1c1c" stroke-width="3"/><polygon points="350,20 400,50 400,180 360,180" fill="#2f4f8c" stroke="#1c1c1c" stroke-width="3"/>
+  <g fill="#1c1c1c">${[[18, 60], [36, 56], [18, 92], [36, 88], [80, 70], [94, 76], [306, 70], [326, 64], [306, 104], [326, 100], [370, 80], [382, 86]].map(([x, y]) => `<polygon points="${x},${y} ${x + 9},${y - 2} ${x + 10},${y + 10} ${x + 1},${y + 12}"/>`).join('')}</g>
+  <polygon points="0,180 400,180 400,240 0,240" fill="#6d6aa8"/><polygon points="120,180 280,180 330,240 70,240" fill="#93b0cf"/>
+  <g class="rain" stroke="#1c1c1c" stroke-width="2.2" stroke-linecap="round" opacity=".55">${rain}</g>
+  ${cubistKitten(190, 144, .8, ['#c7cfc9', '#2f5d9e', '#efe4cf', '#93b0cf'])}
+  <g transform="translate(206 60)"><polygon points="-78,42 0,-14 78,42" fill="#e0453a" stroke="#1c1c1c" stroke-width="3"/><polygon points="0,-14 -26,42 26,42" fill="#f4c430" stroke="#1c1c1c" stroke-width="2.4"/><path d="M40 42 V150" stroke="#1c1c1c" stroke-width="3.4"/></g>`);
+}});
+S.push({name: '畢卡索風・月亮的夜', style: '畢卡索風', draw: () => svg('立體派風格月夜下的小貓', '',
+  `<polygon points="0,0 220,0 180,150 0,140" fill="#1f2a44"/><polygon points="220,0 400,0 400,130 180,150" fill="#2f4f8c"/>
+  <polygon points="300,24 340,40 330,86 290,70" fill="#f4c430" stroke="#1c1c1c" stroke-width="3"/><polygon points="300,24 316,56 290,70" fill="#2f4f8c" stroke="#1c1c1c" stroke-width="2.4"/>
+  <g fill="#f2d38a">${[[40, 30], [96, 60], [150, 24], [240, 50], [370, 104], [60, 100], [200, 110]].map(([x, y], i) => `<polygon class="tw" points="${x},${y - 6} ${x + 4},${y} ${x},${y + 6} ${x - 4},${y}" style="animation-delay:-${i * 0.6}s"/>`).join('')}</g>
+  <polygon points="0,140 180,150 400,130 400,240 0,240" fill="#6d6aa8"/><polygon points="0,190 220,170 400,200 400,240 0,240" fill="#8a9a5b"/>
+  <g stroke="#1c1c1c" stroke-width="3" fill="none"><polyline points="0,140 180,150 400,130"/><polyline points="220,0 180,150"/><polyline points="0,190 220,170 400,200"/></g>
+  ${cubistKitten(170, 140, .84, ['#d77a7a', '#2f5d9e', '#efe4cf', '#d9a441'])}`)});
+
+/* 每張封面適合的天氣、時段與月份 */
+const TAGS = [
+  [['clear', 'cloudy'], ['day']], [['rain', 'thunder'], ['day', 'night']], [['clear', 'cloudy'], ['night']], [['clear', 'cloudy'], ['day'], [2, 3, 4]],
+  [['clear', 'cloudy', 'rain', 'fog', 'thunder'], ['night']], [['snow'], ['day', 'night']], [['clear', 'cloudy'], ['dawn']], [['cloudy', 'rain', 'fog'], ['day']],
+  [['clear', 'cloudy'], ['dusk']], [['clear'], ['day']], [['clear', 'cloudy'], ['day'], [9, 10, 11]], [['cloudy'], ['day']],
+  [['thunder', 'rain'], ['night', 'day']], [['fog', 'cloudy'], ['dawn', 'day']], [['clear'], ['day']], [['rain'], ['day', 'night']],
+  [['clear', 'cloudy'], ['night']], [['clear', 'cloudy'], ['day']], [['rain'], ['day', 'night']], [['clear'], ['day']],
+  [['rain', 'thunder'], ['day']], [['clear', 'cloudy', 'fog'], ['night']]
+];
+S.forEach((sc, i) => { const t = TAGS[i] || [['clear', 'cloudy'], ['day']]; sc.w = t[0]; sc.t = t[1]; sc.m = t[2] || null; });
+function wxCat(code) { if (code == null) return null; if (code >= 95) return 'thunder'; if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'; if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear'; }
+/* 依天氣、時段和月份挑一張；同樣的條件在同一天會挑到同一張 */
+function pickScene(ctx) {
+  const now = new Date(); const h = now.getHours(); const month = now.getMonth() + 1;
+  const cat = ctx && ctx.cat; const night = ctx && ctx.isDay != null ? !ctx.isDay : (h < 5 || h >= 18);
+  const phase = night ? 'night' : h < 8 ? 'dawn' : h >= 16 ? 'dusk' : 'day';
+  const okTime = sc => phase === 'night' ? sc.t.includes('night') : (sc.t.includes(phase) || sc.t.includes('day'));
+  const okSeason = sc => !sc.m || sc.m.includes(month);
+  let pool = S.map((sc, i) => i).filter(i => okTime(S[i]) && okSeason(S[i]));
+  if (cat) { const w = pool.filter(i => S[i].w.includes(cat)); if (w.length) pool = w; else if (cat === 'snow') pool = [5]; }
+  else pool = pool.filter(i => S[i].w.includes('clear'));
+  if (!pool.length) return dayIndex();
+  const exact = pool.filter(i => S[i].t.includes(phase)); const weighted = pool.concat(exact);
+  const n = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  return weighted[n % weighted.length];
+}
+ART.wxCat = wxCat;
+ART.pickScene = pickScene;
 function dayIndex(d) { const t = d || new Date(); const n = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); return ((n % S.length) + S.length) % S.length; }
 ART.SCENES = S;
 ART.scene = i => S[((i % S.length) + S.length) % S.length].draw();

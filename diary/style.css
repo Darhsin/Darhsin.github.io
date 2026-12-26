@@ -305,3 +305,27 @@ label.f{display:block;font-weight:600;margin:12px 0 6px}
 .privacy .pv-h .ic{width:20px;height:20px}
 .privacy ul{margin:6px 0 2px;padding-left:20px;font-size:15px}
 .privacy li{margin:3px 0}
+/* 新封面動畫 */
+.hero-art .kd{transform-box:fill-box;transform-origin:center;animation:kpulse 3.2s ease-in-out infinite}
+.hero-art .kite{transform-box:fill-box;transform-origin:50% 100%;animation:kite 3.6s ease-in-out infinite}
+@keyframes kite{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(8px,-6px) rotate(6deg)}}
+.hero-art .flash{opacity:0;animation:flash 6s infinite}
+.hero-art .bolt{opacity:0;animation:flash 6s infinite}
+@keyframes flash{0%,80%,86%,90%,100%{opacity:0}82%,88%{opacity:.95}}
+.hero-art .fogband{animation:fog 12s ease-in-out infinite alternate}
+.hero-art .fogband.f2{animation-duration:16s;animation-direction:alternate-reverse}
+@keyframes fog{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.hero-art .vgsky{animation:vgs 7s ease-in-out infinite alternate}
+.hero-art .vgsky.b{animation-direction:alternate-reverse}
+@keyframes vgs{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.hero-art .vgfield{animation:vgf 5s ease-in-out infinite alternate}
+.hero-art .vgfield.b{animation-direction:alternate-reverse}
+@keyframes vgf{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.hero-art .vgsun,.hero-art .pc-sun{transform-box:fill-box;transform-origin:center;animation:kspin 30s linear infinite}
+.hero-art .pc-wave{animation:pcw 4s ease-in-out infinite alternate}
+.hero-art .pc-wave.w2{animation-direction:alternate-reverse}
+@keyframes pcw{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.hero-art .ck-tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 2.6s ease-in-out infinite}
+.hero-art .ck-head{animation:cktilt 5s ease-in-out infinite}
+@keyframes cktilt{0%,100%{transform:translate(-50px,-78px)}50%{transform:translate(-50px,-81px)}}
+@media (prefers-reduced-motion: reduce){.hero-art .flash,.hero-art .bolt{opacity:0}}
