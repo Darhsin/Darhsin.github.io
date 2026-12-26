@@ -1,114 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dar-Hsin Chen | Professor of Finance, National Taipei University</title>
+<title>陳達新教授｜國立臺北大學企業管理學系</title>
+<meta name="description" content="陳達新教授（Dar-Hsin Chen, Ph.D.），國立臺北大學企業管理學系教授，專長財務金融。">
 <style>
   :root {
-    --bg: #1a1a18;
-    --bg-alt: #202020;
-    --card: #232320;
-    --border: #333331;
-    --text-primary: #f1efe8;
-    --text-secondary: #b4b2a9;
-    --text-muted: #888780;
-    --accent: #5dcaa5;
-    --accent-bg: #04342c;
+    --cream: #fbf6ee; --paper: #fffdf8; --pen: #5b5552; --ink: #3d3735; --muted: #8b827c; --line: #d9cfc4;
+    --red: #e0453a; --yellow: #f4c430; --pink: #f6d6d6; --blue: #cfe3ee; --green: #cfe0c8; --sand: #f2dfc2;
+    --r: 18px 24px 16px 22px / 22px 16px 24px 18px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text-primary);
-    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    background-image: radial-gradient(rgba(91,85,82,.06) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink); line-height: 1.8; font-size: 16px;
   }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
 
-  header.nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(26,26,24,0.9);
-    backdrop-filter: blur(6px);
-    border-bottom: 0.5px solid var(--border);
-  }
-  header.nav .wrap {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 56px; flex-wrap: wrap;
-  }
-  header.nav a.brand { color: var(--text-primary); font-weight: 500; text-decoration: none; font-size: 15px; }
-  header.nav nav { display: flex; gap: 20px; flex-wrap: wrap; }
-  header.nav nav a {
-    color: var(--text-secondary); text-decoration: none; font-size: 13px;
-  }
-  header.nav nav a:hover { color: var(--accent); }
+  header.nav { position: sticky; top: 0; z-index: 10; background: rgba(251,246,238,.93); backdrop-filter: blur(6px); border-bottom: 2px dashed var(--line); }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 58px; flex-wrap: wrap; gap: 4px 16px; padding-top: 6px; padding-bottom: 6px; }
+  header.nav a.brand { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 17px; letter-spacing: 1px; }
+  header.nav nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  header.nav nav a { color: var(--pen); text-decoration: none; font-size: 14px; padding: 2px 10px; border-radius: 999px; }
+  header.nav nav a:hover { background: var(--pink); color: var(--ink); }
 
-  .hero {
-    padding: 64px 0 40px;
-    border-bottom: 0.5px solid var(--border);
-  }
-  .hero-inner { display: flex; gap: 24px; align-items: center; }
-  .avatar {
-    width: 88px; height: 88px; border-radius: 50%;
-    background: var(--accent-bg); color: var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px; font-weight: 500; flex-shrink: 0;
-    overflow: hidden;
-  }
-  .avatar img {
-    width: 100%; height: 100%; object-fit: cover;
-  }
-  .hero h1 { font-size: 26px; font-weight: 500; margin-bottom: 6px; }
-  .hero .role { font-size: 14px; color: var(--text-secondary); margin-bottom: 2px; }
-  .hero .org { font-size: 14px; color: var(--text-muted); }
+  .hero { padding: 40px 0 24px; }
+  .hero-card { display: grid; grid-template-columns: 1fr 1.05fr; gap: 10px; align-items: center; background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); box-shadow: 4px 5px 0 rgba(91,85,82,.13); overflow: hidden; }
+  .hero-text { padding: 30px 8px 30px 30px; }
+  .avatar { width: 104px; height: 104px; border-radius: 50%; border: 2.5px solid var(--pen); overflow: hidden; box-shadow: 3px 4px 0 var(--pink); margin-bottom: 16px; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero h1 { font-size: 34px; font-weight: 800; letter-spacing: 2px; line-height: 1.3; }
+  .hero .en { font-size: 15px; color: var(--muted); margin-bottom: 10px; letter-spacing: .3px; }
+  .hero .role { font-size: 16px; color: var(--ink); }
+  .hero .org { font-size: 16px; color: var(--pen); }
+  .hero .chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero .chip { font-size: 13px; border: 1.8px solid var(--pen); border-radius: 999px; padding: 1px 12px; background: var(--blue); }
+  .hero .chip:nth-child(2) { background: var(--pink); }
+  .hero .chip:nth-child(3) { background: #fbe9b5; }
+  .hero-art { display: block; width: 100%; height: auto; }
 
-  section { padding: 40px 0; border-bottom: 0.5px solid var(--border); }
-  #admin-experience { scroll-margin-top: 72px; }
-  section:last-of-type { border-bottom: none; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: 0.6px; color: var(--text-muted);
-    text-transform: uppercase; margin-bottom: 18px;
-  }
+  section { padding: 26px 0; }
+  .sec-title { display: inline-flex; align-items: center; gap: 8px; position: relative; font-size: 22px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 18px; padding-bottom: 8px; color: var(--ink); }
+  .sec-title .paw { width: 24px; height: 24px; color: var(--c); }
+  .sec-title .squiggle { position: absolute; left: 30px; right: -6px; bottom: 0; width: calc(100% - 24px); height: 10px; color: var(--c); }
+  .sub-title { font-size: 17px; font-weight: 700; margin: 26px 0 12px; color: var(--pen); }
 
-  .bio p { font-size: 15px; color: var(--text-secondary); max-width: 640px; margin-bottom: 14px; }
+  .card { background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); box-shadow: 3px 4px 0 rgba(91,85,82,.12); padding: 20px 24px; }
+  .bio p { font-size: 16px; color: var(--ink); margin-bottom: 12px; text-align: justify; }
+  .bio p:last-child { margin-bottom: 0; }
+  .bio em, .en-text { font-style: normal; }
+  .bio em { color: var(--pen); }
 
-  .edu-list, .admin-list { display: flex; flex-direction: column; gap: 10px; }
-  .edu-item, .admin-item { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
-  .edu-item .deg, .admin-item .role { color: var(--text-primary); }
-  .edu-item .school, .admin-item .yr { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+  .edu-list, .admin-list { display: flex; flex-direction: column; gap: 12px; }
+  .edu-item { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: start; }
+  .edu-item .yr, .admin-item .yr { display: inline-block; text-align: center; font-size: 13px; font-weight: 700; border: 1.8px solid var(--pen); border-radius: 999px; padding: 1px 0; background: #fbe9b5; }
+  .edu-item .deg { font-weight: 700; }
+  .edu-item .school { color: var(--pen); font-size: 15px; }
+  .admin-item { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding-bottom: 10px; border-bottom: 1.5px dashed var(--line); }
+  .admin-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .admin-item .yr { background: var(--blue); padding: 1px 12px; white-space: nowrap; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag {
-    background: var(--accent-bg); color: var(--accent);
-    font-size: 12px; padding: 5px 14px; border-radius: 6px;
-  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { font-size: 15px; padding: 5px 16px; border: 2px solid var(--pen); border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px; box-shadow: 2px 3px 0 rgba(91,85,82,.12); background: var(--paper); }
+  .tag:nth-child(4n+1) { background: var(--pink); } .tag:nth-child(4n+2) { background: var(--blue); }
+  .tag:nth-child(4n+3) { background: #fbe9b5; } .tag:nth-child(4n+4) { background: var(--green); }
 
-  .pub-list { display: flex; flex-direction: column; gap: 16px; }
-  .pub {
-    border-left: 2px solid var(--accent); padding-left: 14px;
-  }
-  .pub .title { font-size: 14px; margin-bottom: 3px; color: var(--text-primary); }
-  .pub .meta { font-size: 12px; color: var(--text-muted); }
-  .pub-note { font-size: 13px; color: var(--text-muted); margin-top: 18px; }
+  .pub-list { display: flex; flex-direction: column; gap: 12px; }
+  .pub { background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); padding: 12px 18px 12px 44px; position: relative; line-height: 1.55; }
+  .pub::before { content: ""; position: absolute; left: 16px; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 1.6px solid var(--pen); }
+  .pub:nth-child(even)::before { background: var(--yellow); }
+  .pub .title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .pub .meta { font-size: 13px; color: var(--muted); }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
 
-  .teach-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-  .teach-item { font-size: 14px; color: var(--text-secondary); }
-  .teach-item a { color: var(--accent); }
-  .teach-item::before { content: "— "; color: var(--accent); }
+  .teach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .teach-item { background: var(--paper); border: 2px solid var(--pen); border-radius: 999px; padding: 6px 16px; font-size: 15px; text-align: center; }
+  .slide-item { font-size: 15px; }
+  .slide-item a { color: var(--red); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .slide-item .muted { color: var(--muted); }
 
-  .contact-list { display: flex; flex-direction: column; gap: 10px; }
-  .contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
-  .contact-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 7px; }
-  .contact-item a { color: var(--text-secondary); text-decoration: none; }
-  .contact-item a:hover { color: var(--accent); }
 
-  footer { padding: 28px 0 40px; }
-  footer p { font-size: 12px; color: var(--text-muted); }
+  .tip { font-size: 15px; background: #fbe9b5; border: 2px dashed var(--pen); border-radius: var(--r); padding: 10px 16px; margin-bottom: 16px; }
+  .work-list { display: flex; flex-direction: column; gap: 16px; }
+  .work { background: var(--paper); border: 2px solid var(--pen); border-radius: var(--r); box-shadow: 3px 4px 0 rgba(91,85,82,.12); padding: 18px 22px; }
+  .work-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .badge { width: 52px; height: 52px; flex: none; border-radius: 50%; border: 2.2px solid var(--pen); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; box-shadow: 2px 3px 0 rgba(91,85,82,.15); }
+  .work h3 { font-size: 20px; font-weight: 800; letter-spacing: 1px; line-height: 1.3; }
+  .work-tag { font-size: 13px; color: var(--muted); }
+  .work-text { font-size: 15.5px; text-align: justify; margin-bottom: 12px; }
+  .work-link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .btn { display: inline-block; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid #9f2d25; border-radius: 999px; padding: 6px 18px; box-shadow: 2px 3px 0 rgba(91,85,82,.18); }
+  .btn:hover { filter: brightness(1.06); }
+  .url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--pen); word-break: break-all; }
+  .copy { font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.8px solid var(--pen); border-radius: 999px; padding: 2px 12px; cursor: pointer; }
+  .copy.done { background: var(--green); }
 
-  @media (max-width: 560px) {
-    .hero-inner { flex-direction: column; align-items: flex-start; }
-    header.nav nav { gap: 12px; }
-    header.nav nav a { font-size: 12px; }
-    .edu-item, .admin-item { flex-direction: column; gap: 2px; }
+  .contact-list { display: flex; flex-direction: column; gap: 12px; }
+  .contact-item { display: grid; grid-template-columns: 52px 1fr; gap: 12px; font-size: 15px; align-items: start; }
+  .contact-item .lb { font-size: 13px; font-weight: 700; text-align: center; border: 1.8px solid var(--pen); border-radius: 999px; background: var(--pink); margin-top: 2px; }
+  .contact-item a { color: var(--ink); }
+  .contact-item a:hover { color: var(--red); }
+
+  footer { padding: 24px 0 42px; text-align: center; }
+  footer .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+  footer .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; border: 1.4px solid var(--pen); }
+  footer p { font-size: 13px; color: var(--muted); }
+
+  .cloud { animation: drift 14s ease-in-out infinite alternate; }
+  .cloud.c2 { animation-duration: 18s; }
+  .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+  .k-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+  .tassel { transform-box: fill-box; transform-origin: 0 0; animation: sway 3.6s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateX(18px); } }
+  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.6); opacity: .55; } }
+  @keyframes blink { 0%,94%,100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+  @keyframes sway { to { transform: rotate(5deg); } }
+  @media (prefers-reduced-motion: reduce) { .cloud, .twinkle, .k-eyes, .tassel { animation: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 680px) {
+    .work { padding: 16px 16px; }
+    .work-text { text-align: left; }
+    .hero { padding-top: 22px; }
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-text { padding: 24px 22px 4px; }
+    .hero h1 { font-size: 30px; }
+    header.nav nav a { font-size: 13px; padding: 2px 7px; }
+    .card { padding: 16px 18px; }
+    .bio p { text-align: left; }
+    .admin-item { grid-template-columns: 1fr; gap: 4px; }
+    .admin-item .yr { justify-self: start; }
   }
 </style>
 </head>
@@ -116,78 +142,155 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Dar-Hsin Chen</a>
+    <a class="brand" href="#top">陳達新教授</a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#admin-experience">Administrative Experience</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">簡介</a>
+      <a href="#works">作品</a>
+      <a href="#education">學歷</a>
+      <a href="#research">研究領域</a>
+      <a href="#publications">著作</a>
+      <a href="#admin-experience">行政經歷</a>
+      <a href="#contact">聯絡方式</a>
     </nav>
   </div>
 </header>
 
 <div id="top" class="hero">
-  <div class="wrap hero-inner">
-    <div class="avatar"><img src="DPP_9392.JPG" alt="Dar-Hsin Chen"></div>
-    <div>
-      <h1>Dar-Hsin Chen, Ph.D.</h1>
-      <p class="role">Professor of Finance, Department of Business Administration</p>
-      <p class="org">National Taipei University</p>
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-text">
+        <div class="avatar"><img src="DPP_9392.JPG" alt="陳達新教授"></div>
+        <h1>陳達新教授</h1>
+        <p class="en" lang="en">Dar-Hsin Chen, Ph.D.</p>
+        <p class="role">企業管理學系教授（財務金融專長）</p>
+        <p class="org">國立臺北大學</p>
+        <div class="chips"><span class="chip">風險管理</span><span class="chip">衍生性金融商品</span><span class="chip">公司理財</span></div>
+      </div>
+      <svg viewBox="0 0 400 270" class="hero-art" role="img" aria-label="戴著學士帽、捧著書的小貓">
+  <defs><filter id="pcA" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e9f1"/><stop offset="1" stop-color="#fbf3e6"/></linearGradient></defs>
+  <rect width="400" height="270" fill="url(#skyG)"/>
+  <circle cx="328" cy="50" r="24" fill="#fbe2ad" opacity=".9"/>
+  <g fill="#fff" opacity=".8"><g class="cloud c1"><ellipse cx="74" cy="46" rx="32" ry="9"/><ellipse cx="96" cy="39" rx="18" ry="9"/></g><g class="cloud c2"><ellipse cx="228" cy="34" rx="26" ry="7"/></g></g>
+  <path class="twinkle" style="animation-delay:0s" d="M150 59 Q151.26 64.74 157 66 Q151.26 67.26 150 73 Q148.74 67.26 143 66 Q148.74 64.74 150 59 Z" fill="#f4c430"/><path class="twinkle" style="animation-delay:1.2s" d="M268 87 Q268.9 91.1 273 92 Q268.9 92.9 268 97 Q267.1 92.9 263 92 Q267.1 91.1 268 87 Z" fill="#f4b6b0"/><path class="twinkle" style="animation-delay:2.1s" d="M52 103 Q52.9 107.1 57 108 Q52.9 108.9 52 113 Q51.1 108.9 47 108 Q51.1 107.1 52 103 Z" fill="#f4b6b0"/><path class="twinkle" style="animation-delay:0.6s" d="M362 112 Q363.08 116.92 368 118 Q363.08 119.08 362 124 Q360.92 119.08 356 118 Q360.92 116.92 362 112 Z" fill="#f4c430"/>
+  <path d="M0 196 Q110 176 210 192 T400 184 V270 H0Z" fill="#cfe0c8"/>
+  <path d="M0 214 Q120 200 240 214 T400 208 V270 H0Z" fill="#f2dfc2"/>
+  <g fill="#e6d0ad"><circle cx="40" cy="240" r="1.8"/><circle cx="88" cy="256" r="1.8"/><circle cx="150" cy="236" r="1.8"/><circle cx="300" cy="250" r="1.8"/><circle cx="350" cy="232" r="1.8"/><circle cx="380" cy="258" r="1.8"/></g>
+  <g transform="translate(300 214)" filter="url(#pcA)" stroke="#5b5552" stroke-width="2" stroke-linejoin="round">
+  <rect x="-34" y="0" width="68" height="14" rx="3" fill="#cfe3ee"/>
+  <rect x="-30" y="-14" width="62" height="14" rx="3" fill="#f6d6d6"/>
+  <rect x="-36" y="-28" width="64" height="14" rx="3" fill="#f4c430"/>
+  <path d="M-26 -21 h40 M-20 -7 h40 M-24 7 h44" stroke-width="1.2" opacity=".5"/></g>
+  <g transform="translate(86 226) rotate(-28)" filter="url(#pcA)" stroke="#5b5552" stroke-width="1.8" stroke-linejoin="round">
+  <rect x="-30" y="-5" width="52" height="10" rx="2" fill="#f4c430"/><path d="M22 -5 L36 0 L22 5 Z" fill="#f2dfc2"/><path d="M32 -1.5 L36 0 L32 1.5 Z" fill="#5b5552"/><rect x="-36" y="-5" width="7" height="10" rx="2" fill="#f4b6b0"/></g>
+  <g transform="translate(190 150) scale(0.86)">
+    <g class="k-tail" filter="url(#pcA)" stroke="#5b5552" stroke-width="2.2" stroke-linejoin="round"><path d="M26 66 C64 70 76 36 58 24 C52 20 46 26 52 30 C62 38 52 58 26 56 Z" fill="#fffaf2"/></g>
+    <g class="k-body" filter="url(#pcA)" stroke="#5b5552" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="0" cy="52" rx="37" ry="33" fill="#fffaf2"/>
+      <path d="M-20 40 q-4 18 0 34 M20 40 q4 18 0 34" fill="none" stroke-width="1.4" opacity=".55"/>
+      <ellipse cx="-14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
+      <ellipse cx="14" cy="82" rx="11" ry="6.5" fill="#fffaf2"/>
+    </g>
+    
+    <g filter="url(#pcA)" stroke="#5b5552" stroke-width="2"><path d="M-34 36 Q0 52 34 36 L34 46 Q0 62 -34 46 Z" fill="#9cc0e0"/><path d="M14 46 L22 74 L32 70 L26 44 Z" fill="#9cc0e0"/></g><g fill="#fff" opacity=".8"><circle cx="-18" cy="45" r="2.2"/><circle cx="0" cy="49" r="2.2"/><circle cx="18" cy="45" r="2.2"/><circle cx="25" cy="62" r="1.8"/></g>
+    <g class="k-head">
+    <g filter="url(#pcA)" stroke="#5b5552" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46 -14 L-42 -62 L-12 -40 Z" fill="#fffaf2"/>
+      <path d="M46 -14 L42 -62 L12 -40 Z" fill="#d8d2cc"/>
+      <path d="M-40 -22 L-38 -50 L-22 -38 Z" fill="#f4c7c3" stroke="none"/>
+      <ellipse cx="0" cy="0" rx="53" ry="46" fill="#fffaf2"/>
+      <path d="M20 -44 C40 -40 52 -24 52 -4 C40 -10 28 -22 20 -44 Z" fill="#d8d2cc" stroke="none"/>
+    </g>
+    
+    <ellipse cx="-31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
+    <ellipse cx="31" cy="16" rx="8" ry="5" fill="#f4b6b0" opacity=".6"/>
+    <g class="k-eyes"><ellipse cx="-18" cy="2" rx="5.8" ry="8" fill="#3b3433"/><ellipse cx="18" cy="2" rx="5.8" ry="8" fill="#3b3433"/>
+       <circle cx="-16" cy="-1" r="2" fill="#fff"/><circle cx="20" cy="-1" r="2" fill="#fff"/></g>
+    <path d="M-4 12 L4 12 L0 17 Z" fill="#e8908a"/>
+    <path d="M-7 20 Q-3.5 25 0 20 Q3.5 25 7 20" stroke="#5b5552" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <g stroke="#5b5552" stroke-width="1.3" opacity=".7" stroke-linecap="round">
+      <path d="M-34 8 L-60 3 M-34 13 L-60 14 M-34 18 L-58 25"/>
+      <path d="M34 8 L60 3 M34 13 L60 14 M34 18 L58 25"/>
+    </g>
+    </g>
+    <g class="k-book" filter="url(#pcA)" stroke="#5b5552" stroke-width="2" stroke-linejoin="round"><path d="M0 70 Q-20 62 -42 66 L-42 92 Q-20 88 0 96 Z" fill="#fffdf8"/><path d="M0 70 Q20 62 42 66 L42 92 Q20 88 0 96 Z" fill="#fffdf8"/><path d="M-34 72 q14 -3 28 2 M-34 79 q14 -3 28 2 M8 74 q14 -5 28 -2 M8 81 q14 -5 28 -2" fill="none" stroke-width="1.2" opacity=".6"/><path d="M-44 92 Q-20 88 0 98 Q20 88 44 92" fill="none" stroke="#e0453a" stroke-width="4"/></g>
+  </g>
+  <g transform="translate(190 150) scale(0.86)"><g filter="url(#pcA)" stroke="#5b5552" stroke-width="2.2" stroke-linejoin="round">
+  <path d="M-24 -46 Q0 -36 24 -46 L22 -30 Q0 -22 -22 -30 Z" fill="#3d3735"/>
+  <path d="M-46 -56 L0 -74 L46 -56 L0 -40 Z" fill="#4a4442"/>
+  </g>
+  <path class="tassel" d="M0 -57 Q24 -58 34 -52 L36 -30" stroke="#f4c430" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M33 -32 l3 10 l4 -10 z" fill="#f4c430"/>
+  <circle cx="0" cy="-57" r="3" fill="#f4c430"/></g>
+</svg>
     </div>
   </div>
 </div>
 
 <section id="about">
   <div class="wrap">
-    <p class="eyebrow">About</p>
-    <div class="bio">
-      <p>Dr. Dar-Hsin Chen is Professor of Finance at National Taipei University, where he previously served as Vice President for Academics &amp; Research (2023–2025) and Vice President for Administration (2021–2023), among other university leadership roles. He received his Ph.D. in Finance from the University of Mississippi and his M.B.A. from the University of Wisconsin, following an undergraduate degree in Finance from National Taiwan University.</p>
-      <p>His research covers risk management, derivative pricing, financial markets, corporate finance, asset pricing, and investment strategies. He has taught Fixed-Income Markets, Futures and Option, Financial Risk Management, Corporate Finance, Investment Analysis &amp; Portfolio Management, and International Financial Management at both the undergraduate and graduate levels, and previously held faculty positions at National Chiao Tung University and Tamkang University.</p>
-      <p>He has published more than 80 articles in journals including the <em>Singapore Economic Review</em>, <em>International Review of Economics and Finance</em>, <em>International Review of Financial Analysis</em>, <em>Physica A</em>, <em>Applied Economics</em>, <em>Asia-Pacific Journal of Financial Studies</em>, <em>Journal of Business Economics and Management</em>, <em>Applied Financial Economics</em>, <em>Emerging Market Finance and Trade</em>, <em>North American Journal of Economics and Finance</em>, and <em>International Journal of Finance</em>, and is co-author of three books: <em>Financial Risk Management</em>, <em>VaR: Theory and Application</em>, and <em>Financial Mathematics</em> (all in Chinese).</p>
+    <h2 class="sec-title" style="--c:#e0453a"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>簡介</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <div class="card bio">
+      <p>陳達新教授現任國立臺北大學企業管理學系教授，曾任學術副校長（2023–2025）、行政副校長（2021–2023）等多項校務領導職務。他取得美國 <span lang="en">University of Mississippi</span> 財務博士、<span lang="en">University of Wisconsin</span> 企業管理碩士（M.B.A.），大學主修財務金融，畢業於 <span lang="en">National Taiwan University</span>。</p>
+      <p>研究領域涵蓋風險管理、衍生性金融商品定價、金融市場、公司理財、資產定價與投資策略。曾在大學部與研究所講授固定收益證券市場、期貨與選擇權、財務風險管理、公司理財、投資分析與投資組合管理，以及國際財務管理等課程；先前曾任教於國立交通大學與淡江大學。</p>
+      <p>已發表逾 80 篇學術論文，刊登於 <em lang="en">Singapore Economic Review</em>、<em lang="en">International Review of Economics and Finance</em>、<em lang="en">International Review of Financial Analysis</em>、<em lang="en">Physica A</em>、<em lang="en">Applied Economics</em>、<em lang="en">Asia-Pacific Journal of Financial Studies</em>、<em lang="en">Journal of Business Economics and Management</em>、<em lang="en">Applied Financial Economics</em>、<em lang="en">Emerging Market Finance and Trade</em>、<em lang="en">North American Journal of Economics and Finance</em> 與 <em lang="en">International Journal of Finance</em> 等期刊；並合著三本中文專書：<em lang="en">Financial Risk Management</em>、<em lang="en">VaR: Theory and Application</em> 與 <em lang="en">Financial Mathematics</em>。</p>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2 class="sec-title" style="--c:#d9a400"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>作品</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <p class="tip">三個都是免費的網頁 App，不必到 App Store 或 Google Play 下載。用 Safari 或 Chrome 打開網址，再點「加入主畫面」，就能像一般 App 一樣從手機桌面開啟。在 LINE 或 Facebook 裡收到連結時，請先複製網址，改用 Safari 或 Chrome 開啟。</p>
+    <div class="work-list">
+      <article class="work">
+        <div class="work-head"><span class="badge" style="background:#f6d6d6">日</span><div><h3>口說日記</h3><p class="work-tag">用說的寫日記</p></div></div>
+        <p class="work-text">「用說的寫日記」的網頁 App。按一下麥克風，用國語說說今天發生的事，就會自動變成繁體中文日記；照片、影片、錄音、地點、天氣和心情都能一起記下來。寫過的日子會在月曆上留下小貓腳印，足跡地圖標出去過的地方，首頁還會出現一年前、兩年前的今天。日記在手機裡用你自己的密碼加密（AES-256），可用 Face ID 或指紋解鎖，也能選擇同步到自己的 Google 雲端硬碟。App 沒有伺服器、沒有廣告也沒有追蹤，開發者完全看不到你的日記。另外還能匯出整年的 PDF，或把日記整理好交給自己的 AI 寫月度回顧。</p>
+        <div class="work-link"><a class="btn" href="https://darhsin.github.io/diary/" target="_blank" rel="noopener">開啟 口說日記</a><code class="url">https://darhsin.github.io/diary/</code><button type="button" class="copy" data-url="https://darhsin.github.io/diary/">複製網址</button></div>
+      </article>
+      <article class="work">
+        <div class="work-head"><span class="badge" style="background:#cfe0c8">字</span><div><h3>英漢字典</h3><p class="work-tag">KK 音標・美式發音・中英例句</p></div></div>
+        <p class="work-text">免費、免註冊的英漢字典網頁 App，加到手機桌面就像一般 App 一樣好用。收錄十萬多個詞條，包含五萬多個單字、三萬多條片語、慣用語與複合詞，以及約兩萬五千個醫學與財經專業術語。每個字都標上台灣熟悉的 KK 音標，可以聽美式發音，也能切換成慢速再聽一次；中文釋義依詞性分條列出，專業用法標註【醫學】【財務】等領域，一眼就看得出來。全書附五萬多句真實的中英對照例句，片語動詞與慣用語也都有自己的詞條和例句。適合學生、老師、上班族，以及準備托福、多益、雅思和研究所考試的人。</p>
+        <div class="work-link"><a class="btn" href="https://darhsin.github.io/dictionary/" target="_blank" rel="noopener">開啟 英漢字典</a><code class="url">https://darhsin.github.io/dictionary/</code><button type="button" class="copy" data-url="https://darhsin.github.io/dictionary/">複製網址</button></div>
+      </article>
+      <article class="work">
+        <div class="work-head"><span class="badge" style="background:#cfe3ee">托</span><div><h3>托福每日一練</h3><p class="work-tag">每天 50 個單字・13 題口說</p></div></div>
+        <p class="work-text">每天幫你排好進度的托福練習 App。日期一換，就有新的一組 50 個托福單字、10 題短口說和 3 題長口說，打開就能練，不必自己安排進度。題庫收錄 12,006 個托福學術字彙、906 題短口說與 901 題長口說；單字、題目與範例答案是英文並附中文翻譯，按鈕和說明全部是中文。不熟的單字會再出現，口說題可以直接對著手機回答，再看評分、範例答案並聽朗讀。做完有掌聲，連續練習還有獎勵，幫你把每天開口說英文變成習慣。不用登入就能使用，進度存在自己的手機裡，單字還能連到英漢字典查詢。</p>
+        <div class="work-link"><a class="btn" href="https://darhsin.github.io/toefl-daily/" target="_blank" rel="noopener">開啟 托福每日一練</a><code class="url">https://darhsin.github.io/toefl-daily/</code><button type="button" class="copy" data-url="https://darhsin.github.io/toefl-daily/">複製網址</button></div>
+      </article>
     </div>
   </div>
 </section>
 
 <section id="education">
   <div class="wrap">
-    <p class="eyebrow">Education</p>
-    <div class="edu-list">
-      <div class="edu-item">
-        <span class="deg">Ph.D. in Finance — University of Mississippi, Oxford, MS, USA</span>
-        <span class="school">1998</span>
-      </div>
-      <div class="edu-item">
-        <span class="deg">M.B.A. — University of Wisconsin, WI, USA</span>
-        <span class="school">1993</span>
-      </div>
-      <div class="edu-item">
-        <span class="deg">B.B.A. in Finance — National Taiwan University, Taiwan</span>
-        <span class="school">1989</span>
-      </div>
+    <h2 class="sec-title" style="--c:#4f8fbf"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>學歷</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <div class="card edu-list">
+      <div class="edu-item"><span class="yr">1998</span><div><div class="deg">財務博士（<span lang="en">Ph.D. in Finance</span>）</div><div class="school" lang="en">University of Mississippi, Oxford, MS, USA</div></div></div>
+      <div class="edu-item"><span class="yr">1993</span><div><div class="deg">企業管理碩士（<span lang="en">M.B.A.</span>）</div><div class="school" lang="en">University of Wisconsin, WI, USA</div></div></div>
+      <div class="edu-item"><span class="yr">1989</span><div><div class="deg">財務金融學士（<span lang="en">B.B.A. in Finance</span>）</div><div class="school" lang="en">National Taiwan University, Taiwan</div></div></div>
     </div>
   </div>
 </section>
 
 <section id="research">
   <div class="wrap">
-    <p class="eyebrow">Research Areas</p>
+    <h2 class="sec-title" style="--c:#d9a400"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>研究領域</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
     <div class="tags">
-      <span class="tag">Corporate Finance</span>
-      <span class="tag">Financial Risk Management</span>
-      <span class="tag">Derivative Pricing</span>
-      <span class="tag">Asset Pricing</span>
-      <span class="tag">Investment Strategies</span>
-      <span class="tag">Fixed Income Trading</span>
+      <span class="tag">公司理財</span>
+      <span class="tag">財務風險管理</span>
+      <span class="tag">衍生性金融商品定價</span>
+      <span class="tag">資產定價</span>
+      <span class="tag">投資策略</span>
+      <span class="tag">固定收益證券交易</span>
     </div>
   </div>
 </section>
 
 <section id="publications">
   <div class="wrap">
-    <p class="eyebrow">Selected Publications</p>
-    <div class="pub-list">
+    <h2 class="sec-title" style="--c:#e0453a"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>精選著作</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <div class="pub-list" lang="en">
       <div class="pub">
         <p class="title">Family Ownership, ESG Performance, and Tobin's Q: Financial Evidence from Taiwanese Listed Firms</p>
         <p class="meta">Chen, D.-H. and Y.-T. Lin, Humanities and Social Sciences, Forthcoming</p>
@@ -229,63 +332,66 @@
         <p class="meta">Chen, D.-H. and C.-Y. Lu, 2007, Asia-Pacific Journal of Financial Studies 36, 695–730</p>
       </div>
     </div>
-    <p class="pub-note">This is a selected list. Dr. Chen has published more than 80 articles in total across international finance and accounting journals.</p>
+    <p class="note">以上為精選論文；陳教授在國際財務與會計期刊累計發表逾 80 篇論文。</p>
   </div>
 </section>
 
 <section id="teaching">
   <div class="wrap">
-    <p class="eyebrow">Teaching</p>
+    <h2 class="sec-title" style="--c:#5a9e6f"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>教學</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
     <div class="teach-list">
-      <div class="teach-item">Fixed-Income Markets</div>
-      <div class="teach-item">Futures and Option</div>
-      <div class="teach-item">Financial Risk Management</div>
-      <div class="teach-item">Corporate Finance</div>
-      <div class="teach-item">Investment Analysis &amp; Portfolio Management</div>
-      <div class="teach-item">International Financial Management</div>
+      <div class="teach-item">固定收益證券市場</div>
+      <div class="teach-item">期貨與選擇權</div>
+      <div class="teach-item">財務風險管理</div>
+      <div class="teach-item">公司理財</div>
+      <div class="teach-item">投資分析與投資組合管理</div>
+      <div class="teach-item">國際財務管理</div>
     </div>
-    <p class="eyebrow" id="slides">Lecture Slides</p>
-    <div class="teach-list">
-      <div class="teach-item"><a href="esg-equilibrium/">Sustainable Investing in Equilibrium 永續投資的均衡定價</a> (in Chinese; paper by Pástor, Stambaugh &amp; Taylor, 2021)</div>
+    <p class="sub-title" id="slides">上課投影片</p>
+    <div class="card slide-item">
+      <a href="esg-equilibrium/"><span lang="en">Sustainable Investing in Equilibrium</span> 永續投資的均衡定價</a>
+      <span class="muted">（中文講解；論文作者 <span lang="en">Pástor, Stambaugh &amp; Taylor</span>, 2021）</span>
     </div>
-    <p class="eyebrow" id="admin-experience">Administrative Experience</p>
-    <div class="admin-list">
-      <div class="admin-item"><span class="role">Vice President for Academics &amp; Research, National Taipei University</span><span class="yr">2023–2025</span></div>
-      <div class="admin-item"><span class="role">Vice President for Administration, National Taipei University</span><span class="yr">2021–2023</span></div>
-      <div class="admin-item"><span class="role">Vice President for Academics &amp; Research, National Taipei University</span><span class="yr">2019–2021</span></div>
-      <div class="admin-item"><span class="role">Dean, College of Sustainability Innovations, National Taipei University</span><span class="yr">2019–2020</span></div>
-      <div class="admin-item"><span class="role">Vice President for Administration, National Taipei University</span><span class="yr">2018–2019</span></div>
-      <div class="admin-item"><span class="role">Director, Extension Education Center</span><span class="yr">2017–2019</span></div>
-      <div class="admin-item"><span class="role">Chair, Dept. of Business Administration, National Taipei University</span><span class="yr">2015–2018</span></div>
+    <p class="sub-title" id="admin-experience">行政經歷</p>
+    <div class="card admin-list">
+      <div class="admin-item"><span>國立臺北大學 學術副校長</span><span class="yr">2023–2025</span></div>
+      <div class="admin-item"><span>國立臺北大學 行政副校長</span><span class="yr">2021–2023</span></div>
+      <div class="admin-item"><span>國立臺北大學 學術副校長</span><span class="yr">2019–2021</span></div>
+      <div class="admin-item"><span>國立臺北大學 永續創新國際學院 院長</span><span class="yr">2019–2020</span></div>
+      <div class="admin-item"><span>國立臺北大學 行政副校長</span><span class="yr">2018–2019</span></div>
+      <div class="admin-item"><span>推廣教育中心 主任</span><span class="yr">2017–2019</span></div>
+      <div class="admin-item"><span>國立臺北大學 企業管理學系 系主任</span><span class="yr">2015–2018</span></div>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <div class="contact-list">
-      <div class="contact-item">
-        <span class="dot"></span>
-        <a href="mailto:dhchen@mail.ntpu.edu.tw">dhchen@mail.ntpu.edu.tw</a>
-      </div>
-      <div class="contact-item">
-        <span class="dot"></span>
-        <span>Tel: 886-2-8671-5678</span>
-      </div>
-      <div class="contact-item">
-        <span class="dot"></span>
-        <span>Department of Business Administration, National Taipei University<br>No. 151, University Rd., San Shia District, New Taipei City, Taiwan 237</span>
-      </div>
+    <h2 class="sec-title" style="--c:#4f8fbf"><svg viewBox="0 0 40 40" class="paw" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5.2"/><ellipse cx="24" cy="9" rx="4" ry="5.2"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg><span>聯絡方式</span><svg class="squiggle" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q12 1 22 5 T42 5 T62 5 T82 5 T102 5 T118 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+    <div class="card contact-list">
+      <div class="contact-item"><span class="lb">信箱</span><a href="mailto:dhchen@mail.ntpu.edu.tw">dhchen@mail.ntpu.edu.tw</a></div>
+      <div class="contact-item"><span class="lb">電話</span><span>886-2-8671-5678</span></div>
+      <div class="contact-item"><span class="lb">地址</span><span>國立臺北大學 企業管理學系<br>23741 新北市三峽區大學路151號</span></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Dar-Hsin Chen. Built with GitHub Pages.</p>
+    <div class="dots"><i style="background:#e0453a"></i><i style="background:#f4c430"></i><i style="background:#cfe3ee"></i><i style="background:#f6d6d6"></i></div>
+    <p>&copy; 2026 陳達新　以 GitHub Pages 架設</p>
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var u = b.getAttribute('data-url');
+    var ok = function () { b.textContent = '已複製'; b.classList.add('done'); setTimeout(function () { b.textContent = '複製網址'; b.classList.remove('done'); }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(u).then(ok, function () { fallback(); }); } else { fallback(); }
+    function fallback() { var t = document.createElement('textarea'); t.value = u; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
+  });
+});
+</script>
 </body>
 </html>
