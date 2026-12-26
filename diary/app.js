@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226g';
+const VER = '20261226h';
 const GOOGLE_CLIENT_ID = '';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -392,7 +392,7 @@ V.home = () => {
   return `<div class="top"><h1>口說日記</h1><button class="iconbtn" data-act="lock" aria-label="上鎖">${I('lock')}</button></div>
   ${selBar}
   <div class="hero">${ART.hero()}<div class="greet">${greet}</div></div>
-  <div class="card wxcard"><div class="clockrow" id="clock">${clockHTML()}</div><div id="homeWx">${homeWxHTML()}</div></div>
+  ${WXC()}
   <button class="write-big" data-act="new" data-d="${t}"><span class="mic dotty-red">${I('mic')}</span><span><b>寫今天的日記</b><span class="muted small">按麥克風說話，或直接打字</span></span></button>
   ${calHTML()}
   <div class="row" style="margin-top:8px"><span class="small muted">有小腳印的日子都寫了日記。</span><span class="spacer"></span><button class="btn sm ghost" data-act="selStart">選幾天給 AI</button></div>
@@ -1135,6 +1135,7 @@ V.privacy = () => `${topBar('隱私說明')}<div class="guide">${PRIVACY_HTML}</
 V.disc = () => `${topBar('免責聲明')}<div class="disc" style="max-height:none">${DISC_HTML}</div>`;
 
 /* ---------------- 上鎖前的畫面（免責、建立、解鎖、還原） ---------------- */
+const WXC = () => `<div class="card wxcard"><div class="clockrow" id="clock">${clockHTML()}</div><div id="homeWx">${homeWxHTML()}</div></div>`;
 async function gate(kind, p) {
   S.gate = kind; document.body.style.background = '';
   const G = {
@@ -1142,7 +1143,7 @@ async function gate(kind, p) {
       <h2>免責聲明</h2><div class="disc">${DISC_HTML}</div>
       <label class="check"><input type="checkbox" id="agree"><span>我已閱讀並同意以上免責聲明</span></label>
       <button class="btn primary block" id="agreeBtn" disabled>我同意，開始使用</button></div>`,
-    welcome: () => `<div class="gate"><div class="hero">${ART.hero()}</div><h1 class="center">口說日記</h1>
+    welcome: () => `<div class="gate">${WXC()}<div class="hero">${ART.hero()}</div><h1 class="center">口說日記</h1>
       <p class="center">按麥克風說話就能寫日記。<br>日記全部加密，<b>只有你看得到</b>。</p>
       <button class="btn primary block" data-g="create">${I('plus')}建立我的日記</button>
       <button class="btn block" data-g="restoreFile" style="margin-top:10px">從備份檔還原</button>
@@ -1159,10 +1160,10 @@ async function gate(kind, p) {
       <button class="btn primary block" id="rcBtn" disabled data-g="afterCode">繼續</button></div>`,
     faceoffer: () => `<div class="gate"><div class="center">${ART.sleepy()}</div><h1 class="center">要用 Face ID 解鎖嗎？</h1><p class="center">開啟後，打開日記時看一下手機就好。密碼還是可以用。</p>
       <button class="btn primary block" data-g="fidYes">${I('face')}開啟 Face ID／指紋解鎖</button><button class="btn ghost block" data-g="enter" style="margin-top:10px">以後再說</button></div>`,
-    lock: () => `<div class="gate">${ART.sleepy()}<h1 class="center">日記上鎖了</h1>
+    lock: () => `<div class="gate">${WXC()}${ART.sleepy()}<h1 class="center">日記上鎖了</h1>
       <div id="fidArea"></div>
       <input type="password" id="lpw" placeholder="輸入密碼" autocomplete="current-password" style="margin-top:8px"><button class="btn primary block" data-g="unlock" style="margin-top:10px">${I('lock')}解鎖</button>
-      <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="link" data-g="recover">用復原碼解鎖</button><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div></div>`,
+      <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="link" data-g="recover">用復原碼解鎖</button><button class="link" data-g="guide">使用說明</button><button class="link" data-g="disc">免責聲明</button></div><p class="center small muted">版本 ${VER}</p></div>`,
     recover: () => `<div class="gate"><h1>用復原碼解鎖</h1><input type="text" id="rc" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><p class="small">解鎖後請設定新密碼。</p>
       <input type="password" id="n1" placeholder="新密碼（至少 6 個字）" autocomplete="new-password"><input type="password" id="n2" placeholder="再輸入一次" style="margin-top:10px" autocomplete="new-password">
       <button class="btn primary block" data-g="doRecover" style="margin-top:14px">解鎖並設定新密碼</button><button class="btn ghost block" data-g="lock" style="margin-top:10px">返回</button></div>`,
@@ -1170,6 +1171,7 @@ async function gate(kind, p) {
     disc: () => `<div class="page full"><div class="top"><button class="iconbtn" data-g="${p || 'welcome'}">${I('back')}</button><h1>免責聲明</h1></div><div class="disc" style="max-height:none">${DISC_HTML}</div></div>`
   };
   $('#app').innerHTML = (G[kind] || G.lock)(); window.scrollTo(0, 0);
+  if (kind === 'lock' || kind === 'welcome') A.after_home();
   if (kind === 'disclaimer') { const c = $('#agree'), b = $('#agreeBtn'); c.addEventListener('change', () => { b.disabled = !c.checked; }); b.addEventListener('click', async () => { await DB.put('kv', DISC_VER, 'agreed'); startGate(); }); }
   if (kind === 'create') $('#pshow').addEventListener('change', e => { $('#p1').type = $('#p2').type = e.target.checked ? 'text' : 'password'; });
   if (kind === 'showcode') $('#rcok').addEventListener('change', e => { $('#rcBtn').disabled = !e.target.checked; });
@@ -1238,7 +1240,10 @@ async function restoreFromDrive() {
 /* ---------------- 點擊事件 ---------------- */
 document.addEventListener('click', async ev => {
   const g = ev.target.closest('[data-g]'); if (g && !S.unlocked) { ev.preventDefault(); return gateAct(g.dataset.g, g); }
-  const el = ev.target.closest('[data-act]'); if (!el || !S.unlocked) return;
+  const el = ev.target.closest('[data-act]');
+  if (el && el.dataset.act === 'wxRefresh') { S.homeWx = {asked: true}; loadHomeWx(true); return; }
+  if (el && el.dataset.act === 'doUpdate') { doUpdate(); return; }
+  if (!el || !S.unlocked) return;
   const a = el.dataset.act; const d = S.draft;
   switch (a) {
     case 'tab': if (S.stack.length && S.stack[S.stack.length - 1].v === 'edit' && d && d.dirty && !await ask('還沒儲存', '這篇日記還沒儲存，確定要離開嗎？', '離開', true)) return; if (S.stack.some(x => x.v === 'edit')) await discardDraft(); go(el.dataset.v); break;
@@ -1325,12 +1330,30 @@ document.addEventListener('click', async ev => {
   }
 });
 
+/* ---------------- 新版本檢查 ---------------- */
+async function checkUpdate() {
+  try {
+    const j = await (await fetch('version.json?t=' + Date.now(), {cache: 'no-store'})).json();
+    if (!j || !j.v || j.v === VER) return;
+    if (!S.unlocked) { if (sessionStorage.getItem('vd_up_' + j.v)) return; sessionStorage.setItem('vd_up_' + j.v, '1'); return doUpdate(); }
+    if (!$('#updBar')) { const b = document.createElement('div'); b.id = 'updBar'; b.innerHTML = `<button data-act="doUpdate">有新版本，按這裡更新（更新後要重新解鎖）</button>`; document.body.appendChild(b); }
+  } catch (e) {}
+}
+async function doUpdate() {
+  if (S.draft && S.draft.dirty) { toast('請先儲存正在寫的日記，再更新'); return; }
+  try { if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.update().catch(() => {}))); } } catch (e) {}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+  location.reload();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+
 /* ---------------- 啟動 ---------------- */
 async function boot() {
   catchToken();
   try { await DB.open(); } catch (e) { $('#app').innerHTML = '<div class="gate"><h1>無法開啟</h1><p>這個瀏覽器不允許儲存資料（可能是無痕模式）。請用一般模式的 Safari 或 Chrome 打開。</p></div>'; return; }
   S.settings = Object.assign({autolock: 1, autoplace: true}, await DB.get('kv', 'settings') || {});
   const agreed = await DB.get('kv', 'agreed');
+  setTimeout(checkUpdate, 1500);
   if (agreed !== DISC_VER) return gate('disclaimer');
   startGate();
 }
