@@ -1,7 +1,7 @@
 /* 口說日記 — 所有資料只在使用者自己的裝置加密保存；可選擇同步到使用者自己的 Google 雲端硬碟。
    本程式沒有任何伺服器、沒有分析追蹤。 */
 'use strict';
-const VER = '20261226u';
+const VER = '20261227a';
 const GOOGLE_CLIENT_ID = '138035305211-ggle40agqbbtlakdgopco49962eamjug.apps.googleusercontent.com';          // 由 App 提供者在 Google Cloud 建立後填入
 const DISC_VER = 1;
 const PW_ITER = 300000, RC_ITER = 150000;
@@ -601,7 +601,7 @@ function pickOnMap() {
     closeModal(); if (b.dataset.x === 'ok' && pt) setPlace(pt[0], pt[1]);
   });
 }
-function tiles() { return L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {maxZoom: 19, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}); }
+function tiles() { return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者'}); }
 function pawIcon(c) { return L.divIcon({className: 'paw-marker', html: `<div style="width:34px;height:34px;background:#fffdf8;border:2px solid #5b5552;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center"><div style="transform:rotate(45deg);width:22px;height:22px">${ART.paw(c)}</div></div>`, iconSize: [34, 34], iconAnchor: [4, 34], popupAnchor: [14, -30]}); }
 function pickFiles(accept, multiple) {
   return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !!multiple; i.style.display = 'none'; document.body.appendChild(i); i.addEventListener('change', () => { res(Array.from(i.files || [])); i.remove(); }); i.click(); });
@@ -1160,7 +1160,7 @@ const PRIVACY_HTML = `<div class="promise"><b class="big">開發者絕對看不�
 <div class="feature"><i></i><div><b>沒有廣告、沒有追蹤。</b>App 裡沒有任何分析或追蹤程式。</div></div>
 <div class="feature"><i></i><div><b>程式公開。</b>這個 App 的程式碼放在公開的 GitHub 上，懂程式的人都可以自己檢查。</div></div>
 <h3>哪些功能會用到別家的服務？</h3>
-<ul><li><b>地點名稱：</b>把位置座標送到 OpenStreetMap 查地名。</li><li><b>天氣：</b>把位置座標和日期送到 Open-Meteo 查天氣。</li><li><b>地圖：</b>從 CARTO／OpenStreetMap 下載地圖圖片。</li><li><b>App 內的麥克風：</b>由你手機的系統（Apple 或 Google）把聲音轉成文字。</li></ul>
+<ul><li><b>地點名稱：</b>把位置座標送到 OpenStreetMap 查地名。</li><li><b>天氣：</b>把位置座標和日期送到 Open-Meteo 查天氣。</li><li><b>地圖：</b>從 OpenStreetMap 下載地圖圖片。</li><li><b>App 內的麥克風：</b>由你手機的系統（Apple 或 Google）把聲音轉成文字。</li></ul>
 <p>這些服務只會收到座標、日期或聲音，<b>不會收到你的日記內容</b>。不想用的話，可以在設定關掉自動記地點，改用打字或鍵盤聽寫。</p>`;
 const GUIDE_HTML = () => `
 <div class="promise"><b class="big">開發者絕對看不到你的日記</b>日記只加密存在你自己的手機，和你自己選擇的 Google 雲端硬碟。這個 App 沒有伺服器，日記不會經過任何人。詳見下面「隱私」一節。</div>
